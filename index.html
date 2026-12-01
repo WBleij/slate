@@ -938,7 +938,7 @@ function jamTod(){const d=new Date();src.t0=now()-d.getMilliseconds();src.startF
 const truePos=t=>src.startFrames+src.cfg.rate*(t-src.t0)/1000;
 const oTrue=()=>src.startFrames-src.cfg.rate*src.t0/1000;
 
-const settings={prodProfiles:[],takeReset:true,camBig:false,rowTags:['ie','dn','pu','mos'],brightMode:'max',bright:80,flash:100,night:false,hc:false,beep:80,freezeMs:1000,flashHold:120,volKeys:true,autoTake:false,btComp:40,usbComp:2,advMs:0,calibrated:false,audMode:'auto',audMs:40,audFine:0,remoteMs:100,sun:false,idleS:0,holdMark:false,actionMark:false,calSig:'',statusTones:true,linkAny:true,jamAlert:true,camHold:true,camRetS:4,groupCode:'4821',clockMode:'tc',markSound:'pop',ltcBurst:false,hideClock:false,voiceSlate:false,voiceRate:'fast',voiceWords:'short',loud:false,flip:false,dateMode:'auto',dateManual:'',dayStartH:6,ltcDev:'',ltcComp:40};
+const settings={prodProfiles:[],takeReset:true,camBig:false,rowTags:['ie','dn','pu','mos'],brightMode:'max',bright:80,flash:100,night:false,hc:false,beep:80,freezeMs:1000,flashHold:120,volKeys:true,autoTake:false,btComp:40,usbComp:2,advMs:0,calibrated:false,audMode:'auto',audMs:40,audFine:0,remoteMs:100,sun:false,idleS:0,holdMark:false,actionMark:false,calSig:'',calVer:0,statusTones:true,linkAny:true,jamAlert:true,camHold:true,camRetS:4,groupCode:'4821',clockMode:'tc',markSound:'pop',ltcBurst:false,hideClock:false,voiceSlate:false,voiceRate:'fast',voiceWords:'short',loud:false,flip:false,dateMode:'auto',dateManual:'',dayStartH:6,ltcDev:'',ltcComp:40};
 const demo={orient:'portrait',sound:true,sysVol:75,sysBri:55,glare:0,btSpk:false};
 const link={jit:.35,loss:3,btBase:38,dropUntil:0,stormUntil:0};
 const truth={dispLat:55,camOff:0,audLat:38};
@@ -1020,7 +1020,7 @@ function resetEst(){
   graphPts.length=0;pend=[];lastShown=-1e12;
 }
 function curSig(){const a=units.filter(u=>u.on&&u.o!==null&&u.agree);if(!a.length)return null;if(a.some(u=>u.kind==='ltc'))return 'LTC';return a.some(u=>u.tr==='USB')?'USB':'BT';}
-function calState(){if(!settings.calibrated)return 'none';const sg=curSig();if(sg&&settings.calSig&&sg!==settings.calSig)return 'recal';return 'ok';}
+function calState(){if(!settings.calibrated)return 'none';if(settings.calVer!==2)return 'recal';const sg=curSig();if(sg&&settings.calSig&&sg!==settings.calSig)return 'recal';return 'ok';}
 function fmtFrames(df){const a=Math.abs(Math.round(df));const o=fToTC(a,{nom:src.cfg.nom,df:false});return (df<0?'−':'+')+`${pad(o.h)}:${pad(o.m)}:${pad(o.s)}:${pad(o.f)}`;}
 function doJump(newo,t){
   const dF=newo-est.o;est.o=newo;est.jumpN=0;
@@ -1121,7 +1121,10 @@ function estimate(t){
   est.q=q;est.txt=txt;
   if(usePhone()){est.locked=true;est.coast=false;est.e=35;est.agreeN=0;est.cal='none';est.q='amber';est.txt='PHONE CLOCK';}
 }
-const advFrames=()=>settings.advMs*src.cfg.rate/1000;
+let VS=16.7;const vsBuf=[];let vsLast=0,vsN=0;
+function vsTick(t){if(vsLast){const g=t-vsLast;if(g>4&&g<40){vsBuf.push(g);if(vsBuf.length>90)vsBuf.shift();if(++vsN%30===0&&vsBuf.length>=30){const a=vsBuf.slice().sort((x,y)=>x-y);VS=a[a.length>>1];}}}vsLast=t;}
+/* the screen shows a new number only at a refresh: centre that delay (half a refresh) so the error is +/- half instead of 0 to a full refresh */
+const advFrames=()=>(settings.advMs+VS/2)*src.cfg.rate/1000;
 const PH={t0:Date.now()-performance.now()};
 const usePhone=()=>settings.clockMode==='phone';
 function phoneSec(t){const w=new Date(PH.t0+t);return w.getHours()*3600+w.getMinutes()*60+w.getSeconds()+w.getMilliseconds()/1000;}
@@ -1433,7 +1436,7 @@ $('#patDone').onclick=()=>{pat.on=false;$('#pat').classList.remove('on');calStep
 /* ---------- render loop ---------- */
 const fpsLbl=$('#fpsLbl');
 function frameLoop(){
-  const t=now();
+  const t=now();vsTick(t);
   if(pat.on&&est.locked)patStep(t);
   if(pendingMark&&t+8>=pendingMark.tFlash){if(FL.on)flAdd(['M',t,+pendingMark.tFlash.toFixed(1)]);fireMark(t);}
   let o=null;
@@ -1456,7 +1459,7 @@ function uiTick(){
   // chip
   const chip=$('#qChip');chip.className='chip '+(est.q==='green'?'green':est.q==='amber'?'amber':'red');
   $('#qTxt').textContent=est.txt;
-  $('#qErr').textContent=!est.locked?'':usePhone()?'NOT TIMECODE':est.txt==='RECAL'?(settings.calSig+'→'+curSig()):'±'+fmtE(effE())+' ms'+(est.agreeN===1?' · 1 UNIT':est.q==='green'?' · CAL ✓':'');
+  $('#qErr').textContent=!est.locked?'':usePhone()?'NOT TIMECODE':est.txt==='RECAL'?(settings.calVer!==2?'OLD CAL · RECAL':settings.calSig+'→'+curSig()):'±'+fmtE(effE())+' ms'+(est.agreeN===1?' · 1 UNIT':est.q==='green'?' · CAL ✓':'');
   // pills
   {const on=units.filter(actU),many=on.length>3,pr=peers.filter(q=>q.on),dotm=pr.length>0;
    let h='';
@@ -1839,6 +1842,7 @@ setInterval(()=>{if(curSheet!=='sync')return;const m=$('#ltcMeter',shBody);if(!m
 /* ---------- Sync E over Bluetooth (it shouts its timecode in Bluetooth adverts) ---------- */
 const ble={on:false,devs:[],saved:null,err:''};
 function bleDevStatus(e){
+  if(e.n&&e.rs&&now()-e.rs<20000&&now()-e.last>2500)return 'Listening again (restart '+e.rc+')…';
   if(!e.n)return 'Waiting for messages… (adverts heard: '+e.ev+(e.ev?', with data: '+e.sd+', service '+(e.sk||'none')+', maker '+(e.mk||'none')+' '+(e.mh||'')+', seen UUIDs '+(e.uu||'none')+', unreadable: '+e.bad:'')+')';
   const t=now();if(t-e.last>2500)return 'No messages for '+Math.round((t-e.last)/1000)+' s';
   return e.tc+' · '+src.cfg.txt+' fps · '+(e.u.n10/10).toFixed(1)+' msg/s'+(e.rssi!=null?' · '+e.rssi+' dBm':'');
@@ -1858,7 +1862,7 @@ async function bleAdd(){
   const u=units.find(x=>!x.real);
   u.on=true;u.real=true;u.kind='ble';u.tr='BT';unitReset(u);
   const ac=new AbortController();
-  const ent={dev,u,ac,rssi:null,last:0,tc:'',n:0,bad:0,h:null,ev:0,sd:0,sk:'',mk:'',mh:'',uu:''};
+  const ent={dev,u,ac,rc:0,rs:0,rf:0,nx:0,since:now(),rssi:null,last:0,tc:'',n:0,bad:0,h:null,ev:0,sd:0,sk:'',mk:'',mh:'',uu:''};
   ent.h=ev=>bleAd(ent,ev);
   dev.addEventListener('advertisementreceived',ent.h);
   try{await dev.watchAdvertisements({signal:ac.signal});}
@@ -1889,6 +1893,17 @@ function bleAd(ent,ev){
   const u=ent.u;u.bounds.push([ta,bb]);u.lastAt=ta;u.rx++;est.pkts++;
   if(FL.on)flAdd(['P',ta,N,+bb.toFixed(3),ent.rssi]);
 }
+async function bleRestart(e,t){
+  e.rc++;e.rs=t;
+  try{e.ac.abort();}catch(x){}
+  try{e.dev.removeEventListener('advertisementreceived',e.h);}catch(x){}
+  e.ac=new AbortController();e.dev.addEventListener('advertisementreceived',e.h);
+  try{await e.dev.watchAdvertisements({signal:e.ac.signal});e.rf=0;}
+  catch(x){e.rf++;}
+  e.nx=now()+Math.min(60000,10000*Math.pow(2,Math.min(e.rf,3)));
+  try{events.push({wall:new Date(),msg:'Bluetooth restarted ('+e.rc+')'});}catch(x){}
+}
+setInterval(()=>{if(!ble.on)return;const t=now();for(const e of ble.devs){const quiet=t-(e.last||e.since);if(quiet>10000&&t>=(e.nx||0)&&!e.busy){e.busy=true;bleRestart(e,t).finally(()=>{e.busy=false;});}}},2000);
 function bleStop(){
   ble.devs.forEach(e=>{try{e.ac.abort();e.dev.removeEventListener('advertisementreceived',e.h);}catch(x){}});
   ble.devs=[];
@@ -1989,8 +2004,8 @@ function drawCal(){
     $$('[data-cm]',shBody).forEach(x=>x.onclick=()=>{let i=CALM.indexOf(calM)+ +x.dataset.cm;i=clamp(i,0,CALM.length-1);calM=CALM[i];upd();});
     $$('[data-c]',shBody).forEach(x=>x.onclick=()=>{calVal+=+x.dataset.c;upd();});
     $$('[data-cf]',shBody).forEach(x=>x.onclick=()=>{calVal+=Math.round(+x.dataset.cf*1000/src.cfg.rate);upd();});
-    const a=$('#cApply',shBody);if(a)a.onclick=()=>{settings.advMs+=calMs();settings.calibrated=true;settings.calSig=curSig()||'BT';persist();closeSheet();uiTick();};
-    const r=$('#cReset',shBody);if(r)r.onclick=()=>{settings.advMs=0;settings.calibrated=false;settings.calSig='';persist();closeSheet();uiTick();};
+    const a=$('#cApply',shBody);if(a)a.onclick=()=>{settings.advMs+=calMs();settings.calibrated=true;settings.calVer=2;settings.calSig=curSig()||'BT';persist();closeSheet();uiTick();};
+    const r=$('#cReset',shBody);if(r)r.onclick=()=>{settings.advMs=0;settings.calibrated=false;settings.calVer=0;settings.calSig='';persist();closeSheet();uiTick();};
   });
 }
 
