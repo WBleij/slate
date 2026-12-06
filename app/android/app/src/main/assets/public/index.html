@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Slate — vertical film slate (prototype)</title>
@@ -1858,7 +1858,7 @@ function bleDevStatus(e){
 async function bleAdd(){
   ble.err='';
   if(ltc.on){ble.err='Stop the cable first (below), then add the Sync E.';return;}
-  if(!navigator.bluetooth&&window.SlateNative){ble.err='Bluetooth is not in the app yet. For now use the Slate page in Chrome.';return;}
+  if(window.SlateNative&&SlateNative.bleStart){if(ble.devs.length>=units.length){ble.err='All '+units.length+' places are used.';return;}return bleAddNative();}
   if(!navigator.bluetooth){ble.err='Bluetooth is not available here. Open the page in Chrome on Android, as its own page (not inside claude.ai).';return;}
   if(ble.devs.length>=units.length){ble.err='All '+units.length+' places are used.';return;}
   let dev;
@@ -1891,7 +1891,9 @@ function bleAd(ent,ev){
   if(ev.serviceData)for(const [k,v] of ev.serviceData){if(v&&v.byteLength>=7&&v.getUint8(0)===0x22){dv=v;break;}}
   if(!dv)return;
   ent.sd++;
-  const fb=dv.getUint8(2),h=dv.getUint8(3),mi=dv.getUint8(4),s=dv.getUint8(5),f=dv.getUint8(6);
+  bleTc(ent,ta,dv.getUint8(2),dv.getUint8(3),dv.getUint8(4),dv.getUint8(5),dv.getUint8(6));
+}
+function bleTc(ent,ta,fb,h,mi,s,f){
   let cfg=null;
   if(fb===23)cfg=RATES['23.976'];else if(fb===24)cfg=src.cfg.nom===24?src.cfg:RATES['24'];else if(fb===25)cfg=RATES['25'];else if(fb===29)cfg=RATES['29.97'];else if(fb===30)cfg=(src.cfg.nom===30&&!src.cfg.df)?src.cfg:RATES['30'];
   if(!cfg||h>23||mi>59||s>59||f>=cfg.nom){ent.bad++;return;}
@@ -1902,7 +1904,39 @@ function bleAd(ent,ev){
   const u=ent.u;u.bounds.push([ta,bb]);u.lastAt=ta;u.rx++;est.pkts++;
   if(FL.on)flAdd(['P',ta,N,+bb.toFixed(3),ent.rssi]);
 }
+// ---- app only: raw adverts from the Android scanner (Ara = service data FDAC, Green = maker 043F '01 01 13') ----
+const bn={seen:new Map(),ents:new Map(),err:''};
+function bleParse(hex){
+  const b=hex.match(/../g).map(x=>parseInt(x,16)),o={name:'',tc:null};
+  for(let i=0;i<b.length;){const l=b[i];if(!l)break;const t=b[i+1],d=b.slice(i+2,i+1+l);i+=l+1;
+    if(t===9||t===8)o.name=String.fromCharCode(...d);
+    else if(t===0x16&&d[0]===0xAC&&d[1]===0xFD&&d[2]===0x22&&d.length>=9)o.tc=d.slice(4,9);
+    else if(t===0xFF&&!o.tc&&d[0]===0x3F&&d[1]===0x04&&d[2]===1&&d[3]===1&&d[4]===0x13&&d.length>=10)o.tc=d.slice(5,10);}
+  return o;
+}
+window.__bleErr=c=>{bn.err=c==='off'?'Bluetooth is off. Turn it on and tap Add again.':c==='perm'?'Slate needs the Bluetooth permission. Allow it in the phone settings (Apps → Slate → Permissions).':c?'Bluetooth scan failed ('+c+').':'';};
+window.__bleRaw=(hex,rssi,addr,age)=>{
+  const ta=now()-age,o=bleParse(hex),e=bn.ents.get(addr);
+  if(!e){if(o.tc)bn.seen.set(addr,{name:o.name,rssi,at:now()});return;}
+  e.rssi=rssi;e.ev++;if(o.name&&!e.dev.name.startsWith(o.name))e.dev.name=o.name+' …'+addr.slice(-5);
+  if(!o.tc)return;
+  e.sd++;bleTc(e,ta,...o.tc);
+};
+async function bleAddNative(){
+  bn.seen.clear();bn.err='';SlateNative.bleStart();
+  for(let i=0;i<30&&!bn.err;i++){await new Promise(r=>setTimeout(r,100));if(i>=6&&bn.seen.size&&i>=20)break;}
+  if(bn.err){ble.err=bn.err;return;}
+  const c=[...bn.seen].filter(([a])=>!bn.ents.has(a)).sort((x,y)=>y[1].rssi-x[1].rssi)[0];
+  if(!c){if(!ble.devs.length)SlateNative.bleStop();ble.err=bn.seen.size?'That Sync E is already added.':'No Sync E found. Is it on, close by, and sending timecode?';return;}
+  const [addr,v]=c,first=!ble.on;
+  if(first){ble.saved=units.map(u=>({on:u.on,tr:u.tr}));units.forEach(u=>{u.on=false;u.real=false;u.kind='';unitReset(u);});ble.on=true;}
+  const u=units.find(x=>!x.real);u.on=true;u.real=true;u.kind='ble';u.tr='BT';unitReset(u);
+  const ent={dev:{name:(v.name||'Sync E')+' …'+addr.slice(-5),id:addr,removeEventListener(){}},u,ac:{abort(){}},nat:1,rc:0,rs:0,rf:0,nx:0,since:now(),rssi:v.rssi,last:0,tc:'',n:0,bad:0,h:null,ev:0,sd:0,sk:'',mk:'',mh:'',uu:''};
+  bn.ents.set(addr,ent);ble.devs.push(ent);resetEst();drawUnits(true);persist();
+  showToast('Added '+ent.dev.name+(bn.seen.size>ble.devs.length?'. Tap Add again for the next one.':''));
+}
 async function bleRestart(e,t){
+  if(e.nat){e.nx=now()+10000;return;} // the app's scanner never stops by itself
   e.rc++;e.rs=t;
   try{e.ac.abort();}catch(x){}
   try{e.dev.removeEventListener('advertisementreceived',e.h);}catch(x){}
@@ -1915,7 +1949,8 @@ async function bleRestart(e,t){
 setInterval(()=>{if(!ble.on)return;const t=now();for(const e of ble.devs){const quiet=t-(e.last||e.since);if(quiet>10000&&t>=(e.nx||0)&&!e.busy){e.busy=true;bleRestart(e,t).finally(()=>{e.busy=false;});}}},2000);
 function bleStop(){
   ble.devs.forEach(e=>{try{e.ac.abort();e.dev.removeEventListener('advertisementreceived',e.h);}catch(x){}});
-  ble.devs=[];
+  ble.devs=[];bn.ents.clear();
+  try{if(window.SlateNative&&SlateNative.bleStop)SlateNative.bleStop();}catch(x){}
   if(ble.on&&ble.saved){units.forEach((u,i)=>{u.real=false;u.kind='';const s=ble.saved[i];if(s){u.on=s.on;u.tr=s.tr;}unitReset(u);});}
   ble.on=false;ble.saved=null;resetEst();drawUnits(true);
 }

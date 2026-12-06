@@ -1,6 +1,18 @@
 package app.slate.timecode;
 
+import android.Manifest;
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothManager;
+import android.bluetooth.le.ScanCallback;
+import android.bluetooth.le.ScanFilter;
+import android.bluetooth.le.ScanResult;
+import android.bluetooth.le.ScanSettings;
 import android.content.ContentValues;
+import android.content.pm.PackageManager;
+import android.os.SystemClock;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import java.util.ArrayList;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -23,6 +35,68 @@ public class MainActivity extends BridgeActivity {
     private volatile boolean volOn = true;
     private long lastVolPass = 0; // last time a volume button changed the real volume (its slider is then on screen)
 
+    // ---- Bluetooth: scan for Tentacle Sync (manufacturer 0x043F) and hand every raw advert to the page ----
+    private ScanCallback scanCb;
+    private boolean scanWanted = false;
+
+    private String[] blePerms() {
+        return Build.VERSION.SDK_INT >= 31
+            ? new String[]{Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT}
+            : new String[]{Manifest.permission.ACCESS_FINE_LOCATION};
+    }
+
+    private void js(String code) { runOnUiThread(() -> getBridge().eval(code, null)); }
+
+    private void bleBegin() {
+        scanWanted = true;
+        for (String p : blePerms()) {
+            if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, blePerms(), 77);
+                return;
+            }
+        }
+        try {
+            BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
+            BluetoothAdapter ad = bm == null ? null : bm.getAdapter();
+            if (ad == null || !ad.isEnabled()) { js("window.__bleErr&&window.__bleErr('off')"); return; }
+            if (scanCb != null) return;
+            scanCb = new ScanCallback() {
+                @Override public void onScanResult(int type, ScanResult r) {
+                    if (r.getScanRecord() == null) return;
+                    byte[] b = r.getScanRecord().getBytes();
+                    StringBuilder h = new StringBuilder();
+                    for (byte x : b) h.append(String.format("%02x", x));
+                    long age = (SystemClock.elapsedRealtimeNanos() - r.getTimestampNanos()) / 1000000L;
+                    js("window.__bleRaw&&window.__bleRaw('" + h + "'," + r.getRssi() + ",'" + r.getDevice().getAddress() + "'," + age + ")");
+                }
+                @Override public void onScanFailed(int code) { scanCb = null; js("window.__bleErr&&window.__bleErr('fail" + code + "')"); }
+            };
+            ArrayList<ScanFilter> f = new ArrayList<>();
+            f.add(new ScanFilter.Builder().setManufacturerData(0x043F, new byte[]{0}, new byte[]{0}).build());
+            ad.getBluetoothLeScanner().startScan(f, new ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), scanCb);
+            js("window.__bleErr&&window.__bleErr('')");
+        } catch (Exception e) { scanCb = null; js("window.__bleErr&&window.__bleErr('fail')"); }
+    }
+
+    private void bleEnd() {
+        scanWanted = false;
+        try {
+            BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
+            if (scanCb != null && bm != null && bm.getAdapter() != null && bm.getAdapter().getBluetoothLeScanner() != null)
+                bm.getAdapter().getBluetoothLeScanner().stopScan(scanCb);
+        } catch (Exception ignored) { }
+        scanCb = null;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(code, perms, res);
+        if (code != 77) return;
+        boolean ok = res.length > 0;
+        for (int r : res) if (r != PackageManager.PERMISSION_GRANTED) ok = false;
+        if (ok && scanWanted) bleBegin(); else js("window.__bleErr&&window.__bleErr('perm')");
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,6 +114,8 @@ public class MainActivity extends BridgeActivity {
             getWindow().setAttributes(p);
         } catch (Exception ignored) { }
         getBridge().getWebView().addJavascriptInterface(new Object() {
+            @JavascriptInterface public void bleStart() { runOnUiThread(() -> bleBegin()); }
+            @JavascriptInterface public void bleStop() { runOnUiThread(() -> bleEnd()); }
             @JavascriptInterface public void setVol(boolean on) { volOn = on; }
             @JavascriptInterface public String modes() { // screen modes, for the frame log
                 try {
