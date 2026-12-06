@@ -39,6 +39,7 @@ public class MainActivity extends BridgeActivity {
     private ScanCallback scanCb;
     private boolean scanWanted = false;
     private int heard = 0;
+    private long lastRep = 0;
 
     private String[] blePerms() {
         return Build.VERSION.SDK_INT >= 31
@@ -61,11 +62,18 @@ public class MainActivity extends BridgeActivity {
             BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
             BluetoothAdapter ad = bm == null ? null : bm.getAdapter();
             if (ad == null || !ad.isEnabled()) { js("window.__bleErr&&window.__bleErr('off')"); return; }
+            StringBuilder dbg = new StringBuilder();
+            for (String p : blePerms()) dbg.append(p.substring(p.lastIndexOf('.') + 1)).append('=').append(ContextCompat.checkSelfPermission(this, p) == PackageManager.PERMISSION_GRANTED ? 'y' : 'n').append(' ');
+            try { android.location.LocationManager lm = (android.location.LocationManager) getSystemService(LOCATION_SERVICE); dbg.append("locationOn=").append(Build.VERSION.SDK_INT >= 28 ? lm.isLocationEnabled() : true).append(' '); } catch (Exception ignored) { }
+            dbg.append("sdk=").append(Build.VERSION.SDK_INT);
+            js("window.__bleDbg=" + org.json.JSONObject.quote(dbg.toString()));
             if (scanCb != null) return;
             scanCb = new ScanCallback() {
                 @Override public void onScanResult(int type, ScanResult r) {
                     if (r.getScanRecord() == null) return;
-                    if (++heard % 25 == 0) js("window.__bleCnt&&window.__bleCnt(" + heard + ")");
+                    heard++;
+                    long nowMs = SystemClock.elapsedRealtime();
+                    if (nowMs - lastRep > 500) { lastRep = nowMs; js("window.__bleCnt&&window.__bleCnt(" + heard + ")"); }
                     if (r.getScanRecord().getManufacturerSpecificData(0x043F) == null) return; // only Tentacle Sync
                     byte[] b = r.getScanRecord().getBytes();
                     StringBuilder h = new StringBuilder();
