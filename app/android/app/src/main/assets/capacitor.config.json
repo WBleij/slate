@@ -1,0 +1,8 @@
+{
+	"appId": "app.slate.timecode",
+	"appName": "Slate",
+	"webDir": "www",
+	"android": {
+		"allowMixedContent": false
+	}
+}

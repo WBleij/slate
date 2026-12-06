@@ -1675,7 +1675,7 @@ function mountSettings(){
     sync();
     $$('button',sg).forEach(b=>b.onclick=()=>{settings[k]=(k==='idleS')?+b.dataset.v:b.dataset.v;sync();upd();uiTick();});
   });
-  $$('[data-tg]',shBody).forEach(b=>b.onclick=()=>{const k=b.dataset.tg;settings[k]=!settings[k];b.classList.toggle('on',settings[k]);if(k==='voiceSlate')voiceSync();if(k==='mirror')$('#app').classList.toggle('mirror',!!settings.mirror);if(k==='flip'||k==='camBig'){camFitKey='';fit();}upd();uiTick();});
+  $$('[data-tg]',shBody).forEach(b=>b.onclick=()=>{const k=b.dataset.tg;settings[k]=!settings[k];b.classList.toggle('on',settings[k]);if(k==='voiceSlate')voiceSync();if(k==='volKeys')syncVol();if(k==='mirror')$('#app').classList.toggle('mirror',!!settings.mirror);if(k==='flip'||k==='camBig'){camFitKey='';fit();}upd();uiTick();});
   $$('[data-sl]',shBody).forEach(r=>r.oninput=()=>{const k=r.dataset.sl;settings[k]=+r.value;const o=$(`[data-sv="${k}"]`,shBody);
     o.textContent=k==='freezeMs'?(settings[k]/1000).toFixed(1)+' s':k==='flashHold'?settings[k]+' ms':settings[k]+'%';upd();uiTick();warnVol();});
   $$('[data-st]',shBody).forEach(b=>{
@@ -2165,6 +2165,9 @@ $('#qChip').onclick=openSync;
 $$('[data-step]').forEach(b=>b.onclick=()=>stepField(b.dataset.step,+b.dataset.d));
 $$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
 const volHold={};
+/* Android app: the app sends 'slatevol' for the volume buttons, and asks here whether they should mark */
+const syncVol=()=>{try{window.SlateNative&&SlateNative.setVol(!!settings.volKeys);}catch(e){}};syncVol();
+window.addEventListener('slatevol',()=>{if(settings.volKeys)doMark({timeStamp:now()},'volume');});
 function volPress(el,e){
   if(!settings.volKeys)return;
   el.classList.add('press');
