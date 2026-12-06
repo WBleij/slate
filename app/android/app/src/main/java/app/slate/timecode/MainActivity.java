@@ -38,6 +38,7 @@ public class MainActivity extends BridgeActivity {
     // ---- Bluetooth: scan for Tentacle Sync (manufacturer 0x043F) and hand every raw advert to the page ----
     private ScanCallback scanCb;
     private boolean scanWanted = false;
+    private int heard = 0;
 
     private String[] blePerms() {
         return Build.VERSION.SDK_INT >= 31
@@ -52,6 +53,7 @@ public class MainActivity extends BridgeActivity {
         for (String p : blePerms()) {
             if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this, blePerms(), 77);
+                js("window.__bleErr&&window.__bleErr('ask')");
                 return;
             }
         }
@@ -63,6 +65,8 @@ public class MainActivity extends BridgeActivity {
             scanCb = new ScanCallback() {
                 @Override public void onScanResult(int type, ScanResult r) {
                     if (r.getScanRecord() == null) return;
+                    if (++heard % 25 == 0) js("window.__bleCnt&&window.__bleCnt(" + heard + ")");
+                    if (r.getScanRecord().getManufacturerSpecificData(0x043F) == null) return; // only Tentacle Sync
                     byte[] b = r.getScanRecord().getBytes();
                     StringBuilder h = new StringBuilder();
                     for (byte x : b) h.append(String.format("%02x", x));
@@ -71,9 +75,7 @@ public class MainActivity extends BridgeActivity {
                 }
                 @Override public void onScanFailed(int code) { scanCb = null; js("window.__bleErr&&window.__bleErr('fail" + code + "')"); }
             };
-            ArrayList<ScanFilter> f = new ArrayList<>();
-            f.add(new ScanFilter.Builder().setManufacturerData(0x043F, new byte[]{0}, new byte[]{0}).build());
-            ad.getBluetoothLeScanner().startScan(f, new ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), scanCb);
+            ad.getBluetoothLeScanner().startScan(null, new ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), scanCb);
             js("window.__bleErr&&window.__bleErr('')");
         } catch (Exception e) { scanCb = null; js("window.__bleErr&&window.__bleErr('fail')"); }
     }

@@ -1905,7 +1905,7 @@ function bleTc(ent,ta,fb,h,mi,s,f){
   if(FL.on)flAdd(['P',ta,N,+bb.toFixed(3),ent.rssi]);
 }
 // ---- app only: raw adverts from the Android scanner (Ara = service data FDAC, Green = maker 043F '01 01 13') ----
-const bn={seen:new Map(),ents:new Map(),err:''};
+const bn={seen:new Map(),ents:new Map(),err:'',heard:0,ask:0};
 function bleParse(hex){
   const b=hex.match(/../g).map(x=>parseInt(x,16)),o={name:'',tc:null};
   for(let i=0;i<b.length;){const l=b[i];if(!l)break;const t=b[i+1],d=b.slice(i+2,i+1+l);i+=l+1;
@@ -1914,7 +1914,8 @@ function bleParse(hex){
     else if(t===0xFF&&!o.tc&&d[0]===0x3F&&d[1]===0x04&&d[2]===1&&d[3]===1&&d[4]===0x13&&d.length>=10)o.tc=d.slice(5,10);}
   return o;
 }
-window.__bleErr=c=>{bn.err=c==='off'?'Bluetooth is off. Turn it on and tap Add again.':c==='perm'?'Slate needs the Bluetooth permission. Allow it in the phone settings (Apps → Slate → Permissions).':c?'Bluetooth scan failed ('+c+').':'';};
+window.__bleErr=c=>{bn.ask=c==='ask'?1:0;bn.err=c==='off'?'Bluetooth is off. Turn it on and tap Add again.':c==='ask'?'':c==='perm'?'Slate needs the Bluetooth permission. Allow it in the phone settings (Apps → Slate → Permissions).':c?'Bluetooth scan failed ('+c+').':'';};
+window.__bleCnt=n=>{bn.heard=n;};
 window.__bleRaw=(hex,rssi,addr,age)=>{
   const ta=now()-age,o=bleParse(hex),e=bn.ents.get(addr);
   if(!e){if(o.tc)bn.seen.set(addr,{name:o.name,rssi,at:now()});return;}
@@ -1923,11 +1924,11 @@ window.__bleRaw=(hex,rssi,addr,age)=>{
   e.sd++;bleTc(e,ta,...o.tc);
 };
 async function bleAddNative(){
-  bn.seen.clear();bn.err='';SlateNative.bleStart();
-  for(let i=0;i<30&&!bn.err;i++){await new Promise(r=>setTimeout(r,100));if(i>=6&&bn.seen.size&&i>=20)break;}
+  bn.seen.clear();bn.err='';bn.ask=0;SlateNative.bleStart();
+  for(let i=0;i<150&&!bn.err;i++){await new Promise(r=>setTimeout(r,100));if(bn.seen.size&&i>=20)break;if(i>=30&&!bn.ask)break;}
   if(bn.err){ble.err=bn.err;return;}
   const c=[...bn.seen].filter(([a])=>!bn.ents.has(a)).sort((x,y)=>y[1].rssi-x[1].rssi)[0];
-  if(!c){if(!ble.devs.length)SlateNative.bleStop();ble.err=bn.seen.size?'That Sync E is already added.':'No Sync E found. Is it on, close by, and sending timecode?';return;}
+  if(!c){if(!ble.devs.length)SlateNative.bleStop();ble.err=bn.seen.size?'That Sync E is already added.':bn.ask?'Allow Bluetooth in the pop-up, then tap Add again.':'No Sync E found. Is it on, close by, and sending timecode? (Bluetooth adverts heard: '+bn.heard+')';return;}
   const [addr,v]=c,first=!ble.on;
   if(first){ble.saved=units.map(u=>({on:u.on,tr:u.tr}));units.forEach(u=>{u.on=false;u.real=false;u.kind='';unitReset(u);});ble.on=true;}
   const u=units.find(x=>!x.real);u.on=true;u.real=true;u.kind='ble';u.tr='BT';unitReset(u);
