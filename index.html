@@ -280,6 +280,8 @@ body.real #minis,body.real #explain{display:none!important}
 .viewbtn{border-radius:22px;border:2px solid #4a4f5a;background:transparent;color:#e6e8ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:800;letter-spacing:.1em;padding:0}
 .viewbtn:active{background:#1d2025}
 .app.sun .viewbtn{border-color:#9aa0aa;color:#222}
+.app.camview.mirror .content{transform:scaleX(-1)}
+.app.camview.mirror .strip,.app.camview.mirror .markrow{transform:scaleX(-1)}
 .app.camview .markrow{flex:0 0 76px;height:76px;min-height:76px;max-height:76px}
 .app.camview .viewbtn{display:none}
 /* v16b */
@@ -938,7 +940,7 @@ function jamTod(){const d=new Date();src.t0=now()-d.getMilliseconds();src.startF
 const truePos=t=>src.startFrames+src.cfg.rate*(t-src.t0)/1000;
 const oTrue=()=>src.startFrames-src.cfg.rate*src.t0/1000;
 
-const settings={prodProfiles:[],takeReset:true,camBig:false,rowTags:['ie','dn','pu','mos'],brightMode:'max',bright:80,flash:100,night:false,hc:false,beep:80,freezeMs:1000,flashHold:120,volKeys:true,autoTake:false,btComp:40,usbComp:2,advMs:0,calibrated:false,audMode:'auto',audMs:40,audFine:0,remoteMs:100,sun:false,idleS:0,holdMark:false,actionMark:false,calSig:'',calVer:0,statusTones:true,linkAny:true,jamAlert:true,camHold:true,camRetS:4,groupCode:'4821',clockMode:'tc',markSound:'pop',ltcBurst:false,hideClock:false,voiceSlate:false,voiceRate:'fast',voiceWords:'short',loud:false,flip:false,dateMode:'auto',dateManual:'',dayStartH:6,ltcDev:'',ltcComp:40};
+const settings={prodProfiles:[],takeReset:true,camBig:false,mirror:false,rowTags:['ie','dn','pu','mos'],brightMode:'max',bright:80,flash:100,night:false,hc:false,beep:80,freezeMs:1000,flashHold:120,volKeys:true,autoTake:false,btComp:40,usbComp:2,advMs:0,calibrated:false,audMode:'auto',audMs:40,audFine:0,remoteMs:100,sun:false,idleS:0,holdMark:false,actionMark:false,calSig:'',calVer:0,statusTones:true,linkAny:true,jamAlert:true,camHold:true,camRetS:4,groupCode:'4821',clockMode:'tc',markSound:'pop',ltcBurst:false,hideClock:false,voiceSlate:false,voiceRate:'fast',voiceWords:'short',loud:false,flip:false,dateMode:'auto',dateManual:'',dayStartH:6,ltcDev:'',ltcComp:40};
 const demo={orient:'portrait',sound:true,sysVol:75,sysBri:55,glare:0,btSpk:false};
 const link={jit:.35,loss:3,btBase:38,dropUntil:0,stormUntil:0};
 const truth={dispLat:55,camOff:0,audLat:38};
@@ -1514,7 +1516,7 @@ function buildRow(){const key=settings.rowTags.join(',');if(fbKey===key)return;f
 let lastTake=null;
 function renderSlate(){
   {const tc=$('#vTake').closest('.cell');if(lastTake!==null&&slate.take!==lastTake&&tc){tc.classList.remove('newtake');void tc.offsetWidth;tc.classList.add('newtake');}lastTake=slate.take;}
-  $('#app').classList.toggle('bigm',!!settings.camBig);
+  $('#app').classList.toggle('bigm',!!settings.camBig);$('#app').classList.toggle('mirror',!!settings.mirror);
   $('#vScene').textContent=slate.scene;$('#vShot').textContent=slate.shot;$('#vTake').textContent=String(slate.take);
   buildRow();$('#fbRow').classList.toggle('many',Object.keys(TAGS).filter(k=>slate[k]).length>2);
   $$('.fb').forEach(b=>{const k=b.dataset.fb;b.textContent=k==='ie'?(slate.ie||'INT/EXT'):k==='dn'?(slate.dn||'DAY/NIGHT'):TAGS[k];b.classList.toggle('on',!!slate[k]);});
@@ -1581,6 +1583,7 @@ function openSettings(expandAdv){
   <div class="grp">
     <div class="row"><div><div class="n">Flip screen 180°</div><div class="s">For holding the phone upside down. iPhones do not turn upside down by themselves. Sideways turns automatically when the phone’s rotation lock is off.</div></div>${tg('flip')}</div>
     <div class="row"><div><div class="n">Camera view: big numbers only</div><div class="s">Hides roll, camera, date, production and director in Camera view. Scene, shot, take and the clock get the space and grow.</div></div>${tg('camBig')}</div>
+    <div class="row"><div><div class="n">Camera view: mirror</div><div class="s">For filming the phone in a mirror. Everything flips left to right in Camera view, except the top strip (status dot, exit) and the MARK button.</div></div>${tg('mirror')}</div>
   </div>
   <h3>DISPLAY</h3>
   <div class="grp">
@@ -1672,7 +1675,7 @@ function mountSettings(){
     sync();
     $$('button',sg).forEach(b=>b.onclick=()=>{settings[k]=(k==='idleS')?+b.dataset.v:b.dataset.v;sync();upd();uiTick();});
   });
-  $$('[data-tg]',shBody).forEach(b=>b.onclick=()=>{const k=b.dataset.tg;settings[k]=!settings[k];b.classList.toggle('on',settings[k]);if(k==='voiceSlate')voiceSync();if(k==='flip'||k==='camBig'){camFitKey='';fit();}upd();uiTick();});
+  $$('[data-tg]',shBody).forEach(b=>b.onclick=()=>{const k=b.dataset.tg;settings[k]=!settings[k];b.classList.toggle('on',settings[k]);if(k==='voiceSlate')voiceSync();if(k==='mirror')$('#app').classList.toggle('mirror',!!settings.mirror);if(k==='flip'||k==='camBig'){camFitKey='';fit();}upd();uiTick();});
   $$('[data-sl]',shBody).forEach(r=>r.oninput=()=>{const k=r.dataset.sl;settings[k]=+r.value;const o=$(`[data-sv="${k}"]`,shBody);
     o.textContent=k==='freezeMs'?(settings[k]/1000).toFixed(1)+' s':k==='flashHold'?settings[k]+' ms':settings[k]+'%';upd();uiTick();warnVol();});
   $$('[data-st]',shBody).forEach(b=>{
