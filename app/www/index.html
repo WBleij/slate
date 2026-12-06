@@ -2215,7 +2215,9 @@ function volPress(el,e){
 }
 ['#volUp','#volDn'].forEach(sel=>{const el=$(sel);el.addEventListener('pointerdown',e=>volPress(el,e));['pointerup','pointerleave','pointercancel'].forEach(n=>el.addEventListener(n,()=>{if(holdOn()){clearTimeout(volHold[el.id]);el.classList.remove('press');}}));});
 ['pointerdown','touchstart','keydown','click'].forEach(n=>document.addEventListener(n,ensureAudio,true));
-document.addEventListener('visibilitychange',()=>{if(document.hidden)persist(true);else ensureAudio();});addEventListener('pagehide',()=>persist(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persist(true);else ensureAudio();});
+// warm the audio up before the first mark: a context created at the first beep starts late and clicks
+ensureAudio();addEventListener('pointerdown',ensureAudio,{passive:true});addEventListener('pagehide',()=>persist(true));
 setInterval(audStat,700);
 document.addEventListener('keydown',e=>{
   if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
