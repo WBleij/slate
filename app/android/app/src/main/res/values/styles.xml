@@ -22,6 +22,5 @@
         <item name="android:background">@drawable/splash</item>
         <item name="windowSplashScreenBackground">#14B414</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
-        <item name="windowSplashScreenBrandingImage">@drawable/ps_brand</item>
     </style>
 </resources>
