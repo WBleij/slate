@@ -41,6 +41,14 @@ public class MainActivity extends BridgeActivity {
         } catch (Exception ignored) { }
         getBridge().getWebView().addJavascriptInterface(new Object() {
             @JavascriptInterface public void setVol(boolean on) { volOn = on; }
+            @JavascriptInterface public String modes() { // screen modes, for the frame log
+                try {
+                    Display d = getWindowManager().getDefaultDisplay();
+                    StringBuilder sb = new StringBuilder();
+                    for (Display.Mode m : d.getSupportedModes()) sb.append(m.getPhysicalWidth()).append('x').append(m.getPhysicalHeight()).append('@').append(m.getRefreshRate()).append(' ');
+                    return sb.append("| now ").append(d.getRefreshRate()).toString();
+                } catch (Exception e) { return "n/a"; }
+            }
             // a WebView cannot download a blob, so the page hands us the text and we put it in Downloads
             @JavascriptInterface public boolean saveFile(String name, String text) {
                 try {

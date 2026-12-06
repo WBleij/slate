@@ -1149,7 +1149,7 @@ function flFrame(t,f,raw){
 }
 function flText(){
   const g=FL.gaps.slice().sort((a,b)=>a-b),med=g.length?g[g.length>>1]:0;
-  const h=['# slate frame log','# ua '+navigator.userAgent,'# fps '+src.cfg.txt+' rate '+src.cfg.rate,'# btComp '+settings.btComp+' advMs '+settings.advMs+' calibrated '+settings.calibrated+' calSig '+settings.calSig+' curSig '+curSig(),'# raf median gap ms '+med.toFixed(2)+' dpr '+devicePixelRatio,'# wall at t=0 ms: '+new Date(PH.t0).toISOString(),'# F=frame change (shown,raw floor,dispPos,est.o)  S=state every 0.5s (est.o,err ms,txt,coast)  P=BLE packet (frame count N,bound,rssi)  G=late draw (gap ms)  M=mark','type,t_ms,wall,a,b,c,d,e'];
+  const h=['# slate frame log','# ua '+navigator.userAgent,'# fps '+src.cfg.txt+' rate '+src.cfg.rate,'# btComp '+settings.btComp+' advMs '+settings.advMs+' calibrated '+settings.calibrated+' calSig '+settings.calSig+' curSig '+curSig(),'# raf median gap ms '+med.toFixed(2)+' dpr '+devicePixelRatio,'# screen modes '+(()=>{try{return window.SlateNative&&SlateNative.modes?SlateNative.modes():'n/a';}catch(e){return 'n/a';}})(),'# wall at t=0 ms: '+new Date(PH.t0).toISOString(),'# F=frame change (shown,raw floor,dispPos,est.o)  S=state every 0.5s (est.o,err ms,txt,coast)  P=BLE packet (frame count N,bound,rssi)  G=late draw (gap ms)  M=mark','type,t_ms,wall,a,b,c,d,e'];
   return h.concat(FL.rows.map(r=>r[0]+','+r[1].toFixed(1)+','+todStr(r[1])+','+r.slice(2).join(','))).join('\n');
 }
 function flSave(){
