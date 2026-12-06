@@ -1,1 +1,1 @@
-{ "appId": "app.slate.timecode", "appName": "Slate", "webDir": "www", "android": { "allowMixedContent": false } }
+{ "appId": "app.slate.timecode", "appName": "PandaSlate", "webDir": "www", "android": { "allowMixedContent": false } }
