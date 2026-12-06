@@ -1928,7 +1928,7 @@ async function bleAddNative(){
   for(let i=0;i<150&&!bn.err;i++){await new Promise(r=>setTimeout(r,100));if(bn.seen.size&&i>=20)break;if(i>=30&&!bn.ask)break;}
   if(bn.err){ble.err=bn.err;return;}
   const c=[...bn.seen].filter(([a])=>!bn.ents.has(a)).sort((x,y)=>y[1].rssi-x[1].rssi)[0];
-  if(!c){if(!ble.devs.length)SlateNative.bleStop();ble.err=bn.seen.size?'That Sync E is already added.':bn.ask?'Allow Bluetooth in the pop-up, then tap Add again.':'No Sync E found. Is it on, close by, and sending timecode? (Bluetooth adverts heard: '+bn.heard+')';return;}
+  if(!c){if(!ble.devs.length)SlateNative.bleStop();ble.err=bn.seen.size?'That Sync E is already added.':bn.ask?'Allow Bluetooth in the pop-up, then tap Add again.':'No Sync E found. Is it on, close by, and sending timecode? (Bluetooth adverts heard: '+bn.heard+'. If this is 0: allow Location for Slate and switch Location on in the phone.)';return;}
   const [addr,v]=c,first=!ble.on;
   if(first){ble.saved=units.map(u=>({on:u.on,tr:u.tr}));units.forEach(u=>{u.on=false;u.real=false;u.kind='';unitReset(u);});ble.on=true;}
   const u=units.find(x=>!x.real);u.on=true;u.real=true;u.kind='ble';u.tr='BT';unitReset(u);
