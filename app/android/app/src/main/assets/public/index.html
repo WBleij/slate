@@ -1153,8 +1153,10 @@ function flText(){
   return h.concat(FL.rows.map(r=>r[0]+','+r[1].toFixed(1)+','+todStr(r[1])+','+r.slice(2).join(','))).join('\n');
 }
 function flSave(){
+  const nm='slate-framelog-'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19)+'.csv';
+  if(window.SlateNative&&SlateNative.saveFile)return SlateNative.saveFile(nm,flText());
   const b=new Blob([flText()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);
-  a.download='slate-framelog-'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,19)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href);},2000);
+  a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href);},2000);return true;
 }
 
 /* ---------- digits (7-seg SVG) ---------- */
@@ -1667,7 +1669,7 @@ function mountSettings(){
     const A=$('#audNote',shBody);if(A)A.textContent=settings.audMode==='auto'?`iPhone reports ${audReported()} ms${demo.btSpk?' (Bluetooth speaker: less exact)':''}.`:'Set by hand.';
     const F=$('#flkWarn',shBody);if(F){const low=settings.night||(settings.brightMode==='custom'&&settings.bright<70)||(settings.brightMode==='system'&&demo.sysBri<70)||settings.idleS>0;F.style.display=low?'flex':'none';}
   };
-  {const go=$('#flGo',shBody),sv=$('#flSave',shBody),r=$('#flRes',shBody);if(go){const ui=()=>{go.textContent=FL.on?'Stop':'Start';r.textContent=FL.on?'Recording… '+FL.rows.length+' lines. Close Settings and go film.':FL.rows.length?FL.rows.length+' lines kept. Tap Save to download the file.':'Records what the screen shows, so we can find the wrong frames.';};ui();go.onclick=()=>{if(FL.on)flStop();else flStart();ui();};sv.onclick=()=>{if(!FL.rows.length){r.textContent='Nothing recorded yet.';return;}flSave();r.textContent='Saved to Downloads ('+FL.rows.length+' lines).';};}}
+  {const go=$('#flGo',shBody),sv=$('#flSave',shBody),r=$('#flRes',shBody);if(go){const ui=()=>{go.textContent=FL.on?'Stop':'Start';r.textContent=FL.on?'Recording… '+FL.rows.length+' lines. Close Settings and go film.':FL.rows.length?FL.rows.length+' lines kept. Tap Save to download the file.':'Records what the screen shows, so we can find the wrong frames.';};ui();go.onclick=()=>{if(FL.on)flStop();else flStart();ui();};sv.onclick=()=>{if(!FL.rows.length){r.textContent='Nothing recorded yet.';return;}r.textContent=flSave()?'Saved to Downloads ('+FL.rows.length+' lines).':'Could not save the file.';};}}
   {const vt=$('#voiceTest',shBody);if(vt)vt.onclick=()=>{const r=$('#voiceTestRes',shBody);let n=0;try{n=(speechSynthesis.getVoices()||[]).length;}catch(e){}r.textContent='Voices found: '+n+'. Trying…';speakSlate('12 B, 3, 7',()=>{},(ok,msg)=>{r.textContent=(ok?'Heard it? Then it works. ':'No sound: ')+msg+' · voices found: '+n+'.';});};}
   $$('[data-seg]',shBody).forEach(sg=>{
     const k=sg.dataset.seg;
@@ -1856,6 +1858,7 @@ function bleDevStatus(e){
 async function bleAdd(){
   ble.err='';
   if(ltc.on){ble.err='Stop the cable first (below), then add the Sync E.';return;}
+  if(!navigator.bluetooth&&window.SlateNative){ble.err='Bluetooth is not in the app yet. For now use the Slate page in Chrome.';return;}
   if(!navigator.bluetooth){ble.err='Bluetooth is not available here. Open the page in Chrome on Android, as its own page (not inside claude.ai).';return;}
   if(ble.devs.length>=units.length){ble.err='All '+units.length+' places are used.';return;}
   let dev;

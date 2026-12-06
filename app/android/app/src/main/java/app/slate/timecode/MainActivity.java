@@ -1,11 +1,19 @@
 package app.slate.timecode;
 
+import android.content.ContentValues;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.view.Display;
 import android.view.KeyEvent;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import com.getcapacitor.BridgeActivity;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 
 public class MainActivity extends BridgeActivity {
     // the page tells us whether the volume buttons should mark (Settings > Volume buttons mark)
@@ -28,6 +36,24 @@ public class MainActivity extends BridgeActivity {
         } catch (Exception ignored) { }
         getBridge().getWebView().addJavascriptInterface(new Object() {
             @JavascriptInterface public void setVol(boolean on) { volOn = on; }
+            // a WebView cannot download a blob, so the page hands us the text and we put it in Downloads
+            @JavascriptInterface public boolean saveFile(String name, String text) {
+                try {
+                    byte[] b = text.getBytes("UTF-8");
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        ContentValues v = new ContentValues();
+                        v.put(MediaStore.Downloads.DISPLAY_NAME, name);
+                        v.put(MediaStore.Downloads.MIME_TYPE, "text/csv");
+                        v.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                        Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                        if (u == null) return false;
+                        try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(b); }
+                    } else {
+                        try (OutputStream o = new FileOutputStream(new File(getExternalFilesDir(null), name))) { o.write(b); }
+                    }
+                    return true;
+                } catch (Exception e) { return false; }
+            }
         }, "SlateNative");
     }
 
