@@ -767,16 +767,16 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     <div style="font-size:12px;color:#8a8f99;margin:-2px 0 10px">A phone only shows upright content when turned upside down if “Flip screen 180°” is on in Settings.</div>
     <div class="pr"><label>View</label><div class="pseg" id="viewSeg"><button data-v="sim">Simulator</button><button data-v="real">Full screen (real phone)</button></div></div>
     <div class="brow"><button class="pbtn" id="fsBtn">⛶ Browser fullscreen</button></div>
-    <div style="font-size:12px;color:#8a8f99;line-height:1.5;margin-top:6px">Open this page on your own phone: it switches to full screen by itself. The timecode box link is simulated there, but flash, beep, calibration and the report are real.</div>
+    <div style="font-size:12px;color:#8a8f99;line-height:1.5;margin-top:6px">Open this page on your own phone: it switches to full screen by itself. The TC device link is simulated there, but flash, beep, calibration and the report are real.</div>
     <h4>Linked phones (simulated)</h4>
     <div class="pr"><label>Network</label><div class="pseg" id="netSeg"><button data-n="wifi">Wi‑Fi</button><button data-n="bt">Bluetooth</button><button data-n="poor">Poor</button></div></div>
     <div id="peerCtl"></div>
     <div style="margin-top:6px"><div style="font-size:12px;color:#8a8f99;line-height:1.5">The linked phones appear as small phones beside the big one. Tap one to link or unlink it.</div></div>
-    <h4>timecode boxes (simulated)</h4>
+    <h4>TC devices (simulated)</h4>
     <div style="font-size:12px;color:#8a8f99;margin-bottom:4px">A phone has one USB-C port, so only one unit can be on USB (more would need a powered hub).</div>
     <div id="unitCtl"></div>
     <div class="brow" id="scRow"><button class="pbtn" data-sc="good">Good day</button><button class="pbtn" data-sc="rf">Crowded RF</button><button class="pbtn" data-sc="dead">One unit dead</button><button class="pbtn" data-sc="usb">USB only</button><button class="pbtn" data-sc="mixed">USB + BT</button></div>
-    <div class="pr"><label>timecode box sends</label>
+    <div class="pr"><label>TC device sends</label>
       <select id="fpsSel"><option value="23.976">23.976 fps</option><option value="24">24 fps</option><option value="25" selected>25 fps</option><option value="29.97">29.97 DF</option><option value="30">30 fps</option></select></div>
     <div class="pr"><label>Jam start TC</label><span><input type="text" id="jamTc" value="10:00:00:00"> <button class="pbtn" id="jamBtn">Jam</button></span></div>
     <div class="brow"><button class="pbtn" id="jamTod">Jam to time of day</button><button class="pbtn warn" id="rejUp">Re-jam +1 min</button><button class="pbtn warn" id="rejDn">Re-jam −90 s</button></div>
@@ -821,7 +821,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
   <div class="pb tour" id="tabTour" style="display:none"><h4>Guided tour</h4><div id="tourBox"></div></div>
   <div class="pb how" id="tabHow" style="display:none">
     <h5>What this is</h5>
-    <p>A vertical film slate for phone. It reads timecode from one or more <b>timecode box</b> units over USB or Bluetooth, shows it huge, and when you hit <b>MARK</b> it flashes, beeps, freezes the timecode for 1 s and logs the exact frame. Everything on the left is simulated: the units, their Bluetooth, the camera. Use the controls to break things and watch the app cope.</p>
+    <p>A vertical film slate for phone. It reads timecode from one or more <b>TC device</b> units over USB or Bluetooth, shows it huge, and when you hit <b>MARK</b> it flashes, beeps, freezes the timecode for 1 s and logs the exact frame. Everything on the left is simulated: the units, their Bluetooth, the camera. Use the controls to break things and watch the app cope.</p>
 
     <h5>1 · Getting steady time out of messy Bluetooth</h5>
     <p>Each Bluetooth message says “the timecode is frame N”, but it arrives late by a random amount, and it only has whole frames. Averaging that would be wrong, because lateness only ever makes a message <i>older</i>, never newer. So the app does the opposite:</p>
@@ -832,7 +832,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     </ul>
     <p>Watch the graph: the blue dots are raw and messy, the yellow line is the fused clock and stays flat inside the band.</p>
 
-    <h5>2 · Using several timecode boxes</h5>
+    <h5>2 · Using several TC devices</h5>
     <ul>
       <li>They all carry the same timecode, so every unit is another set of lottery tickets for a good message. More units, tighter lock.</li>
       <li>The units are <b>cross-checked</b>. A unit that disagrees (try the Δ button in the unit list) is thrown out and flagged, and the dot turns amber.</li>
@@ -841,7 +841,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     </ul>
 
     <h5>3 · When Bluetooth drops</h5>
-    <p>A timecode box keeps perfect time by itself (it drifts less than a frame in 24 hours). So the slate <b>coasts</b>: it keeps counting, shows <code>COAST</code>, and the error figure slowly grows. Marks made while coasting get the amber flash and a double beep.</p>
+    <p>A TC device keeps perfect time by itself (it drifts less than a frame in 24 hours). So the slate <b>coasts</b>: it keeps counting, shows <code>COAST</code>, and the error figure slowly grows. Marks made while coasting get the amber flash and a double beep.</p>
 
     <h5>4 · Constant delays (settings)</h5>
     <ul>
@@ -859,7 +859,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
       <li>The timecode freezes for 1 s on the marked frame. A line under it counts down.</li>
       <li>Tap the last mark to flag it <b>Good ✓</b> or <b>NG ✗</b>, add a note, or delete it. <b>VIEW</b> switches to Camera view (see below).</li>
       <li>Hold-to-mark (Settings → Triggers) is optional and stays in sync, because everything follows the delayed mark moment.</li>
-      <li>If the box’s frame rate changes mid-session, a warning appears and the report flags it.</li>
+      <li>If the device’s frame rate changes mid-session, a warning appears and the report flags it.</li>
     </ul>
 
     <h5>7 · Brightness and loudness</h5>
@@ -871,7 +871,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     <h5>8 · Beep delay</h5>
 <p>A phone speaker, and especially a Bluetooth speaker, plays sound late. iOS reports a delay for the built-in speaker, the app uses it (Auto), and you can fine-tune by ear in the footage. A Bluetooth speaker reports less exactly, so the app warns you; try “Bluetooth speaker connected” and look at “Beep vs flash”. Sound also travels about 3 ms per meter to the microphone, which no app can fix.</p>
 <h5>9 · Re-jam warning</h5>
-<p>If the box’s timecode suddenly jumps, the dot turns amber (“TC JUMP?”), and after about a second the slate follows the jump, shows a warning, vibrates, plays four soft tones (you can turn that off), goes amber for 10 s and writes it in the report. Try the Re-jam buttons.</p>
+<p>If the device’s timecode suddenly jumps, the dot turns amber (“TC JUMP?”), and after about a second the slate follows the jump, shows a warning, vibrates, plays four soft tones (you can turn that off), goes amber for 10 s and writes it in the report. Try the Re-jam buttons.</p>
 <h5>10 · Daylight, flicker, standby</h5>
 <ul>
 <li><b>Daylight mode</b> makes the slate light with dark text. The timecode bar stays black with white digits. The flash goes black so it still shows.</li>
@@ -887,13 +887,13 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
 <h5>Camera view</h5>
 <p>When you hold the slate up to a camera, the editor should only see slate info and timecode. <b>VIEW</b> hides everything else: the reliability chip, the units, the last-mark strip, the buttons. What stays is a big slate, the timecode and a quiet dark MARK button (volume buttons also mark). Everything except MARK ignores touches, and MARK needs a 0.3 s press, so a bump does nothing. A tiny dot in the top-left corner stays: dim green when all is well, amber or red if something needs attention (sync, calibration, a linked phone). After a mark it switches back to the normal view by itself (after 4 s by default, adjustable or off), so you can set the next take. You can also hold that corner to go back, or tap it to see in faint text why the dot is amber or red. After every mark the dot pulses green (all marked on time), amber (something late or off) or red (a mark failed).</p>
 <h5>13 · Linking several phones</h5>
-<p>Every camera has its own phone and its own timecode boxes, all jammed to the same timecode. So the phones already share a clock and never need to sync with each other. When you mark, your phone picks a moment a little in the future, such as 02:30:02:10, and sends <b>“flash at 02:30:02:10”</b> to the others. Each phone flashes when <b>its own</b> timecode reaches that number. A slow message only matters if it arrives after that moment, so your mark fires a bit later (about 60–200 ms) to give it time. Messages are sent three times so a lost packet does not matter.</p>
+<p>Every camera has its own phone and its own TC devices, all jammed to the same timecode. So the phones already share a clock and never need to sync with each other. When you mark, your phone picks a moment a little in the future, such as 02:30:02:10, and sends <b>“flash at 02:30:02:10”</b> to the others. Each phone flashes when <b>its own</b> timecode reaches that number. A slow message only matters if it arrives after that moment, so your mark fires a bit later (about 60–200 ms) to give it time. Messages are sent three times so a lost packet does not matter.</p>
 <p>Each phone logs the timecode of <b>its own</b> flash, so even a late phone writes an honest mark. The checks: a phone whose timecode differs is not triggered (re-jam it), a phone that is not calibrated is flagged (its flash is late by its screen delay), and the report has a “linked phones” column. Any phone can mark the group.</p>
 <h5>14 · Samsung Galaxy and your own phone</h5>
-<p>Pick “Galaxy S25 Ultra” in the demo panel to see the Android version (punch-hole camera, volume keys on the right). Open this page on a real phone and it switches to full screen by itself. The timecode box link is simulated there, but the flash, beep, calibration pattern and report are real, so you can film the calibration with a real camera. A web page cannot read the volume buttons or Bluetooth timecode boxes; the native app can. Android has its own audio delay, which the “beep delay” setting and calibration cover.</p>
+<p>Pick “Galaxy S25 Ultra” in the demo panel to see the Android version (punch-hole camera, volume keys on the right). Open this page on a real phone and it switches to full screen by itself. The TC device link is simulated there, but the flash, beep, calibration pattern and report are real, so you can film the calibration with a real camera. A web page cannot read the volume buttons or Bluetooth TC devices; the native app can. Android has its own audio delay, which the “beep delay” setting and calibration cover.</p>
 <h5>Building it for real</h5>
     <ul>
-      <li>USB: The maker’s own app reads the box over USB as MIDI timecode, so CoreMIDI is the way in.</li>
+      <li>USB: The maker’s own app reads the device over USB as MIDI timecode, so CoreMIDI is the way in.</li>
       <li>Bluetooth: The Bluetooth protocol isn’t public. It must be captured from their app (for example with Apple’s PacketLogger or nRF Connect) and written into the Bluetooth adapter. The filter above stays the same.</li>
       <li>The screen brightness, keeping the screen awake, portrait lock, the volume buttons and the iOS share sheet for the report can all be done on iOS; here they are simulated or left out.</li>
     </ul>
@@ -1031,7 +1031,7 @@ function doJump(newo,t){
   lastShown=-1e12;est.rejamUntil=t+10000;
   if(usePhone())return;
   const txt=fmtFrames(dF);events.push({wall:new Date(),msg:'Timecode jumped '+txt});
-  showToast('⚠ Timecode jumped '+txt+' (timecode box re-jammed?). Check every camera and recorder.');
+  showToast('⚠ Timecode jumped '+txt+' (TC device re-jammed?). Check every camera and recorder.');
   try{if(navigator.vibrate)navigator.vibrate([200,100,200,100,200]);}catch(e){}
   if(settings.jamAlert&&demo.sound&&typeof alertTone==='function')alertTone();
 }
@@ -1477,7 +1477,7 @@ function uiTick(){
   // pills
   {const on=units.filter(actU),many=on.length>3,pr=peers.filter(q=>q.on),dotm=pr.length>0;
    let h='';
-   if(many){const ag=on.filter(u=>u.o!==null&&u.agree).length;const c=ag===on.length?'ok':ag===0?'bad':'warn';h+=`<div class="pill ${c}" title="timecode boxes agreeing"><i></i>${ag}/${on.length}</div>`;}
+   if(many){const ag=on.filter(u=>u.o!==null&&u.agree).length;const c=ag===on.length?'ok':ag===0?'bad':'warn';h+=`<div class="pill ${c}" title="TC devices agreeing"><i></i>${ag}/${on.length}</div>`;}
    else if(!usePhone())h+=units.filter(u=>actU(u)||(!on.length&&+u.id<=1)).map(u=>{
     let c='ok';if(!actU(u))c='off';else if(u.o===null)c='bad';else if(!u.agree)c='warn';
     return `<div class="pill ${c}${dotm?' dot':''}" title="Unit ${u.id}"><i></i>${u.kind==='ltc'?'<em>LTC</em>':u.id+(u.tr==='USB'?'<em>USB</em>':'')}</div>`;}).join('');
@@ -1660,7 +1660,7 @@ function openSettings(expandAdv){
     <div class="row"><div><div class="n">Screen → camera delay</div><div class="s">Advance the shown time by this much. Saved per camera (now: ${slate.cam}).</div></div>${stepper('advMs',' ms')}</div>
     <div class="row"><div><div class="n">Mark sound</div><div class="s">Pop + sweep: a hard-edged pop with a short rising sweep. Easiest for software and editors to line up. Plain tone: a simple 1 kHz beep.</div></div><div class="seg" data-seg="markSound" style="flex-wrap:wrap"><button data-v="pop">Pop + sweep</button><button data-v="tone">Plain tone</button><button data-v="hi">High beep</button><button data-v="dbl">Double beep</button><button data-v="click">Hard click</button><button data-v="siren">Siren</button></div></div>
     <div class="row"><div><div class="n">Test the mark sound</div><div class="s">Plays the chosen sound at your beep level.</div></div><button class="btn g" id="sndTest" style="flex:none;padding:8px 14px">Play</button></div>
-    <div class="row"><div><div class="n">Timecode burst (LTC)</div><div class="s">Plays one second of timecode as sound right before the beep, so recorders and cameras without a timecode box still get it on their audio. Tip: hold the boom mic next to the camera mic. Sound is slow (1 ms per 34 cm), so two mics at the same distance hear it equally late and stay in sync with each other. The flash and pop still do the exact sync.</div></div>${tg('ltcBurst')}</div>
+    <div class="row"><div><div class="n">Timecode burst (LTC)</div><div class="s">Plays one second of timecode as sound right before the beep, so recorders and cameras without a TC device still get it on their audio. Tip: hold the boom mic next to the camera mic. Sound is slow (1 ms per 34 cm), so two mics at the same distance hear it equally late and stay in sync with each other. The flash and pop still do the exact sync.</div></div>${tg('ltcBurst')}</div>
     <div class="row"><div><div class="n">Extra loud (harsh)</div><div class="s">A buzzier beep that cuts through noise. It cannot go past the phone’s own volume, so keep that at max. Off by default.</div></div>${tg('loud')}</div>
     <div class="row"><div><div class="n">Beep delay</div><div class="s" id="audNote"></div></div><div class="seg" data-seg="audMode"><button data-v="auto">Auto</button><button data-v="manual">Manual</button></div></div>
     <div class="row" id="rowAudMs"><div class="n">Manual beep delay</div>${stepper('audMs',' ms',5)}</div>
@@ -1774,9 +1774,9 @@ function ltcStatus(){
   if(ltc.words&&t-ltc.lastAt<800&&est.locked)return 'Reading timecode · '+ltc.tc+' · '+src.cfg.txt+' fps';
   if(ltc.words&&t-ltc.lastAt<800)return 'Reading timecode… getting a lock';
   if(t-ltc.lvlAt>1500)return 'No audio coming in. Check the app can use the microphone.';
-  if(ltc.pk<0.01)return 'No signal. Check the cable, the adapter, and that the timecode box is sending LTC.';
-  if(ltc.pk<0.03)return 'Signal is very quiet. Raise the timecode box output or try another input.';
-  if(ltc.pk>0.98)return 'Signal is too loud and clipping. Lower the timecode box output.';
+  if(ltc.pk<0.01)return 'No signal. Check the cable, the adapter, and that the TC device is sending LTC.';
+  if(ltc.pk<0.03)return 'Signal is very quiet. Raise the TC device output or try another input.';
+  if(ltc.pk>0.98)return 'Signal is too loud and clipping. Lower the TC device output.';
   return 'Hearing sound but cannot read timecode. It may not be LTC, or the volume is off.';
 }
 async function ltcList(){try{const d=await navigator.mediaDevices.enumerateDevices();ltc.devs=d.filter(x=>x.kind==='audioinput');const c=ltc.devs.find(x=>x.deviceId===settings.ltcDev);ltc.devName=c?(c.label||'Input'):'Phone default';}catch(e){}}
@@ -1857,7 +1857,7 @@ function ltcMsg(e){
 }
 setInterval(()=>{if(curSheet!=='sync')return;const m=$('#ltcMeter',shBody);if(!m)return;const p=ltc.pk;m.style.width=Math.min(100,Math.sqrt(p)*100)+'%';m.style.background=p<0.03?'var(--red)':p>0.98?'var(--amb)':'var(--grn)';const s=$('#ltcSt',shBody);if(s)s.textContent=ltcStatus();},120);
 
-/* ---------- timecode box over Bluetooth (it shouts its timecode in Bluetooth adverts) ---------- */
+/* ---------- TC device over Bluetooth (it shouts its timecode in Bluetooth adverts) ---------- */
 const ble={on:false,devs:[],saved:null,err:''};
 function bleDevStatus(e){
   if(e.n&&e.rs&&now()-e.rs<20000&&now()-e.last>2500)return 'Listening again (restart '+e.rc+')…';
@@ -1867,14 +1867,14 @@ function bleDevStatus(e){
 }
 async function bleAdd(){
   ble.err='';
-  if(ltc.on){ble.err='Stop the cable first (below), then add the timecode box.';return;}
+  if(ltc.on){ble.err='Stop the cable first (below), then add the TC device.';return;}
   if(window.SlateNative&&SlateNative.bleStart){if(ble.devs.length>=units.length){ble.err='All '+units.length+' places are used.';return;}return bleAddNative();}
   if(!navigator.bluetooth){ble.err='Bluetooth is not available here. Open the page in Chrome on Android, as its own page (not inside claude.ai).';return;}
   if(ble.devs.length>=units.length){ble.err='All '+units.length+' places are used.';return;}
   let dev;
   try{dev=await navigator.bluetooth.requestDevice({filters:[{services:[0xFDAC]},{manufacturerData:[{companyIdentifier:0x043F}]}],optionalServices:[0xFDAC],optionalManufacturerData:[0x043F]});}
   catch(e){if(e&&e.name!=='NotFoundError')ble.err=(e.name==='SecurityError'||e.name==='NotAllowedError')?'Bluetooth is blocked for this page. Allow it in Chrome and turn on Bluetooth and Location.':((e&&e.message)||'Could not open Bluetooth.');return;}
-  if(ble.devs.some(d=>d.dev.id===dev.id)){ble.err='That timecode box is already added.';return;}
+  if(ble.devs.some(d=>d.dev.id===dev.id)){ble.err='That TC device is already added.';return;}
   if(typeof dev.watchAdvertisements!=='function'){ble.err='This Chrome cannot listen to Bluetooth messages yet. In Chrome open chrome://flags, switch on “Experimental Web Platform features”, restart Chrome, try again.';return;}
   const first=!ble.on;
   if(first){ble.saved=units.map(u=>({on:u.on,tr:u.tr}));units.forEach(u=>{u.on=false;u.real=false;u.kind='';unitReset(u);});ble.on=true;}
@@ -1888,7 +1888,7 @@ async function bleAdd(){
   catch(e){
     dev.removeEventListener('advertisementreceived',ent.h);u.real=false;u.kind='';u.on=false;unitReset(u);
     if(first){units.forEach((x,i)=>{const s=ble.saved[i];if(s){x.on=s.on;x.tr=s.tr;}});ble.on=false;ble.saved=null;}
-    ble.err='Could not listen to this timecode box: '+((e&&e.message)||e);return;
+    ble.err='Could not listen to this TC device: '+((e&&e.message)||e);return;
   }
   ble.devs.push(ent);resetEst();drawUnits(true);persist();
 }
@@ -1907,7 +1907,7 @@ function bleTc(ent,ta,fb,h,mi,s,f){
   let cfg=null;
   if(fb===23)cfg=RATES['23.976'];else if(fb===24)cfg=src.cfg.nom===24?src.cfg:RATES['24'];else if(fb===25)cfg=RATES['25'];else if(fb===29)cfg=RATES['29.97'];else if(fb===30)cfg=(src.cfg.nom===30&&!src.cfg.df)?src.cfg:RATES['30'];
   if(!cfg||h>23||mi>59||s>59||f>=cfg.nom){ent.bad++;return;}
-  if(cfg!==src.cfg){const old=src.cfg.txt;src.cfg=cfg;const fs=$('#fpsSel');if(fs)fs.value=fpsKey();resetEst();shownKey='';showToast('Frame speed from the timecode box: '+cfg.txt+' fps'+(old!==cfg.txt?' (was '+old+')':''));return;}
+  if(cfg!==src.cfg){const old=src.cfg.txt;src.cfg=cfg;const fs=$('#fpsSel');if(fs)fs.value=fpsKey();resetEst();shownKey='';showToast('Frame speed from the TC device: '+cfg.txt+' fps'+(old!==cfg.txt?' (was '+old+')':''));return;}
   const N=tcToF(h,mi,s,f,cfg);
   ent.tc=`${pad(h)}:${pad(mi)}:${pad(s)}${cfg.df?';':':'}${pad(f)}`;ent.n++;ent.last=ta;
   const bb=N-cfg.rate*(ta-settings.btComp)/1000;
@@ -1938,11 +1938,11 @@ async function bleAddNative(){
   for(let i=0;i<150&&!bn.err;i++){await new Promise(r=>setTimeout(r,100));if(bn.seen.size&&i>=20)break;if(i>=30&&!bn.ask)break;}
   if(bn.err){ble.err=bn.err;return;}
   const c=[...bn.seen].filter(([a])=>!bn.ents.has(a)).sort((x,y)=>y[1].rssi-x[1].rssi)[0];
-  if(!c){if(!ble.devs.length)SlateNative.bleStop();ble.err=bn.seen.size?'That timecode box is already added.':bn.ask?'Allow Bluetooth in the pop-up, then tap Add again.':'No timecode box found. Is it on, close by, and sending timecode? (Bluetooth adverts heard: '+bn.heard+'. '+(window.__bleDbg||'no scan info')+')';return;}
+  if(!c){if(!ble.devs.length)SlateNative.bleStop();ble.err=bn.seen.size?'That TC device is already added.':bn.ask?'Allow Bluetooth in the pop-up, then tap Add again.':'No TC device found. Is it on, close by, and sending timecode? (Bluetooth adverts heard: '+bn.heard+'. '+(window.__bleDbg||'no scan info')+')';return;}
   const [addr,v]=c,first=!ble.on;
   if(first){ble.saved=units.map(u=>({on:u.on,tr:u.tr}));units.forEach(u=>{u.on=false;u.real=false;u.kind='';unitReset(u);});ble.on=true;}
   const u=units.find(x=>!x.real);u.on=true;u.real=true;u.kind='ble';u.tr='BT';unitReset(u);
-  const ent={dev:{name:(v.name||'timecode box')+' …'+addr.slice(-5),id:addr,removeEventListener(){}},u,ac:{abort(){}},nat:1,rc:0,rs:0,rf:0,nx:0,since:now(),rssi:v.rssi,last:0,tc:'',n:0,bad:0,h:null,ev:0,sd:0,sk:'',mk:'',mh:'',uu:''};
+  const ent={dev:{name:(v.name||'TC device')+' …'+addr.slice(-5),id:addr,removeEventListener(){}},u,ac:{abort(){}},nat:1,rc:0,rs:0,rf:0,nx:0,since:now(),rssi:v.rssi,last:0,tc:'',n:0,bad:0,h:null,ev:0,sd:0,sk:'',mk:'',mh:'',uu:''};
   bn.ents.set(addr,ent);ble.devs.push(ent);resetEst();drawUnits(true);persist();
   showToast('Added '+ent.dev.name+(bn.seen.size>ble.devs.length?'. Tap Add again for the next one.':''));
 }
@@ -1975,11 +1975,11 @@ function openSync(){
       let st='OK',cl='var(--grn)';
       if(!u.on||(noSim()&&!u.real)){st='Disconnected';cl='var(--dim)';}else if(u.o===null){st='No data';cl='var(--red)';}else if(!u.agree){st='DISAGREES';cl='var(--amb)';}
       const off=(u.o!==null&&est.locked)?((u.o-est.o)*1000/src.cfg.rate):null;
-      return `<div class="row"><div><div class="n"><span style="color:${cl}">●</span> ${u.kind==='ltc'?'Cable (LTC)':'timecode box '+u.id+' · '+(u.tr==='USB'?'USB (MIDI TC)':'Bluetooth')}</div><div class="s">${st}${u.on?` · ${(u.n10/10).toFixed(u.tr==='USB'?0:1)} msg/s`:''}${off!==null?` · ${off>=0?'+':''}${off.toFixed(1)} ms vs fused`:''}</div></div></div>`;
+      return `<div class="row"><div><div class="n"><span style="color:${cl}">●</span> ${u.kind==='ltc'?'Cable (LTC)':'TC device '+u.id+' · '+(u.tr==='USB'?'USB (MIDI TC)':'Bluetooth')}</div><div class="s">${st}${u.on?` · ${(u.n10/10).toFixed(u.tr==='USB'?0:1)} msg/s`:''}${off!==null?` · ${off>=0?'+':''}${off.toFixed(1)} ms vs fused`:''}</div></div></div>`;
     }).join('');
-    const bleHtml=`<h3>TIMECODE BOX BLUETOOTH</h3><div class="grp">${ble.devs.length?ble.devs.map(e=>`<div class="row"><div><div class="n">${e.dev.name||'timecode box'}</div><div class="s">${bleDevStatus(e)}</div></div></div>`).join(''):`<div class="row"><div><div class="n">No timecode box added</div><div class="s">Switch the timecode box on, tap Add, pick it in the list.</div></div></div>`}</div>
+    const bleHtml=`<h3>TC DEVICE BLUETOOTH</h3><div class="grp">${ble.devs.length?ble.devs.map(e=>`<div class="row"><div><div class="n">${e.dev.name||'TC device'}</div><div class="s">${bleDevStatus(e)}</div></div></div>`).join(''):`<div class="row"><div><div class="n">No TC device added</div><div class="s">Switch the TC device on, tap Add, pick it in the list.</div></div></div>`}</div>
       ${ble.err?`<div class="banner amb">${ble.err}</div>`:''}
-      <div class="btns" style="margin-bottom:12px"><button class="btn" id="bleAdd">Add a timecode box</button>${ble.devs.length?'<button class="btn g" id="bleStop">Stop</button>':''}</div>`;
+      <div class="btns" style="margin-bottom:12px"><button class="btn" id="bleAdd">Add a TC device</button>${ble.devs.length?'<button class="btn g" id="bleStop">Stop</button>':''}</div>`;
     const ltcHtml=`<h3>CABLE TIMECODE (LTC)</h3><div class="grp"><div class="row"><div><div class="n">${ltc.on?'Listening':'Listen to the cable'}</div><div class="s" id="ltcSt">${ltcStatus()}</div></div></div>
       ${ltc.on?`<div class="row"><div style="width:100%"><div class="s">Signal level</div><div class="lvlbar"><i id="ltcMeter"></i></div></div></div>
       <div class="row"><div><div class="n">Input</div><div class="s">${ltc.devName||'Phone default'}${ltc.devs.length>1?' · '+ltc.devs.length+' found':''}${window.SlateNative&&SlateNative.audioInputs?'<br>Android sees: '+SlateNative.audioInputs():''}</div></div>${ltc.devs.length>1?'<button class="pbtn" id="ltcDevB">Next input</button>':''}</div>
@@ -1987,17 +1987,17 @@ function openSync(){
       ${ltc.err?`<div class="banner amb">${ltc.err}</div>`:''}
       <div class="btns" style="margin-bottom:12px"><button class="btn ${ltc.on?'g':''}" id="ltcTg">${ltc.on?'Stop listening':'Start listening'}</button></div>`;
     const ph=usePhone();
-    const modeHtml=`<h3>TIME SOURCE</h3><div class="btns"><button class="btn ${ph?'g':''}" id="mTc">timecode box timecode</button><button class="btn ${ph?'':'g'}" id="mPh">Phone clock</button></div>`+
-      (clkAsk==='phone'?`<div class="banner amb"><b>Switch to phone clock?</b><br>The phone’s clock is NOT timecode. It is not connected to any camera or sound recorder. The screen will say “PHONE CLOCK · NOT TIMECODE” so editors can tell, and marks are logged as time of day only.<div class="btns" style="margin-top:8px"><button class="btn" id="mYes">Switch</button><button class="btn g" id="mNo">Cancel</button></div></div>`:clkAsk==='tc'?`<div class="banner amb"><b>Back to timecode box timecode?</b><div class="btns" style="margin-top:8px"><button class="btn" id="mYes">Switch</button><button class="btn g" id="mNo">Cancel</button></div></div>`:'');
+    const modeHtml=`<h3>TIME SOURCE</h3><div class="btns"><button class="btn ${ph?'g':''}" id="mTc">TC device timecode</button><button class="btn ${ph?'':'g'}" id="mPh">Phone clock</button></div>`+
+      (clkAsk==='phone'?`<div class="banner amb"><b>Switch to phone clock?</b><br>The phone’s clock is NOT timecode. It is not connected to any camera or sound recorder. The screen will say “PHONE CLOCK · NOT TIMECODE” so editors can tell, and marks are logged as time of day only.<div class="btns" style="margin-top:8px"><button class="btn" id="mYes">Switch</button><button class="btn g" id="mNo">Cancel</button></div></div>`:clkAsk==='tc'?`<div class="banner amb"><b>Back to TC device timecode?</b><div class="btns" style="margin-top:8px"><button class="btn" id="mYes">Switch</button><button class="btn g" id="mNo">Cancel</button></div></div>`:'');
     if(ph){
       shBody.innerHTML=modeHtml+`<div class="banner amb">Phone clock is on. The bar shows “PHONE CLOCK · NOT TIMECODE”. Marks are logged as time of day (about ±35 ms), not timecode, and are left out of the EDL.</div>
       <div class="grp"><div class="row"><div><div class="n">Hide the clock completely</div><div class="s">Removes the timer from the screen. Flash, beep and the slate still work.</div></div><button class="tg ${settings.hideClock?'on':''}" id="hideTg"></button></div></div>`;
       bindMode();return;
     }
     shBody.innerHTML=modeHtml+bleHtml+ltcHtml+`
-      <div class="info"><b>${est.txt}</b>${est.locked?` · error ±${fmtE(est.e)} ms · ¼ frame is ${(frameMs/4).toFixed(1)} ms`:''}<br>${est.agreeN} of ${units.filter(actU).length} units agree. ${src.cfg.txt} fps from the timecode box.</div>
+      <div class="info"><b>${est.txt}</b>${est.locked?` · error ±${fmtE(est.e)} ms · ¼ frame is ${(frameMs/4).toFixed(1)} ms`:''}<br>${est.agreeN} of ${units.filter(actU).length} units agree. ${src.cfg.txt} fps from the TC device.</div>
       <h3>UNITS</h3><div class="grp">${list}</div>
-      ${est.agreeN===1?'<div class="banner amb">Only one unit is working. Nothing cross-checks it, so a wrong or dropped unit cannot be caught, and the ± is padded. Add a second timecode box if you can.</div>':''}
+      ${est.agreeN===1?'<div class="banner amb">Only one unit is working. Nothing cross-checks it, so a wrong or dropped unit cannot be caught, and the ± is padded. Add a second TC device if you can.</div>':''}
       <h3>CALIBRATION</h3>
       ${est.cal==='ok'?`<div class="banner grn">Calibrated for ${settings.calSig} (screen → camera ${settings.advMs} ms).</div>`:est.cal==='recal'?`<div class="banner amb">Calibrated on ${settings.calSig}, but the slate now uses ${curSig()}. The delay can differ by tens of ms. Recalibrate, or keep it if you have checked.</div>`:`<div class="banner amb">Not calibrated for this camera yet. Marks can be early or late by the screen delay (typically 40–70 ms).</div>`}
       <div class="info" style="margin-top:10px;font-size:12px;color:var(--dim)">The ± figure is the spread of the measurement. It assumes the latency settings are right. Calibrating with the camera folds any remaining error in.</div>
@@ -2018,7 +2018,7 @@ function openSync(){
     if(a)a.onclick=()=>{if(usePhone()){clkAsk='tc';draw();}};
     if(b)b.onclick=()=>{if(!usePhone()){clkAsk='phone';draw();}};
     if(n)n.onclick=()=>{clkAsk=null;draw();};
-    if(y)y.onclick=()=>{settings.clockMode=clkAsk==='phone'?'phone':'tc';if(settings.clockMode==='tc')settings.hideClock=false;clkAsk=null;resetEst();persist();uiTick();draw();showToast(settings.clockMode==='phone'?'Phone clock on. This is NOT timecode.':'Back on timecode box timecode.');};
+    if(y)y.onclick=()=>{settings.clockMode=clkAsk==='phone'?'phone':'tc';if(settings.clockMode==='tc')settings.hideClock=false;clkAsk=null;resetEst();persist();uiTick();draw();showToast(settings.clockMode==='phone'?'Phone clock on. This is NOT timecode.':'Back on TC device timecode.');};
     if(h)h.onclick=()=>{settings.hideClock=!settings.hideClock;persist();uiTick();draw();};
   };
   openSheet('sync','Sync',' ',()=>draw(),()=>draw());
@@ -2257,7 +2257,7 @@ function setUnitState(i,st){
   else{u.on=true;u.tr=st;unitReset(u);if(st==='USB')units.forEach((x,j)=>{if(j!==i&&x.tr==='USB'){x.tr='BT';unitReset(x);}});}
   drawUnitCtl();drawUnits(true);
 }
-function cycleUnit(i){if(noSim()&&!ltc.on&&!ble.on){openSync();return;}if(ltc.on||ble.on){showToast('Live timecode is on. Stop it in Sync first.');return;}const u=units[i];const st=!u.on?'BT':u.tr==='BT'?'USB':'off';setUnitState(i,st);if(st==='USB')showToast('timecode box '+u.id+' on USB. Only one unit can use USB.');}
+function cycleUnit(i){if(noSim()&&!ltc.on&&!ble.on){openSync();return;}if(ltc.on||ble.on){showToast('Live timecode is on. Stop it in Sync first.');return;}const u=units[i];const st=!u.on?'BT':u.tr==='BT'?'USB':'off';setUnitState(i,st);if(st==='USB')showToast('TC device '+u.id+' on USB. Only one unit can use USB.');}
 let unitsHtml='';
 function drawUnits(force){
   const h=units.map((u,i)=>{
@@ -2311,11 +2311,11 @@ $('#btSpkSw').onclick=e=>{demo.btSpk=!demo.btSpk;e.target.classList.toggle('on',
 $('#tClick').onclick=e=>doMark(e,'remote');$('#tPods').onclick=e=>doMark(e,'remote');$('#tWatch').onclick=e=>doMark(e,'watch');
 /* tour */
 const TOUR=[
- {t:'1 · Watch it lock',d:'The timecode appears after about 1.5 s. The chip is the one reliability marker. It turns green only when the timecode is locked, the error is under ¼ frame, and the slate is calibrated for this connection type. The pills are the three timecode boxes.',hl:['#qChip','#tcbar','#pills']},
+ {t:'1 · Watch it lock',d:'The timecode appears after about 1.5 s. The chip is the one reliability marker. It turns green only when the timecode is locked, the error is under ¼ frame, and the slate is calibrated for this connection type. The pills are the three TC devices.',hl:['#qChip','#tcbar','#pills']},
  {t:'2 · Make a mark',d:'The whole slate flashes white (never the timecode bar), the sync beep plays, and the timecode freezes for 1 s. Quality shows in the freeze line and the last-mark dot, not in the flash. The flash comes a moment after the press so the flash and beep line up. See “Mark sync check” in Controls.',hl:['#markBtn','#tcbar'],btn:'Mark now',act:()=>doMark({timeStamp:now()},'panel')},
  {t:'3 · Wreck the Bluetooth',d:'Heavy jitter and 25% packet loss. Watch the blue dots scatter in the graph while the yellow line stays flat.',hl:['#qChip'],btn:'Crowded RF',act:()=>scenario('rf')},
  {t:'4 · One unit lies',d:'Unit 3 now reports 2 frames wrong. It gets thrown out and the dot goes amber with “UNITS DIFFER”.',hl:['#pills','#qChip'],btn:'Make 3 disagree',act:()=>{const u=units[2];u.dis=2;u.bounds=[];u.trustFrom=0;u.wasAgree=undefined;pend=pend.filter(p=>p.u!==u);drawUnitCtl();}},
- {t:'5 · Re-jam',d:'Someone re-jams the timecode box and the timecode jumps. The slate shows a banner, vibrates and plays four soft tones instead of quietly following.',hl:['#qChip','#tcbar'],btn:'Re-jam +1 min',act:()=>{scenario('good');src.startFrames+=Math.round(60*src.cfg.nom);}},
+ {t:'5 · Re-jam',d:'Someone re-jams the TC device and the timecode jumps. The slate shows a banner, vibrates and plays four soft tones instead of quietly following.',hl:['#qChip','#tcbar'],btn:'Re-jam +1 min',act:()=>{scenario('good');src.startFrames+=Math.round(60*src.cfg.nom);}},
  {t:'6 · Calibrate',d:'Run the pattern, read two numbers from the “Pattern capture” box, and the screen→camera delay is set. Then marks line up with the camera.',hl:['#qChip'],btn:'Open calibration',act:()=>openCal()},
  {t:'7 · Link phones',d:'Connect Cam B and Cam C (simulated). A mark on this phone now also flashes theirs. In the demo panel, press “Presses MARK” on B to mark from the other side.',hl:['#bLink'],btn:'Connect both',act:()=>{peers.forEach(p=>{if(!p.on){p.on=true;p.rtt=[];p.lat95=null;p.state='ok';p.seen=now();p.tcDelta=0;}});openLink();}},
  {t:'8 · Marks',d:'All marks, with flags, notes, and CSV or EDL markers for Resolve.',hl:['#bReport'],btn:'Open marks',act:()=>openReport()}
@@ -2418,7 +2418,7 @@ function pingTick(){
 function peerWarn(p){
   const w=[];
   if(p.state==='lost')w.push('<span class="r">No answer</span>');
-  else if(p.state==='tc')w.push(`<span class="r">Its timecode is ${p.tcDelta>0?'+':''}${Math.round(p.tcDelta)} frames different. Re-jam its timecode box. It will not be triggered.</span>`);
+  else if(p.state==='tc')w.push(`<span class="r">Its timecode is ${p.tcDelta>0?'+':''}${Math.round(p.tcDelta)} frames different. Re-jam its TC device. It will not be triggered.</span>`);
   else{
     w.push(`<span class="g">Connected</span> · ${p.lat95===null?'…':Math.round(p.lat95)+' ms'} worst case`);
     if(!p.cal)w.push('<span class="w">Not calibrated: its flash will be about '+p.dispLat+' ms late. Calibrate that phone.</span>');
@@ -2487,7 +2487,7 @@ function openLink(){
     ${peers.map(p=>{const ok=sameCode(p);return `<div class="peer"><div class="top"><div><div class="nm">${p.name}</div><div class="md">${p.model}${ok?'':' · code '+p.code}</div></div><button class="go ${p.on?'off':''}" data-p="${p.id}" ${ok?'':'disabled style="opacity:.35"'}>${ok?(p.on?'Disconnect':'Connect'):'Other code'}</button></div>${p.on?`<div class="st">${peerWarn(p)}</div>`:''}</div>`;}).join('')}
     <h3>OPTIONS</h3>
     <div class="grp"><div class="row"><div><div class="n">Any phone can mark</div><div class="s">A mark on a linked phone flashes this one too.</div></div><button class="sw ${settings.linkAny?'on':''}" id="lkAny"></button></div></div>
-    <div class="info" style="margin-top:10px">Network: ${net.n} (${Math.round(net.base)} ms typical). ${livePeers().length?`Your mark now fires <b>${Math.round(Math.max(sendLead,markLead()))} ms</b> after you tap so everyone catches up.`:'Connect a phone to see the lead time.'}<br><br>Rules: each camera needs its own timecode box on the <b>same jam</b>, and each phone should be calibrated for its camera. Messages go out three times so a lost packet does not matter.</div>`;
+    <div class="info" style="margin-top:10px">Network: ${net.n} (${Math.round(net.base)} ms typical). ${livePeers().length?`Your mark now fires <b>${Math.round(Math.max(sendLead,markLead()))} ms</b> after you tap so everyone catches up.`:'Connect a phone to see the lead time.'}<br><br>Rules: each camera needs its own TC device on the <b>same jam</b>, and each phone should be calibrated for its camera. Messages go out three times so a lost packet does not matter.</div>`;
     $$('[data-p]',shBody).forEach(b=>b.onclick=()=>{const p=peers.find(x=>x.id===b.dataset.p);if(!sameCode(p))return;p.on=!p.on;if(p.on){p.rtt=[];p.lat95=null;p.state='ok';p.seen=now();p.tcDelta=0;}else p.state='off';draw();uiTick();});
     $('#lkAny',shBody).onclick=()=>{settings.linkAny=!settings.linkAny;persist();draw();};
     const lc=$('#lkCode',shBody);lc.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')lc.blur();};
@@ -2545,7 +2545,7 @@ setInterval(miniTick,40);
 setInterval(()=>{const mw=$('#minis');if(view==='real'||mw.style.display==='none')return;mw.style.transform='translateY(-50%)';const hh=mw.scrollHeight,kk=Math.min(1,(innerHeight-30)/Math.max(1,hh));mw.style.transform=`translateY(-50%) scale(${kk})`;},400);
 const TIPS=[
  ['#qChip','Reliability light','Green = the time is locked, accurate and calibrated for this connection. Amber = not calibrated or not fully sure. Red = no lock. Tap for details.'],
- ['#pills','Your timecode boxes','One dot per unit. Green = it agrees with the others. Amber = it disagrees (thrown out). Red = no signal. “USB” = cable.'],
+ ['#pills','Your TC devices','One dot per unit. Green = it agrees with the others. Amber = it disagrees (thrown out). Red = no signal. “USB” = cable.'],
  ['.tcbar','Timecode bar','Hours, minutes, seconds on top, frames below. It never flashes. On a mark it freezes for 1 second so you can read it.'],
  ['#lastMark','Last mark','The timecode of the last flash and how accurate it was. Tap to flag it good or NG and add a note.'],
  ['[data-edit="scene"],#vScene','Scene','Tap the number to type it. − and + change the number. A steps the letter (hold = remove).'],
@@ -2568,7 +2568,7 @@ const TIPS=[
  ['#volUp,#volDn','Volume buttons','These mark when turned on. A website cannot read them on a real phone, the app can.'],
  ['#actBtn','Action button','Can start a mark through a Shortcut (phone).'],
  ['#pwrBtn','Power button','Just the power button.'],
- ['.se','timecode box unit (simulated)','A timecode box box on the table. Tap to connect it by Bluetooth, tap again for USB, again to disconnect. Only one unit can use USB. The light shows if it is sending good timecode.'],
+ ['.se','TC device unit (simulated)','A TC device box on the table. Tap to connect it by Bluetooth, tap again for USB, again to disconnect. Only one unit can use USB. The light shows if it is sending good timecode.'],
  ['.mp','Linked phone (simulated)','This shows what the other camera’s phone shows. It flashes at the same timecode. Tap to link or unlink. The MARK button on it marks from that side.'],
  ['#sheet','Sheet','The panel that slides up for details and settings.']
 ];
