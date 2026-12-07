@@ -651,7 +651,30 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 #xp .xs button{flex:1;border:1.5px solid transparent;background:transparent;color:var(--dim);border-radius:8px;padding:8px;font-weight:700;font-size:13px;transition:all .2s}
 #xp .xs button.on{background:#2a2d35;color:#fff;border-color:var(--grn)}
 #xp .xd{font-size:12px;color:var(--dim);line-height:1.4;margin-top:8px}
-@media(prefers-reduced-motion:reduce){.mr,.mr.in,#xp,#wBox,.dbtn{transition:none;animation:none}}
+.xs{display:flex;gap:4px;background:#0a0b0d;border-radius:10px;padding:2px}
+.xs button{flex:1;border:1.5px solid transparent;background:transparent;color:var(--dim);border-radius:8px;padding:8px;font-weight:700;font-size:13px;transition:all .2s}
+.xs button.on{background:#2a2d35;color:#fff;border-color:var(--grn)}
+#sySeg{flex:none}
+#syScroll{flex:1;min-height:0;overflow:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.dk>.dbtn:not(.dbin){flex:1}
+.dbtn.warn{border-color:var(--amb)}
+.sy-st{background:#16181d;border:1px solid #2d3038;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:12px;cursor:pointer;transition:border-color .2s}
+.sy-st.amb{border-color:#8a5a12;cursor:default}
+.sy-hd{display:flex;align-items:center;gap:8px}
+.pnd{width:20px;height:17px;flex:none;background:currentColor;-webkit-mask:var(--panda) center/contain no-repeat;mask:var(--panda) center/contain no-repeat;transition:color .3s}
+.sy-t{flex:1;min-width:0}.sy-t1{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.sy-t1 b{font-size:15px;font-weight:500;color:#fff}
+.sy-chv{color:var(--dim);display:inline-flex;transition:transform .25s}.sy-chv.open{transform:rotate(180deg)}.sy-chv .ico{margin:0}
+.sy-det{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .28s ease,opacity .22s}.sy-det.on{grid-template-rows:1fr;opacity:1}
+.sy-in{overflow:hidden;min-height:0}.sy-in::before{content:"";display:block;border-top:1px solid #2d3038;margin:9px 0 4px}
+.sy-st .u{display:flex;align-items:center;gap:8px;padding:6px 0}.sy-st .u+.u{border-top:1px solid #23252b}
+.sy-st .ui{display:inline-flex}.sy-st .ui .ico{margin:0;width:14px;height:14px}.sy-st .un{flex:1;color:#fff;font-weight:600}.sy-st .uv{min-width:62px;text-align:right}
+.sy-st .g,.sy-st .ui.g{color:var(--grn)}.sy-st .a{color:var(--amb)}.sy-st .dim{color:var(--dim)}
+.sy-ft{border-top:1px solid #23252b;margin-top:6px;padding-top:8px;line-height:1.7}
+.sy-ln{display:flex;align-items:center}
+.sy-lk{background:none;border:0;color:var(--dim);display:inline-flex;align-items:center;font-size:12px;padding:0}.sy-lk .ico{margin:0 0 0 2px;width:13px;height:13px}
+.sy-cw{display:flex;align-items:center;gap:6px;color:var(--amb);font-size:13px;margin-bottom:7px}.sy-cw .ico{margin:0}
+.tapr{cursor:pointer}.tapr .ico{margin:0;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.mr,.mr.in,#xp,#wBox,.dbtn,.sy-det,.sy-chv{transition:none;animation:none}}
 .mrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid #23252c}
 .mrow:first-child{border-top:0}
 .mrow .nn{font-family:var(--mono);color:var(--dim);font-weight:700;font-size:13px}
@@ -1464,14 +1487,14 @@ function flash(q){
   const l=$('#tcLbl');l.textContent='MARKED';l.style.color=QCOL[q];
   flashTimers.push(setTimeout(()=>{l.textContent='FRAMES';l.style.color='';},settings.freezeMs));
 }
-const ICP={share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12"/><path d="M9 7V4h6v3"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',more:'<path d="M6 9l6 6 6-6"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',note:'<path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5"/>',list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',sync:'<path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
+const ICP={share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12"/><path d="M9 7V4h6v3"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',more:'<path d="M6 9l6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',chev:'<path d="M9 6l6 6-6 6"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',note:'<path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5"/>',list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',sync:'<path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
 const IC=n=>`<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]}</svg>`;
 const ICLINK='<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>';
 function updateLastMark(){
   const m=marks[marks.length-1];
   $('#mkCount').style.display=marks.length?'inline':'none';$('#mkCount').textContent=marks.length;
   if(!m){$('#lmTc').textContent='--:--:--:--';$('#lmInfo').textContent='—';$('#lmQ').textContent='no marks yet';$('#lmDot').style.background='var(--dim)';return;}
-  $('#lmTc').textContent=(m.clk==='phone'&&settings.hideClock)?'MARK #'+m.n:m.tc;
+  $('#lmTc').textContent=mtc(m);
   $('#lmInfo').innerHTML=`${m.clk==='phone'?'<span class="pctag">PHONE CLOCK</span> ':''}${m.scene} · ${m.shot} · T${pad(m.take)}${tagTxt(m)}`;
   const dot=$('#lmDot');dot.style.background={green:'var(--grn)',amber:'var(--amb)',red:'var(--red)'}[m.q];
   $('#lmQ').textContent=(m.e!==null?'±'+fmtE(m.e)+' ms':'no lock')+' · #'+m.n;
@@ -1547,7 +1570,7 @@ function uiTick(){
    $('#pills').innerHTML=h;}
   $$('#pills [data-lk]').forEach(el=>el.onclick=openLink);
   fpsLbl.textContent=src.cfg.txt+' fps';
-  {const ph=usePhone(),hid=ph&&settings.hideClock;const tb=$('#tcbar');tb.classList.toggle('phoneclk',ph);tb.classList.toggle('hid',hid);document.body.classList.toggle('phoneclk',ph);$('#pcNote').innerHTML=hid?'<span>NO CLOCK · PHONE MODE</span>':'<span>PHONE CLOCK · NOT TIMECODE</span>';const ap=$('#app');ap.classList.toggle('pclk',ph&&!hid);ap.classList.toggle('hidc',hid);placeMk();}
+  {const ph=usePhone(),hid=ph&&settings.hideClock;const tb=$('#tcbar');tb.classList.toggle('phoneclk',ph);tb.classList.toggle('hid',hid);document.body.classList.toggle('phoneclk',ph);$('#pcNote').innerHTML=hid?'':'<span>PHONE CLOCK · NOT TIMECODE</span>';const ap=$('#app');ap.classList.toggle('pclk',ph&&!hid);ap.classList.toggle('hidc',hid);placeMk();}
   fitTick();
   {const pulse=now()<camPulseUntil?' pulse '+camPulseCls:'';const pr=peers.filter(q=>q.on),red=est.q==='red'||pr.some(q=>q.state==='lost'||q.state==='tc'),warn=est.q==='amber'||pr.some(q=>!q.cal);
    $('#camDot').className='camdot'+(red?' r':warn?' w':'')+pulse;$('#camHint').textContent=now()<camReasonT?camReason:now()<camHintT?'HOLD EXIT TO LEAVE':'';}
@@ -1617,7 +1640,7 @@ function stepField(k,dl){
 const sheet=$('#sheet'),scrim=$('#scrim'),shBody=$('#shBody');
 let curSheet=null,sheetTimer=null;
 function openSheet(name,title,html,mount,live){
-  curSheet=name;sheet.classList.toggle('compact',name==='edit');sheet.classList.toggle('rep',name==='report');{const c=$('#selAll');if(c)c.remove();selExit=null;}$('#shTitle').textContent=title;shBody.innerHTML=html;
+  curSheet=name;sheet.classList.toggle('compact',name==='edit');sheet.classList.toggle('rep',name==='report'||name==='sync');{const c=$('#selAll');if(c)c.remove();selExit=null;}$('#shTitle').textContent=title;shBody.innerHTML=html;
   sheet.classList.add('on');scrim.classList.add('on');
   if(mount)mount();
   clearInterval(sheetTimer);
@@ -2025,62 +2048,72 @@ function bleStop(){
   ble.on=false;ble.saved=null;resetEst();drawUnits(true);
 }
 
-let clkAsk=null;
+let clkAsk=null,syDet=false;
+function setClockMode(m){settings.clockMode=m;if(m==='tc')settings.hideClock=false;clkAsk=null;resetEst();persist();uiTick();showToast(m==='phone'?'Phone clock on. This is NOT timecode.':'Back on TC device timecode.');}
 function openSync(){
   const draw=()=>{
     if(curSheet!=='sync')return;
-    const frameMs=1000/src.cfg.rate;
-    const list=units.map(u=>{
-      let st='OK',cl='var(--grn)';
-      if(!u.on||(noSim()&&!u.real)){st='Disconnected';cl='var(--dim)';}else if(u.o===null){st='No data';cl='var(--red)';}else if(!u.agree){st='DISAGREES';cl='var(--amb)';}
-      const off=(u.o!==null&&est.locked)?((u.o-est.o)*1000/src.cfg.rate):null;
-      return `<div class="row"><div><div class="n"><span style="color:${cl}">●</span> ${u.kind==='ltc'?'Cable (LTC)':'TC device '+u.id+' · '+(u.tr==='USB'?'USB (MIDI TC)':'Bluetooth')}</div><div class="s">${st}${u.on?` · ${(u.n10/10).toFixed(u.tr==='USB'?0:1)} msg/s`:''}${off!==null?` · ${off>=0?'+':''}${off.toFixed(1)} ms vs fused`:''}</div></div></div>`;
-    }).join('');
-    const bleHtml=`<h3>TC DEVICE BLUETOOTH</h3><div class="grp">${ble.devs.length?ble.devs.map(e=>`<div class="row"><div><div class="n">${e.dev.name||'TC device'}</div><div class="s">${bleDevStatus(e)}</div></div></div>`).join(''):`<div class="row"><div><div class="n">No TC device added</div><div class="s">Switch the TC device on, tap Add, pick it in the list.</div></div></div>`}</div>
-      ${ble.err?`<div class="banner amb">${ble.err}</div>`:''}
-      <div class="btns" style="margin-bottom:12px"><button class="btn" id="bleAdd">Add a TC device</button>${ble.devs.length?'<button class="btn g" id="bleStop">Stop</button>':''}</div>`;
-    const ltcHtml=`<h3>CABLE TIMECODE (LTC)</h3><div class="grp"><div class="row"><div><div class="n">${ltc.on?'Listening':'Listen to the cable'}</div><div class="s" id="ltcSt">${ltcStatus()}</div></div></div>
-      ${ltc.on?`<div class="row"><div style="width:100%"><div class="s">Signal level</div><div class="lvlbar"><i id="ltcMeter"></i></div></div></div>
-      <div class="row"><div><div class="n">Input</div><div class="s">${ltc.devName||'Phone default'}${ltc.devs.length>1?' · '+ltc.devs.length+' found':''}${window.SlateNative&&SlateNative.audioInputs?'<br>Android sees: '+SlateNative.audioInputs():''}</div></div>${ltc.devs.length>1?'<button class="pbtn" id="ltcDevB">Next input</button>':''}</div>
-      <div class="row"><div><div class="n">Delay</div><div class="s">Time the phone needs to hear the cable. Calibrate with the camera.</div></div><div class="step"><button data-lc="-5">−</button><span class="val2">${settings.ltcComp} ms</span><button data-lc="5">+</button></div></div>`:''}</div>
-      ${ltc.err?`<div class="banner amb">${ltc.err}</div>`:''}
-      <div class="btns" style="margin-bottom:12px"><button class="btn ${ltc.on?'g':''}" id="ltcTg">${ltc.on?'Stop listening':'Start listening'}</button></div>`;
+    const sg=$('#sySeg',shBody),sc=$('#syScroll',shBody),dk=$('#syDock',shBody);if(!sc)return;
     const ph=usePhone();
-    const modeHtml=`<h3>TIME SOURCE</h3><div class="btns"><button class="btn ${ph?'g':''}" id="mTc">TC device timecode</button><button class="btn ${ph?'':'g'}" id="mPh">Phone clock</button></div>`+
-      (clkAsk==='phone'?`<div class="banner amb"><b>Switch to phone clock?</b><br>The phone’s clock is NOT timecode. It is not connected to any camera or sound recorder. The screen will say “PHONE CLOCK · NOT TIMECODE” so editors can tell, and marks are logged as time of day only.<div class="btns" style="margin-top:8px"><button class="btn" id="mYes">Switch</button><button class="btn g" id="mNo">Cancel</button></div></div>`:clkAsk==='tc'?`<div class="banner amb"><b>Back to TC device timecode?</b><div class="btns" style="margin-top:8px"><button class="btn" id="mYes">Switch</button><button class="btn g" id="mNo">Cancel</button></div></div>`:'');
+    sg.innerHTML=`<div class="xs"><button data-m="tc" class="${ph?'':'on'}">TC device</button><button data-m="phone" class="${ph?'on':''}">Phone clock</button></div>`;
+    $$('[data-m]',sg).forEach(b=>b.onclick=()=>{
+      if(b.dataset.m==='tc'){if(ph){setClockMode('tc');draw();}}
+      else if(!ph){clkAsk='phone';draw();}
+    });
     if(ph){
-      shBody.innerHTML=modeHtml+`<div class="banner amb">Phone clock is on. The bar shows “PHONE CLOCK · NOT TIMECODE”. Marks are logged as time of day (about ±35 ms), not timecode, and are left out of the EDL.</div>
-      <div class="grp"><div class="row"><div><div class="n">Hide the clock completely</div><div class="s">Removes the timer from the screen. Flash, beep and the slate still work.</div></div><button class="tg ${settings.hideClock?'on':''}" id="hideTg"></button></div></div>`;
-      bindMode();return;
+      sc.innerHTML=`<div class="grp"><div class="row"><div><div class="n">Hide time bar</div></div><button class="tg ${settings.hideClock?'on':''}" id="hideTg"></button></div></div>`;
+      dk.innerHTML='';dk.style.display='none';
+      $('#hideTg',shBody).onclick=()=>{settings.hideClock=!settings.hideClock;persist();uiTick();draw();};
+      return;
     }
-    shBody.innerHTML=modeHtml+bleHtml+ltcHtml+`
-      <div class="info"><b>${est.txt}</b>${est.locked?` · error ±${fmtE(est.e)} ms · ¼ frame is ${(frameMs/4).toFixed(1)} ms`:''}<br>${est.agreeN} of ${units.filter(actU).length} units agree. ${src.cfg.txt} fps from the TC device.</div>
-      <h3>UNITS</h3><div class="grp">${list}</div>
-      ${est.agreeN===1?'<div class="banner amb">Only one unit is working. Nothing cross-checks it, so a wrong or dropped unit cannot be caught, and the ± is padded. Add a second TC device if you can.</div>':''}
-      <h3>CALIBRATION</h3>
-      ${est.cal==='ok'?`<div class="banner grn">Calibrated for ${settings.calSig} (screen → camera ${settings.advMs} ms).</div>`:est.cal==='recal'?`<div class="banner amb">Calibrated on ${settings.calSig}, but the slate now uses ${curSig()}. The delay can differ by tens of ms. Recalibrate, or keep it if you have checked.</div>`:`<div class="banner amb">Not calibrated for this camera yet. Marks can be early or late by the screen delay (typically 40–70 ms).</div>`}
-      <div class="info" style="margin-top:10px;font-size:12px;color:var(--dim)">The ± figure is the spread of the measurement. It assumes the latency settings are right. Calibrating with the camera folds any remaining error in.</div>
-      <div class="info" style="margin-top:10px">Delays: Bluetooth ${settings.btComp} ms · USB ${settings.usbComp} ms · screen → camera ${settings.advMs} ms</div>
-      <div class="btns"><button class="btn" id="goCal2">Calibrate…</button><button class="btn g" id="goDel">Delays…</button></div>
-      ${est.cal==='recal'?'<div class="btns"><button class="btn g" id="keepCal">Keep this calibration for '+curSig()+'</button></div>':''}`;
-    $('#goCal2',shBody).onclick=openCal;$('#goDel',shBody).onclick=()=>openSettings(true);
-    const kc=$('#keepCal',shBody);if(kc)kc.onclick=()=>{settings.calSig=curSig();persist();draw();};
-    bindMode();
+    if(clkAsk==='phone'){
+      sc.innerHTML=`<div class="sy-st amb"><div class="n" style="font-weight:700">Use the phone clock?</div><div class="s" style="margin-top:3px">It is not timecode. Marks get the time of day only.</div><div class="dk" style="margin-top:10px"><button class="dbtn" id="mNo">Cancel</button><button class="dbtn dsh" id="mYes">Use phone clock</button></div></div>`;
+      dk.innerHTML='';dk.style.display='none';
+      $('#mNo',shBody).onclick=()=>{clkAsk=null;draw();};
+      $('#mYes',shBody).onclick=()=>{setClockMode('phone');draw();};
+      return;
+    }
+    const act=units.filter(actU).length,locked=est.locked,qc=!locked?'var(--dim)':({green:'var(--grn)',amber:'var(--amb)',red:'var(--red)'}[est.q]||'var(--grn)');
+    const title=locked?'Locked':(act?'Getting a lock':'Searching');
+    const sub=locked?`${est.agreeN} of ${act} units agree`:(act?'Waiting for the timecode':'No TC device or cable yet');
+    const subCol=locked&&est.agreeN<act?'var(--amb)':'var(--dim)';
+    const shown=units.filter(u=>u.on&&(!noSim()||u.real));
+    const unitRows=shown.map(u=>{
+      const off=(u.o!==null&&est.locked)?((u.o-est.o)*1000/src.cfg.rate):null;
+      const bad=u.o===null||!u.agree;
+      const nm=u.kind==='ltc'?'Cable':'TC device '+u.id,tr=u.kind==='ltc'?'LTC':u.tr==='USB'?'USB':'Bluetooth';
+      const val=u.o===null?'no data':off!==null?(off>=0?'+':'')+off.toFixed(1)+' ms':'';
+      return `<div class="u"><span class="ui ${bad?'a':'g'}">${IC(bad?'alert':'check')}</span><span class="un">${nm}</span><span class="dim">${tr}</span><span class="uv ${bad?'a':''}">${val}</span></div>`;
+    }).join('');
+    const ignored=shown.filter(u=>u.o!==null&&!u.agree).map(u=>(u.kind==='ltc'?'Cable':'TC device '+u.id)+' is ignored until it agrees again.');
+    const det=`${unitRows||'<div class="dim" style="padding:6px 0">No units yet.</div>'}${ignored.map(t=>`<div class="a" style="padding:4px 0 0">${t}</div>`).join('')}${est.agreeN===1?'<div class="a" style="padding:4px 0 0">Only one unit is working, so nothing cross-checks it and the ± is padded.</div>':''}
+      <div class="sy-ft"><div class="dim">Screen to camera ${settings.advMs} ms</div><div class="sy-ln"><span class="dim" style="flex:1">Bluetooth ${settings.btComp} ms · USB ${settings.usbComp} ms delay</span><button class="sy-lk" id="goDel">Settings ${IC('chev')}</button></div></div>`;
+    const bleRows=ble.devs.length?ble.devs.map(e=>`<div class="row"><div><div class="n">${escH(e.dev.name||'TC device')}</div><div class="s">${bleDevStatus(e)}</div></div></div>`).join(''):`<div class="row"><div><div class="n">Bluetooth</div><div class="s">No TC device added. Switch the TC device on, then add it.</div></div></div>`;
+    const ltcRows=ltc.on?`<div class="row"><div style="width:100%"><div class="s" id="ltcSt">${ltcStatus()}</div><div class="lvlbar"><i id="ltcMeter"></i></div></div></div>
+      <div class="row"><div><div class="n">Input</div><div class="s">${escH(ltc.devName||'Phone default')}${ltc.devs.length>1?' · '+ltc.devs.length+' found':''}${window.SlateNative&&SlateNative.audioInputs?'<br>Android sees: '+escH(SlateNative.audioInputs()):''}</div></div>${ltc.devs.length>1?'<button class="pbtn" id="ltcDevB">Next input</button>':''}</div>
+      <div class="row"><div><div class="n">Cable delay</div></div><div class="step"><button data-lc="-5">−</button><span class="val2">${settings.ltcComp} ms</span><button data-lc="5">+</button></div></div>`:'';
+    sc.innerHTML=`<div class="sy-st" id="syBlk"><div class="sy-hd"><span class="pnd" style="color:${qc}"></span><div class="sy-t"><div class="sy-t1"><b>${title}</b>${locked?`<span class="dim">±${fmtE(effE())} ms</span>`:''}<span class="dim">${src.cfg.txt} fps</span></div><div style="margin-top:3px;color:${subCol}">${sub}</div></div><span class="sy-chv ${syDet?'open':''}">${IC('more')}</span></div><div class="sy-det ${syDet?'on':''}"><div class="sy-in">${det}</div></div></div>
+      <h3>CONNECTIONS</h3><div class="grp">${bleRows}
+      <div class="row tapr" id="bleAdd"><div><div class="s" style="margin:0;font-size:13px">${ble.devs.length?'Add another TC device':'Add a TC device'}</div></div>${IC('plus')}</div>
+      ${ble.devs.length?`<div class="row tapr" id="bleStop"><div><div class="s" style="margin:0;font-size:13px">Stop Bluetooth</div></div></div>`:''}
+      <div class="row"><div><div class="n">Cable (LTC)</div>${ltc.on?'':'<div class="s">Off</div>'}</div><button class="tg ${ltc.on?'on':''}" id="ltcTg"></button></div>${ltcRows}</div>
+      ${ble.err?`<div class="banner amb">${escH(ble.err)}</div>`:''}${ltc.err?`<div class="banner amb">${escH(ltc.err)}</div>`:''}`;
+    const cs=est.cal;dk.style.display='';
+    dk.innerHTML=!locked?`<div class="dk"><button class="dbtn off">Calibrate…</button></div>`
+      :cs==='recal'?`<div class="sy-cw">${IC('alert')}${settings.calVer!==2?'The calibration is old':`Calibrated for ${settings.calSig}, you now use ${curSig()}`}</div><div class="dk">${settings.calVer===2?'<button class="dbtn" id="keepCal">Keep as is</button>':''}<button class="dbtn warn" id="goCal2">Recalibrate…</button></div>`
+      :cs==='none'?`<div class="dk"><button class="dbtn warn" id="goCal2">Calibrate…</button></div>`
+      :`<div class="dk"><button class="dbtn" id="goCal2">Recalibrate…</button></div>`;
+    $('#syBlk',shBody).onclick=e=>{if(e.target.closest('#goDel'))return;syDet=!syDet;$('.sy-det',shBody).classList.toggle('on',syDet);$('.sy-chv',shBody).classList.toggle('open',syDet);};
+    const gd=$('#goDel',shBody);if(gd)gd.onclick=()=>openSettings(true);
+    const gc=$('#goCal2',dk);if(gc)gc.onclick=openCal;
+    const kc=$('#keepCal',dk);if(kc)kc.onclick=()=>{settings.calibrated=true;settings.calVer=2;settings.calSig=curSig()||settings.calSig;persist();draw();};
     const ba=$('#bleAdd',shBody);if(ba)ba.onclick=async()=>{await bleAdd();draw();};
     const bs=$('#bleStop',shBody);if(bs)bs.onclick=()=>{bleStop();draw();};
     const tg=$('#ltcTg',shBody);if(tg)tg.onclick=async()=>{if(ltc.on)stopLtc();else{await startLtc();}draw();};
     const db=$('#ltcDevB',shBody);if(db)db.onclick=async()=>{await ltcSwitchInput();draw();};
     $$('[data-lc]',shBody).forEach(b=>b.onclick=()=>{settings.ltcComp=clamp(settings.ltcComp+ +b.dataset.lc,0,300);ltc.lastN=null;ltc.run=0;resetEst();persist();draw();});
   };
-  const bindMode=()=>{
-    const a=$('#mTc',shBody),b=$('#mPh',shBody),y=$('#mYes',shBody),n=$('#mNo',shBody),h=$('#hideTg',shBody);
-    if(a)a.onclick=()=>{if(usePhone()){clkAsk='tc';draw();}};
-    if(b)b.onclick=()=>{if(!usePhone()){clkAsk='phone';draw();}};
-    if(n)n.onclick=()=>{clkAsk=null;draw();};
-    if(y)y.onclick=()=>{settings.clockMode=clkAsk==='phone'?'phone':'tc';if(settings.clockMode==='tc')settings.hideClock=false;clkAsk=null;resetEst();persist();uiTick();draw();showToast(settings.clockMode==='phone'?'Phone clock on. This is NOT timecode.':'Back on TC device timecode.');};
-    if(h)h.onclick=()=>{settings.hideClock=!settings.hideClock;persist();uiTick();draw();};
-  };
-  openSheet('sync','Sync',' ',()=>draw(),()=>draw());
+  openSheet('sync','Sync','<div id="sySeg"></div><div id="syScroll"></div><div id="syDock" class="dock"></div>',()=>draw(),()=>draw());
 }
 
 let calStep=0,calVal=0,calMode='pattern',calF0=0,calM=0;
@@ -2148,6 +2181,7 @@ function edlText(list=marks){
   return L.join('\n');
 }
 let repSel=new Set(),repXp=false,selExit=null;
+const mtc=m=>m.clk==='phone'?m.tc.slice(0,8):m.tc;
 const mq=m=>m.q!=='green'?m.q:((m.clk==='phone'||!m.cal)?'amber':'green');
 const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 function rowHtml(m,i,anim){
@@ -2157,7 +2191,7 @@ function rowHtml(m,i,anim){
   else if(m.e===null)x='<span class="r">no lock</span>';
   else if(m.q!=='green')x=`<span class="w">±${fmtE(m.e)} ms</span>`;
   else if(!m.cal)x='<span class="nc">not calibrated</span>';
-  return `<div class="mr${anim&&i<9?' in':''}" data-mid="${m.n}" style="--qc:${qc};--i:${i}"><span class="mn">#${m.n}</span><div class="mb"><div class="m1">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="m2"><span class="tc">${m.tc}</span>${x}${tg?`<span class="mtg">${tg}</span>`:''}${m.note?`<span class="nt2">${IC('note')}${escH(m.note)}</span>`:''}</div></div></div>`;
+  return `<div class="mr${anim&&i<9?' in':''}" data-mid="${m.n}" style="--qc:${qc};--i:${i}"><span class="mn">#${m.n}</span><div class="mb"><div class="m1">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="m2"><span class="tc">${mtc(m)}</span>${x}${tg?`<span class="mtg">${tg}</span>`:''}${m.note?`<span class="nt2">${IC('note')}${escH(m.note)}</span>`:''}</div></div></div>`;
 }
 /* hold-to-confirm bin: tap arms it ("Hold"), then hold ~0.9 s while it fills */
 function holdDel(btn,onArm,onDone){
@@ -2252,7 +2286,7 @@ function openReport(){
 function openMarkSheet(m,fromReport){
   const lk=m.links&&m.links.length?'<br><br>'+m.links.map(x=>`${x.name}: <b class="${x.status==='OK'?'g':x.status==='OFF'||x.status==='LATE'?'w':'r'}">${x.status}</b>${x.skew===null?'':' '+(x.skew>=0?'+':'')+Math.round(x.skew)+' ms vs the mark time'}`).join('<br>'):'';
   const tg=tagTxt(m).trim();
-  const html=`<div style="padding:2px 2px 10px"><div class="mdbig">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="mdsub"><span>${m.tc}</span>${m.clk==='phone'?'<span class="pctag" style="margin:0">PHONE CLOCK</span>':''}${tg?`<span class="mtg">${tg}</span>`:''}</div></div>
+  const html=`<div style="padding:2px 2px 10px"><div class="mdbig">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="mdsub"><span>${mtc(m)}</span>${m.clk==='phone'?'<span class="pctag" style="margin:0">PHONE CLOCK</span>':''}${tg?`<span class="mtg">${tg}</span>`:''}</div></div>
   <div class="edit" style="margin-top:6px"><input id="mNote" maxlength="80" placeholder="Note, e.g. plane noise" style="font-size:16px;padding:12px" value="${escH(m.note||'')}"></div>
   <div class="dk" style="margin-top:14px"><button class="dbtn dbin" id="mDel"></button><button class="dbtn dsh" id="mOk">${IC('check')}Done</button></div>
   <details style="margin-top:14px;color:var(--dim);font-size:13px"><summary style="cursor:pointer">Details</summary><div style="margin-top:8px;line-height:1.5">Roll ${m.roll} · mark #${m.n}<br>${m.e!==null?'±'+fmtE(m.e)+' ms':'no lock'} · sync ${m.q}${lk}</div></details>`;
