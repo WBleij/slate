@@ -347,7 +347,7 @@ body.phoneclk #units{opacity:.3}
 .app.land .content{padding:12px 16px;flex-direction:column;gap:8px;box-sizing:border-box}
 .app.land.isl-l .content{padding-left:max(64px,env(safe-area-inset-left))}
 .app.land.isl-r .content{padding-right:max(64px,env(safe-area-inset-right))}
-.app.land .landTop{display:flex;flex-direction:row;gap:14px;flex:1 1 0;min-height:0;position:relative;z-index:10}
+.app.land .landTop{display:flex;flex-direction:row;gap:14px;flex:1 1 0;min-height:0;z-index:auto}
 .app.land .col{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
 .app.land .colL{flex:1 1 0}
 .app.land .colR{flex:0 0 360px}
@@ -1228,7 +1228,7 @@ function syncSound(start,vol){
   if(ms==='hi'){sq(2800,2800,start,0.14,vol);return;}
   if(ms==='dbl'){sq(2400,2400,start,0.06,vol);sq(2400,2400,start+0.11,0.06,vol);return;}
   if(ms==='siren'){sq(900,3200,start,0.2,vol);return;}
-  if(ms==='click'){const t=actx.currentTime+start,n=Math.floor(actx.sampleRate*0.012),bf=actx.createBuffer(1,n,actx.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(i%2?1:-1)*(1-i/n);const bs=actx.createBufferSource();bs.buffer=bf;const g=actx.createGain();g.gain.value=1;bs.connect(g).connect(actx.destination);bs.start(t);return;}
+  if(ms==='click'){const t=actx.currentTime+start,n=Math.floor(actx.sampleRate*0.03),bf=actx.createBuffer(1,n,actx.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(n*0.25));const bs=actx.createBufferSource();bs.buffer=bf;const g=actx.createGain();g.gain.value=Math.min(1.5,vol*2.2);bs.connect(g).connect(actx.destination);bs.start(t);sq(1800,1800,start,0.02,vol);return;}
   const t0=actx.currentTime+start,sr=actx.sampleRate;
   const o=actx.createOscillator(),g=actx.createGain();o.type=settings.loud?'square':'sine';
   o.frequency.setValueAtTime(1000,t0);o.frequency.exponentialRampToValueAtTime(5000,t0+0.045);
