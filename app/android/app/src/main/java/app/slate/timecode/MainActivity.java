@@ -9,12 +9,17 @@ import android.bluetooth.le.ScanResult;
 import android.bluetooth.le.ScanSettings;
 import android.content.ContentValues;
 import android.content.pm.PackageManager;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import java.util.ArrayList;
 import android.net.Uri;
 import android.os.Build;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -39,7 +44,29 @@ public class MainActivity extends BridgeActivity {
     private ScanCallback scanCb;
     private boolean scanWanted = false;
     private int heard = 0;
-    private long lastRep = 0;
+    private long lastRep = 0, lastHit = 0, lastRestart = 0;
+    private int restarts = 0;
+    private final Handler wd = new Handler(Looper.getMainLooper());
+
+    // The Sync E adverts sometimes stop reaching us after a few minutes: restart the scan after 4 s of silence.
+    private final Runnable wdTick = new Runnable() {
+        @Override public void run() {
+            if (scanCb == null || !scanWanted) return;
+            long now = SystemClock.elapsedRealtime();
+            if (now - lastHit > 4000 && now - lastRestart > 6000) {
+                try {
+                    BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
+                    android.bluetooth.le.BluetoothLeScanner sc = bm.getAdapter().getBluetoothLeScanner();
+                    sc.stopScan(scanCb);
+                    sc.startScan(null, new ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), scanCb);
+                    restarts++;
+                    js("window.__bleRestarts=" + restarts);
+                } catch (Exception ignored) { }
+                lastRestart = now;
+            }
+            wd.postDelayed(this, 2000);
+        }
+    };
 
     private String[] blePerms() {
         return Build.VERSION.SDK_INT >= 31
@@ -75,6 +102,7 @@ public class MainActivity extends BridgeActivity {
                     long nowMs = SystemClock.elapsedRealtime();
                     if (nowMs - lastRep > 500) { lastRep = nowMs; js("window.__bleCnt&&window.__bleCnt(" + heard + ")"); }
                     if (r.getScanRecord().getManufacturerSpecificData(0x043F) == null) return; // only Tentacle Sync
+                    lastHit = nowMs;
                     byte[] b = r.getScanRecord().getBytes();
                     StringBuilder h = new StringBuilder();
                     for (byte x : b) h.append(String.format("%02x", x));
@@ -84,12 +112,16 @@ public class MainActivity extends BridgeActivity {
                 @Override public void onScanFailed(int code) { scanCb = null; js("window.__bleErr&&window.__bleErr('fail" + code + "')"); }
             };
             ad.getBluetoothLeScanner().startScan(null, new ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), scanCb);
+            lastHit = SystemClock.elapsedRealtime();
+            wd.removeCallbacks(wdTick);
+            wd.postDelayed(wdTick, 2000);
             js("window.__bleErr&&window.__bleErr('')");
         } catch (Exception e) { scanCb = null; js("window.__bleErr&&window.__bleErr('fail')"); }
     }
 
     private void bleEnd() {
         scanWanted = false;
+        wd.removeCallbacks(wdTick);
         try {
             BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
             if (scanCb != null && bm != null && bm.getAdapter() != null && bm.getAdapter().getBluetoothLeScanner() != null)
@@ -126,6 +158,18 @@ public class MainActivity extends BridgeActivity {
         getBridge().getWebView().addJavascriptInterface(new Object() {
             @JavascriptInterface public void bleStart() { runOnUiThread(() -> bleBegin()); }
             @JavascriptInterface public void bleStop() { runOnUiThread(() -> bleEnd()); }
+            @JavascriptInterface public String audioInputs() { // which microphones Android sees (for the cable)
+                try {
+                    AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+                    StringBuilder b = new StringBuilder();
+                    for (AudioDeviceInfo d : am.getDevices(AudioManager.GET_DEVICES_INPUTS)) {
+                        int t = d.getType();
+                        String n = t == 15 ? "phone mic" : t == 3 ? "headset mic" : t == 4 ? "headphones" : t == 11 ? "usb" : t == 22 ? "usb headset" : t == 7 ? "bluetooth" : "type " + t;
+                        if (b.indexOf(n) < 0) b.append(b.length() > 0 ? ", " : "").append(n);
+                    }
+                    return b.toString();
+                } catch (Exception e) { return "?"; }
+            }
             @JavascriptInterface public void setVol(boolean on) { volOn = on; }
             @JavascriptInterface public String modes() { // screen modes, for the frame log
                 try {
@@ -136,6 +180,15 @@ public class MainActivity extends BridgeActivity {
                 } catch (Exception e) { return "n/a"; }
             }
             // a WebView cannot download a blob, so the page hands us the text and we put it in Downloads
+            @JavascriptInterface public void shareText(String title, String text) {
+                runOnUiThread(() -> {
+                    Intent i = new Intent(Intent.ACTION_SEND);
+                    i.setType("text/plain");
+                    i.putExtra(Intent.EXTRA_SUBJECT, title);
+                    i.putExtra(Intent.EXTRA_TEXT, text);
+                    startActivity(Intent.createChooser(i, title));
+                });
+            }
             @JavascriptInterface public boolean saveFile(String name, String text) {
                 try {
                     byte[] b = text.getBytes("UTF-8");
@@ -180,6 +233,8 @@ public class MainActivity extends BridgeActivity {
             if (t - lastVolPass > 2500) {
                 if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
                     runOnUiThread(() -> getBridge().eval("window.dispatchEvent(new Event('slatevol'))", null));
+                } else if (e.getAction() == KeyEvent.ACTION_UP) {
+                    runOnUiThread(() -> getBridge().eval("window.dispatchEvent(new Event('slatevolup'))", null));
                 }
                 return true;
             }

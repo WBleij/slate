@@ -9,7 +9,7 @@
   --ui:-apple-system,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --bg:#000;--s1:#0e0f12;--s2:#17181d;--s3:#202228;--line:#262830;--tx:#fff;--dim:#8b9099;
-  --yel:#ffd60a;--grn:#30d158;--amb:#ff9f0a;--red:#ff453a;--blue:#0a84ff;
+  --yel:#ffd60a;--grn:#14B414;--amb:#ff9f0a;--red:#ff453a;--blue:#0a84ff;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#08090b;color:#e8eaee;font-family:var(--ui);overflow:hidden}
@@ -45,13 +45,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .content>.tcbar{z-index:30}
 .strip{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 2px;flex:none}
 .chip{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:.02em;background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:0 11px;height:30px;white-space:nowrap}
-.chip .dot{width:10px;height:10px;border-radius:50%;background:var(--dim);box-shadow:0 0 0 3px rgba(255,255,255,.06)}
-.chip.green .dot{background:var(--grn);box-shadow:0 0 10px var(--grn)}
-.chip.amber .dot{background:var(--amb);box-shadow:0 0 10px var(--amb)}
-.chip.red .dot{background:var(--red);box-shadow:0 0 10px var(--red)}
+.chip .dot{width:20px;height:17px;background:var(--dim);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22100 104 1124 972%22%3E%3Cpath d=%22M1118.0 143.0C1109.0 135.8 1093.3 126.0 1083.0 121.0C1072.7 116.0 1065.3 114.5 1056.0 113.0C1046.7 111.5 1037.3 110.7 1027.0 112.0C1016.7 113.3 1003.0 117.5 994.0 121.0C985.0 124.5 979.5 128.3 973.0 133.0C966.5 137.7 960.5 142.8 955.0 149.0C949.5 155.2 945.0 160.5 940.0 170.0C935.0 179.5 928.8 198.5 925.0 206.0C921.2 213.5 919.5 213.0 917.0 215.0C914.5 217.0 913.3 217.5 910.0 218.0C906.7 218.5 914.8 221.8 897.0 218.0C879.2 214.2 826.3 199.5 803.0 195.0C779.7 190.5 778.3 191.0 757.0 191.0C735.7 191.0 700.2 192.0 675.0 195.0C649.8 198.0 629.2 202.5 606.0 209.0C582.8 215.5 557.2 224.8 536.0 234.0C514.8 243.2 497.8 252.3 479.0 264.0C460.2 275.7 442.7 288.2 423.0 304.0C403.3 319.8 373.5 350.2 361.0 359.0C348.5 367.8 355.5 361.8 348.0 357.0C340.5 352.2 324.7 336.3 316.0 330.0C307.3 323.7 303.2 322.2 296.0 319.0C288.8 315.8 282.2 313.2 273.0 311.0C263.8 308.8 249.8 306.7 241.0 306.0C232.2 305.3 229.0 305.5 220.0 307.0C211.0 308.5 196.8 311.3 187.0 315.0C177.2 318.7 169.7 322.7 161.0 329.0C152.3 335.3 141.8 345.2 135.0 353.0C128.2 360.8 124.3 366.3 120.0 376.0C115.7 385.7 111.0 399.7 109.0 411.0C107.0 422.3 107.3 434.7 108.0 444.0C108.7 453.3 108.8 456.8 113.0 467.0C117.2 477.2 125.2 494.2 133.0 505.0C140.8 515.8 150.2 524.5 160.0 532.0C169.8 539.5 179.8 545.3 192.0 550.0C204.2 554.7 224.7 557.5 233.0 560.0C241.3 562.5 239.7 563.0 242.0 565.0C244.3 567.0 248.7 551.7 247.0 572.0C245.3 592.3 234.3 657.8 232.0 687.0C229.7 716.2 231.7 727.7 233.0 747.0C234.3 766.3 237.2 787.2 240.0 803.0C242.8 818.8 245.3 828.8 250.0 842.0C254.7 855.2 261.3 869.7 268.0 882.0C274.7 894.3 281.0 904.3 290.0 916.0C299.0 927.7 310.8 941.3 322.0 952.0C333.2 962.7 344.7 971.5 357.0 980.0C369.3 988.5 379.7 994.8 396.0 1003.0C412.3 1011.2 436.7 1021.8 455.0 1029.0C473.3 1036.2 488.2 1041.0 506.0 1046.0C523.8 1051.0 542.3 1055.5 562.0 1059.0C581.7 1062.5 598.3 1065.7 624.0 1067.0C649.7 1068.3 684.8 1069.2 716.0 1067.0C747.2 1064.8 785.0 1058.8 811.0 1054.0C837.0 1049.2 851.3 1044.7 872.0 1038.0C892.7 1031.3 916.7 1022.0 935.0 1014.0C953.3 1006.0 966.8 998.7 982.0 990.0C997.2 981.3 1011.0 972.7 1026.0 962.0C1041.0 951.3 1058.2 938.0 1072.0 926.0C1085.8 914.0 1097.2 903.0 1109.0 890.0C1120.8 877.0 1130.7 866.5 1143.0 848.0C1155.3 829.5 1172.3 801.2 1183.0 779.0C1193.7 756.8 1201.5 734.7 1207.0 715.0C1212.5 695.3 1214.5 677.2 1216.0 661.0C1217.5 644.8 1216.7 630.7 1216.0 618.0C1215.3 605.3 1213.8 595.8 1212.0 585.0C1210.2 574.2 1208.8 566.5 1205.0 553.0C1201.2 539.5 1196.8 523.2 1189.0 504.0C1181.2 484.8 1172.2 462.7 1158.0 438.0C1143.8 413.3 1112.8 371.5 1104.0 356.0C1095.2 340.5 1100.3 351.0 1105.0 345.0C1109.7 339.0 1125.3 327.3 1132.0 320.0C1138.7 312.7 1140.7 309.5 1145.0 301.0C1149.3 292.5 1155.5 277.0 1158.0 269.0C1160.5 261.0 1159.8 262.2 1160.0 253.0C1160.2 243.8 1160.5 224.7 1159.0 214.0C1157.5 203.3 1154.7 197.3 1151.0 189.0C1147.3 180.7 1142.5 171.7 1137.0 164.0C1131.5 156.3 1127.0 150.2 1118.0 143.0Z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22100 104 1124 972%22%3E%3Cpath d=%22M1118.0 143.0C1109.0 135.8 1093.3 126.0 1083.0 121.0C1072.7 116.0 1065.3 114.5 1056.0 113.0C1046.7 111.5 1037.3 110.7 1027.0 112.0C1016.7 113.3 1003.0 117.5 994.0 121.0C985.0 124.5 979.5 128.3 973.0 133.0C966.5 137.7 960.5 142.8 955.0 149.0C949.5 155.2 945.0 160.5 940.0 170.0C935.0 179.5 928.8 198.5 925.0 206.0C921.2 213.5 919.5 213.0 917.0 215.0C914.5 217.0 913.3 217.5 910.0 218.0C906.7 218.5 914.8 221.8 897.0 218.0C879.2 214.2 826.3 199.5 803.0 195.0C779.7 190.5 778.3 191.0 757.0 191.0C735.7 191.0 700.2 192.0 675.0 195.0C649.8 198.0 629.2 202.5 606.0 209.0C582.8 215.5 557.2 224.8 536.0 234.0C514.8 243.2 497.8 252.3 479.0 264.0C460.2 275.7 442.7 288.2 423.0 304.0C403.3 319.8 373.5 350.2 361.0 359.0C348.5 367.8 355.5 361.8 348.0 357.0C340.5 352.2 324.7 336.3 316.0 330.0C307.3 323.7 303.2 322.2 296.0 319.0C288.8 315.8 282.2 313.2 273.0 311.0C263.8 308.8 249.8 306.7 241.0 306.0C232.2 305.3 229.0 305.5 220.0 307.0C211.0 308.5 196.8 311.3 187.0 315.0C177.2 318.7 169.7 322.7 161.0 329.0C152.3 335.3 141.8 345.2 135.0 353.0C128.2 360.8 124.3 366.3 120.0 376.0C115.7 385.7 111.0 399.7 109.0 411.0C107.0 422.3 107.3 434.7 108.0 444.0C108.7 453.3 108.8 456.8 113.0 467.0C117.2 477.2 125.2 494.2 133.0 505.0C140.8 515.8 150.2 524.5 160.0 532.0C169.8 539.5 179.8 545.3 192.0 550.0C204.2 554.7 224.7 557.5 233.0 560.0C241.3 562.5 239.7 563.0 242.0 565.0C244.3 567.0 248.7 551.7 247.0 572.0C245.3 592.3 234.3 657.8 232.0 687.0C229.7 716.2 231.7 727.7 233.0 747.0C234.3 766.3 237.2 787.2 240.0 803.0C242.8 818.8 245.3 828.8 250.0 842.0C254.7 855.2 261.3 869.7 268.0 882.0C274.7 894.3 281.0 904.3 290.0 916.0C299.0 927.7 310.8 941.3 322.0 952.0C333.2 962.7 344.7 971.5 357.0 980.0C369.3 988.5 379.7 994.8 396.0 1003.0C412.3 1011.2 436.7 1021.8 455.0 1029.0C473.3 1036.2 488.2 1041.0 506.0 1046.0C523.8 1051.0 542.3 1055.5 562.0 1059.0C581.7 1062.5 598.3 1065.7 624.0 1067.0C649.7 1068.3 684.8 1069.2 716.0 1067.0C747.2 1064.8 785.0 1058.8 811.0 1054.0C837.0 1049.2 851.3 1044.7 872.0 1038.0C892.7 1031.3 916.7 1022.0 935.0 1014.0C953.3 1006.0 966.8 998.7 982.0 990.0C997.2 981.3 1011.0 972.7 1026.0 962.0C1041.0 951.3 1058.2 938.0 1072.0 926.0C1085.8 914.0 1097.2 903.0 1109.0 890.0C1120.8 877.0 1130.7 866.5 1143.0 848.0C1155.3 829.5 1172.3 801.2 1183.0 779.0C1193.7 756.8 1201.5 734.7 1207.0 715.0C1212.5 695.3 1214.5 677.2 1216.0 661.0C1217.5 644.8 1216.7 630.7 1216.0 618.0C1215.3 605.3 1213.8 595.8 1212.0 585.0C1210.2 574.2 1208.8 566.5 1205.0 553.0C1201.2 539.5 1196.8 523.2 1189.0 504.0C1181.2 484.8 1172.2 462.7 1158.0 438.0C1143.8 413.3 1112.8 371.5 1104.0 356.0C1095.2 340.5 1100.3 351.0 1105.0 345.0C1109.7 339.0 1125.3 327.3 1132.0 320.0C1138.7 312.7 1140.7 309.5 1145.0 301.0C1149.3 292.5 1155.5 277.0 1158.0 269.0C1160.5 261.0 1159.8 262.2 1160.0 253.0C1160.2 243.8 1160.5 224.7 1159.0 214.0C1157.5 203.3 1154.7 197.3 1151.0 189.0C1147.3 180.7 1142.5 171.7 1137.0 164.0C1131.5 156.3 1127.0 150.2 1118.0 143.0Z%22/%3E%3C/svg%3E") center/contain no-repeat}
+.chip.green .dot{background:var(--grn)}
+.chip.amber .dot{background:var(--amb)}
+.chip.red .dot{background:var(--red)}
 .chip small{font-weight:600;color:var(--dim);font-size:12px}
 .cal{white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.06em;padding:0 8px;height:24px;display:flex;align-items:center;border-radius:12px;margin-left:6px;border:1px solid}
-.cal.ok{color:var(--grn);border-color:rgba(48,209,88,.5)}
+.cal.ok{color:var(--grn);border-color:rgba(20,180,20,.5)}
 .cal.no{color:var(--amb);border-color:rgba(255,159,10,.55)}
 .leftgrp{display:flex;align-items:center}
 .pills{display:flex;gap:5px}
@@ -70,7 +70,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rowBd{display:flex;gap:6px}
 .fz{position:absolute;left:0;bottom:0;height:4px;width:100%;background:transparent}
 .fz i{display:block;height:100%;width:0;background:#fff}
-.mk{cursor:pointer;flex:none;height:54px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+.mk{cursor:pointer;flex:none;height:54px;margin-top:8px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
 .mk .tc{font-family:var(--mono);font-weight:800;font-size:27px;letter-spacing:-.01em}
 .mk .meta{text-align:right;font-size:12px;font-weight:700;color:#cfd3da;display:flex;flex-direction:column;gap:2px;align-items:flex-end}
 .mk .meta .q{display:flex;align-items:center;gap:6px;color:var(--dim)}
@@ -397,7 +397,7 @@ body:not(.real) #caption{color:#8b857b}
 .exitpill{display:none;position:relative;overflow:hidden;height:24px;padding:0 12px;margin-left:auto;border-radius:12px;border:1px solid #1f2227;background:#0b0c0e;color:#4a4f58;font-size:10px;font-weight:800;letter-spacing:.14em}
 .app.camview .exitpill{display:block}
 .exitpill i{position:absolute;left:0;bottom:0;height:2px;width:0;background:#8a8f99}
-.exitpill.holding i{width:100%;transition:width .6s linear}
+.exitpill.holding i{width:100%;transition:width .3s linear}
 .app.sun.camview .exitpill{background:#eceef1;border-color:#d4d7dc;color:#a4a9b1}
 /* v20 clock respace */
 .pcnote{top:auto!important;bottom:0;left:0;right:0;height:26px;background:var(--amb);flex-direction:row;gap:0;padding:0;align-items:center;justify-content:center}
@@ -629,7 +629,7 @@ textarea.csv{width:100%;height:150px;background:#0a0b0d;color:#cfd3da;border:1px
 .pseg button.on{background:#7aa2ff;color:#04112b}
 .sw{width:38px;height:22px;border-radius:11px;background:#2b2f39;position:relative;border:0}
 .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
-.sw.on{background:#30d158}.sw.on::after{left:19px}
+.sw.on{background:#14B414}.sw.on::after{left:19px}
 .pbtn{background:#1d212b;border:1px solid #2c303a;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:#e8eaee}
 .pbtn:hover{background:#262b37}
 .pbtn.pri{background:#7aa2ff;color:#04112b;border-color:#7aa2ff}
@@ -642,7 +642,7 @@ canvas#graph{width:100%;height:132px;background:#0b0c10;border:1px solid #23262e
 .cam .cr{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;color:#9aa0aa}
 .cam .cr b{color:#fff;font-size:15px}
 .cam .big2{font-size:13px;margin-top:6px;padding-top:8px;border-top:1px solid #1f222a;color:#cfd3da;line-height:1.5}
-.good{color:#30d158!important}.bad{color:#ff6a5f!important}.mid{color:#ffb84d!important}
+.good{color:#14B414!important}.bad{color:#ff6a5f!important}.mid{color:#ffb84d!important}
 .how{line-height:1.55;color:#c8ccd3;font-size:13px}
 .how h5{margin:18px 0 6px;font-size:14px;color:#fff}
 .how p{margin:0 0 8px}
@@ -703,8 +703,8 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
           </div>
 
           <div class="cells c3">
-            <div class="cell big"><span class="lb">SCENE</span><div class="v" data-edit="scene" id="vScene">12B</div><div class="st"><button data-step="scene" data-d="-1">−</button><button data-step="sceneL" data-d="1" style="flex:.8;font-size:15px" title="Cycle scene letter">A↻</button><button data-step="scene" data-d="1">+</button></div></div>
-            <div class="cell big"><span class="lb">SHOT</span><div class="v" data-edit="shot" id="vShot">3</div><div class="st"><button data-step="shot" data-d="-1">−</button><button data-step="shotL" data-d="1" style="flex:.8;font-size:15px" title="Cycle shot letter">A↻</button><button data-step="shot" data-d="1">+</button></div></div>
+            <div class="cell big"><span class="lb">SCENE</span><div class="v" data-edit="scene" id="vScene">12B</div><div class="st"><button data-step="scene" data-d="-1">−</button><button data-step="sceneL" data-d="1" style="flex:.8;font-size:15px" title="Tap: next letter. Hold: remove">A</button><button data-step="scene" data-d="1">+</button></div></div>
+            <div class="cell big"><span class="lb">SHOT</span><div class="v" data-edit="shot" id="vShot">3</div><div class="st"><button data-step="shot" data-d="-1">−</button><button data-step="shotL" data-d="1" style="flex:.8;font-size:15px" title="Tap: next letter. Hold: remove">A</button><button data-step="shot" data-d="1">+</button></div></div>
             <div class="cell big take"><span class="lb">TAKE</span><div class="v" data-edit="take" id="vTake">07</div><div class="st"><button data-step="take" data-d="-1">−</button><button class="plus" data-step="take" data-d="1">+</button></div></div>
           </div>
           <div class="fbrow" id="fbRow"></div>
@@ -717,7 +717,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
             <div class="cell tx"><span class="lb">PRODUCTION</span><div class="v" data-edit="prod" id="vProd">NIGHT SHIFT</div></div>
             <div class="cell tx"><span class="lb">DIRECTOR</span><div class="v" data-edit="dir" id="vDir">M. VISSER</div></div>
           </div>
-          <div class="markrow"><button class="markbtn" id="markBtn">MARK<span class="hint" id="markHint"></span></button><button id="bView" class="viewbtn" aria-label="Camera view"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg><span>CAM VIEW</span></button></div>
+          <div class="markrow"><button class="markbtn" id="markBtn">MARK<span class="hint" id="markHint"></span></button><button id="bView" class="viewbtn" aria-label="Big view for the camera"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg><span>BIG VIEW</span></button></div>
           <div class="bot">
             <button id="bReport">Marks<b id="mkCount" style="display:none">0</b></button>
             <button id="bSync">Sync</button>
@@ -763,7 +763,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     <div style="font-size:12px;color:#8a8f99;margin:-2px 0 10px">Advanced settings stay open once you open them, until the app is closed. This button simulates closing the app, so Advanced is collapsed again.</div>
     <div class="pr"><label>Phone model</label><div class="pseg" id="devSeg"><button data-d="iphone">iPhone 17 Pro</button><button data-d="galaxy">Galaxy S25 Ultra</button></div></div>
     <div class="pr"><label>Turn the phone</label><div class="pseg" id="orientSeg"><button data-o="portrait">Upright</button><button data-o="left">Left</button><button data-o="right">Right</button><button data-o="upside">Upside down</button></div></div>
-    <div style="font-size:12px;color:#8a8f99;margin:-2px 0 10px">An iPhone only shows upright content when turned upside down if “Flip screen 180°” is on in Settings.</div>
+    <div style="font-size:12px;color:#8a8f99;margin:-2px 0 10px">A phone only shows upright content when turned upside down if “Flip screen 180°” is on in Settings.</div>
     <div class="pr"><label>View</label><div class="pseg" id="viewSeg"><button data-v="sim">Simulator</button><button data-v="real">Full screen (real phone)</button></div></div>
     <div class="brow"><button class="pbtn" id="fsBtn">⛶ Browser fullscreen</button></div>
     <div style="font-size:12px;color:#8a8f99;line-height:1.5;margin-top:6px">Open this page on your own phone: it switches to full screen by itself. The Sync E link is simulated there, but flash, beep, calibration and the report are real.</div>
@@ -776,7 +776,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     <div id="unitCtl"></div>
     <div class="brow" id="scRow"><button class="pbtn" data-sc="good">Good day</button><button class="pbtn" data-sc="rf">Crowded RF</button><button class="pbtn" data-sc="dead">One unit dead</button><button class="pbtn" data-sc="usb">USB only</button><button class="pbtn" data-sc="mixed">USB + BT</button></div>
     <div class="pr"><label>Sync E sends</label>
-      <select id="fpsSel"><option value="23.976">23.976 fps</option><option value="24" selected>24 fps</option><option value="25">25 fps</option><option value="29.97">29.97 DF</option><option value="30">30 fps</option></select></div>
+      <select id="fpsSel"><option value="23.976">23.976 fps</option><option value="24">24 fps</option><option value="25" selected>25 fps</option><option value="29.97">29.97 DF</option><option value="30">30 fps</option></select></div>
     <div class="pr"><label>Jam start TC</label><span><input type="text" id="jamTc" value="10:00:00:00"> <button class="pbtn" id="jamBtn">Jam</button></span></div>
     <div class="brow"><button class="pbtn" id="jamTod">Jam to time of day</button><button class="pbtn warn" id="rejUp">Re-jam +1 min</button><button class="pbtn warn" id="rejDn">Re-jam −90 s</button></div>
 
@@ -810,9 +810,9 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     <h4>Mark sync check (what the cameras record)</h4>
     <div class="cam" id="chkBox"><div class="cr"><span>FLASH SEEN AT (camera TC)</span><b id="chkTc">–</b></div><div class="cr"><span>BEEP VS FLASH</span><b id="chkSkew">–</b></div><div class="cr"><span>LOGGED VS CAMERA</span><b id="chkLog">–</b></div><div class="cr"><span>MARK LEAD</span><b id="chkLead">–</b></div></div>
 
-    <h4>iPhone &amp; environment</h4>
-    <div class="pr"><label>iPhone volume</label><input type="range" id="sysVol" min="0" max="100" value="75"><span class="v" id="sysVolV">75%</span></div>
-    <div class="pr"><label>iPhone system brightness</label><input type="range" id="sysBri" min="5" max="100" value="55"><span class="v" id="sysBriV">55%</span></div>
+    <h4>Phone &amp; environment</h4>
+    <div class="pr"><label>phone volume</label><input type="range" id="sysVol" min="0" max="100" value="75"><span class="v" id="sysVolV">75%</span></div>
+    <div class="pr"><label>phone system brightness</label><input type="range" id="sysBri" min="5" max="100" value="55"><span class="v" id="sysBriV">55%</span></div>
     <div class="pr"><label>Sunlight glare</label><input type="range" id="glareR" min="0" max="100" value="0"><span class="v" id="glareV">0%</span></div>
     <div class="pr"><label>Play sounds in this demo</label><button class="sw on" id="sndSw"></button></div>
   </div>
@@ -820,7 +820,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
   <div class="pb tour" id="tabTour" style="display:none"><h4>Guided tour</h4><div id="tourBox"></div></div>
   <div class="pb how" id="tabHow" style="display:none">
     <h5>What this is</h5>
-    <p>A vertical film slate for iPhone. It reads timecode from one or more <b>Tentacle Sync E</b> units over USB or Bluetooth, shows it huge, and when you hit <b>MARK</b> it flashes, beeps, freezes the timecode for 1 s and logs the exact frame. Everything on the left is simulated: the units, their Bluetooth, the camera. Use the controls to break things and watch the app cope.</p>
+    <p>A vertical film slate for phone. It reads timecode from one or more <b>timecode box</b> units over USB or Bluetooth, shows it huge, and when you hit <b>MARK</b> it flashes, beeps, freezes the timecode for 1 s and logs the exact frame. Everything on the left is simulated: the units, their Bluetooth, the camera. Use the controls to break things and watch the app cope.</p>
 
     <h5>1 · Getting steady time out of messy Bluetooth</h5>
     <p>Each Bluetooth message says “the timecode is frame N”, but it arrives late by a random amount, and it only has whole frames. Averaging that would be wrong, because lateness only ever makes a message <i>older</i>, never newer. So the app does the opposite:</p>
@@ -845,7 +845,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     <h5>4 · Constant delays (settings)</h5>
     <ul>
       <li><b>Bluetooth latency</b> and <b>USB latency</b>: how late a message is at best. Defaults 40 ms and 2 ms.</li>
-      <li><b>Screen → camera delay</b>: the time between the app drawing a number and the camera seeing it. This depends on your phone and camera, so you measure it once with the <b>Calibrate</b> wizard. It flashes a pattern once a second, each flash a little later (8 steps). You read two numbers from the clip and the app works out the delay to about ±8 ms (about ±4 ms on a 120 Hz iPhone Pro). The “Pattern capture” box above plays the camera for you. The value is saved per camera letter.</li>
+      <li><b>Screen → camera delay</b>: the time between the app drawing a number and the camera seeing it. This depends on your phone and camera, so you measure it once with the <b>Calibrate</b> wizard. It flashes a pattern once a second, each flash a little later (8 steps). You read two numbers from the clip and the app works out the delay to about ±8 ms (about ±4 ms on a 120 Hz phone Pro). The “Pattern capture” box above plays the camera for you. The value is saved per camera letter.</li>
     </ul>
 
     <h5>5 · The reliability marker</h5>
@@ -864,7 +864,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     <h5>7 · Brightness and loudness</h5>
     <ul>
       <li>Default screen brightness is <b>Max</b>. <b>Night mode</b> dims the screen and flash for dark sets.</li>
-      <li>The beep has its own level (default 80%). iPhone volume can’t be set by apps, so the app warns when it’s below 70%.</li>
+      <li>The beep has its own level (default 80%). phone volume can’t be set by apps, so the app warns when it’s below 70%.</li>
     </ul>
 
     <h5>8 · Beep delay</h5>
@@ -880,7 +880,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
 <h5>11 · Other ways to mark</h5>
 <p>Volume buttons, the on-screen button (optionally hold), the Action Button via a Shortcut, and Bluetooth clickers, AirPods or Apple Watch. Remote ones arrive late by an unknown amount, so the app moves the mark back by “Remote trigger latency”. Treat remote triggers as less precise and test them.</p>
 <h5>12 · Export</h5>
-<p>The report copies as CSV or as an EDL of markers for DaVinci Resolve (Timeline → Import → Timeline Markers from EDL). On a real iPhone this goes to Files or the share sheet.</p>
+<p>The report copies as CSV or as an EDL of markers for DaVinci Resolve (Timeline → Import → Timeline Markers from EDL). On a real phone this goes to Files or the share sheet.</p>
 <h5>Slate flags</h5>
 <p>Scene and shot can both have letters (12B, 3A). <b>PU</b> marks a pick-up and <b>MOS</b> marks a take filmed without sound. A row of boxes holds INT / EXT / INT/EXT, DAY / NIGHT, PU and MOS (tap to cycle or switch on). The <b>+</b> box opens more tags (TAIL, WT, INS, PLATE, 2U) and lets you choose which four live in the row. <b>WT</b> = wild track, sound only: the beep stays and the flash is skipped. <b>TAIL</b> means you slate at the end of the take: the mark is flagged TAIL in the report, CSV and EDL, and the voice slate says “tail slate”. It is the same row in Camera view, like the boxes on a paper slate. The date is the phone’s date, but a new day only starts at 6:00 so night shoots keep one date (changeable in Settings). When on, they show big in Camera view and are written next to every mark in the log, CSV and EDL.</p>
 <h5>Camera view</h5>
@@ -934,13 +934,13 @@ function tcToF(h,m,s,f,cfg){
 const tcStr=(o,cfg)=>`${pad(o.h)}:${pad(o.m)}:${pad(o.s)}${cfg.df?';':':'}${pad(o.f)}`;
 
 /* ---------- state ---------- */
-const src={cfg:RATES['24'],startFrames:0,t0:0};
+const src={cfg:RATES['25'],startFrames:0,t0:0};
 function jamTo(h,m,s,f){src.startFrames=tcToF(h,m,s,f,src.cfg);src.t0=now();}
 function jamTod(){const d=new Date();src.t0=now()-d.getMilliseconds();src.startFrames=tcToF(d.getHours(),d.getMinutes(),d.getSeconds(),0,src.cfg);}
 const truePos=t=>src.startFrames+src.cfg.rate*(t-src.t0)/1000;
 const oTrue=()=>src.startFrames-src.cfg.rate*src.t0/1000;
 
-const settings={prodProfiles:[],takeReset:true,camBig:false,mirror:false,rowTags:['ie','dn','pu','mos'],brightMode:'max',bright:80,flash:100,night:false,hc:false,beep:80,freezeMs:1000,flashHold:120,volKeys:true,autoTake:false,btComp:40,usbComp:2,advMs:0,calibrated:false,audMode:'auto',audMs:40,audFine:0,remoteMs:100,sun:false,idleS:0,holdMark:false,actionMark:false,calSig:'',calVer:0,statusTones:true,linkAny:true,jamAlert:true,camHold:true,camRetS:4,groupCode:'4821',clockMode:'tc',markSound:'pop',ltcBurst:false,hideClock:false,voiceSlate:false,voiceRate:'fast',voiceWords:'short',loud:false,flip:false,dateMode:'auto',dateManual:'',dayStartH:6,ltcDev:'',ltcComp:40};
+const settings={tipsOn:true,prodProfiles:[],takeReset:true,camBig:false,mirror:false,rowTags:['ie','dn','pu','mos'],brightMode:'max',bright:80,flash:100,night:false,hc:false,beep:80,freezeMs:1000,flashHold:120,volKeys:true,autoTake:false,btComp:40,usbComp:2,advMs:0,calibrated:false,audMode:'auto',audMs:40,audFine:0,remoteMs:100,sun:false,idleS:0,holdMark:false,actionMark:false,calSig:'',calVer:0,statusTones:true,linkAny:true,jamAlert:true,camHold:true,camRetS:4,groupCode:'4821',clockMode:'tc',markSound:'pop',ltcBurst:false,hideClock:false,voiceSlate:false,voiceRate:'fast',voiceWords:'short',loud:false,flip:false,dateMode:'auto',dateManual:'',dayStartH:6,ltcDev:'',ltcComp:40};
 const demo={orient:'portrait',sound:true,sysVol:75,sysBri:55,glare:0,btSpk:false};
 const link={jit:.35,loss:3,btBase:38,dropUntil:0,stormUntil:0};
 const truth={dispLat:55,camOff:0,audLat:38};
@@ -960,7 +960,7 @@ try{const mj=JSON.parse(localStorage.getItem(LS+'.marks')||'[]');if(Array.isArra
 {const _p=marks.push;marks.push=function(...a){const r=_p.apply(this,a);clearTimeout(persist.t);persist.t=setTimeout(()=>{try{persist();}catch(e){}},800);return r;};}
 setTimeout(()=>{try{if(restoredMarks){showToast('Restored '+restoredMarks+' mark'+(restoredMarks===1?'':'s')+' from before. Check the Marks list.');updateLastMark();}}catch(e){}},900);
 let toastT=0;
-function showToast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',12000);}
+function showToast(m){const t=$('#toast');t.textContent=m;t.style.display='block';try{const a=$('#app').getBoundingClientRect(),b=mb.getBoundingClientRect();if(!$('#app').classList.contains('land')&&b.height)t.style.bottom=Math.max(10,a.bottom-b.top+10)+'px';else t.style.bottom='';}catch(e){}clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',12000);}
 const pat={on:false,target:null,i:0,cnt:0,caps:[]};
 
 const FAKE=/[?&]fake/.test(location.search);
@@ -1220,8 +1220,14 @@ function tone(freq,start,dur,vol){
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.003);g.gain.setValueAtTime(vol,t0+dur-0.01);g.gain.linearRampToValueAtTime(0,t0+dur);
   o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+0.02);
 }
+function sq(f1,f2,start,dur,vol){const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+start;o.type='square';o.frequency.setValueAtTime(f1,t0);if(f2!==f1)o.frequency.linearRampToValueAtTime(f2,t0+dur);const v=Math.min(1,vol*1.7);g.gain.setValueAtTime(v,t0);g.gain.setValueAtTime(v,t0+dur-0.005);g.gain.linearRampToValueAtTime(0,t0+dur);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+0.02);}
 function syncSound(start,vol){
-  if(settings.markSound==='tone'){tone(1000,start,0.12,vol);return;}
+  const ms=settings.markSound;
+  if(ms==='tone'){tone(1000,start,0.12,vol);return;}
+  if(ms==='hi'){sq(2800,2800,start,0.14,vol);return;}
+  if(ms==='dbl'){sq(2400,2400,start,0.06,vol);sq(2400,2400,start+0.11,0.06,vol);return;}
+  if(ms==='siren'){sq(900,3200,start,0.2,vol);return;}
+  if(ms==='click'){const t=actx.currentTime+start,n=Math.floor(actx.sampleRate*0.012),bf=actx.createBuffer(1,n,actx.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(i%2?1:-1)*(1-i/n);const bs=actx.createBufferSource();bs.buffer=bf;const g=actx.createGain();g.gain.value=1;bs.connect(g).connect(actx.destination);bs.start(t);return;}
   const t0=actx.currentTime+start,sr=actx.sampleRate;
   const o=actx.createOscillator(),g=actx.createGain();o.type=settings.loud?'square':'sine';
   o.frequency.setValueAtTime(1000,t0);o.frequency.exponentialRampToValueAtTime(5000,t0+0.045);
@@ -1471,7 +1477,7 @@ function uiTick(){
   {const on=units.filter(actU),many=on.length>3,pr=peers.filter(q=>q.on),dotm=pr.length>0;
    let h='';
    if(many){const ag=on.filter(u=>u.o!==null&&u.agree).length;const c=ag===on.length?'ok':ag===0?'bad':'warn';h+=`<div class="pill ${c}" title="Sync E units agreeing"><i></i>${ag}/${on.length}</div>`;}
-   else if(!usePhone())h+=units.filter(u=>actU(u)||+u.id<=3).map(u=>{
+   else if(!usePhone())h+=units.filter(u=>actU(u)||(!on.length&&+u.id<=1)).map(u=>{
     let c='ok';if(!actU(u))c='off';else if(u.o===null)c='bad';else if(!u.agree)c='warn';
     return `<div class="pill ${c}${dotm?' dot':''}" title="Unit ${u.id}"><i></i>${u.kind==='ltc'?'<em>LTC</em>':u.id+(u.tr==='USB'?'<em>USB</em>':'')}</div>`;}).join('');
    const pc=q=>(q.state==='lost'||q.state==='tc')?'bad':(!q.cal||pLat(q)+45>500)?'warn':'ok';
@@ -1583,7 +1589,7 @@ function openSettings(expandAdv){
   const html=`
   <h3>SCREEN</h3>
   <div class="grp">
-    <div class="row"><div><div class="n">Flip screen 180°</div><div class="s">For holding the phone upside down. iPhones do not turn upside down by themselves. Sideways turns automatically when the phone’s rotation lock is off.</div></div>${tg('flip')}</div>
+    <div class="row"><div><div class="n">Flip screen 180°</div><div class="s">For holding the phone upside down. phones do not turn upside down by themselves. Sideways turns automatically when the phone’s rotation lock is off.</div></div>${tg('flip')}</div>
     <div class="row"><div><div class="n">Camera view: big numbers only</div><div class="s">Hides roll, camera, date, production and director in Camera view. Scene, shot, take and the clock get the space and grow.</div></div>${tg('camBig')}</div>
     <div class="row"><div><div class="n">Camera view: mirror</div><div class="s">For filming the phone in a mirror. Everything flips left to right in Camera view, except the top strip (status dot, exit) and the MARK button.</div></div>${tg('mirror')}</div>
   </div>
@@ -1639,6 +1645,7 @@ function openSettings(expandAdv){
   <div class="grp">
     <div class="row"><div><div class="n">Volume buttons mark</div><div class="s">In the app: volume down marks. Volume up still changes the volume, and while the volume slider is showing, volume down lowers it.</div></div>${tg('volKeys')}</div>
     <div class="row"><div><div class="n">Hold to mark</div><div class="s">Needs a 0.3 s hold on the MARK button and the volume buttons. The flash and timecode still match.</div></div>${tg('holdMark')}</div>
+    <div class="row"><div><div class="n">Show tips</div><div class="s">Small hints, like in the Marks list.</div></div>${tg('tipsOn')}</div>
     <div class="row"><div><div class="n">Hold to mark in Camera view</div><div class="s">A quick bump on the slate does nothing. Needs a 0.3 s press.</div></div>${tg('camHold')}</div>
     <div class="row"><div><div class="n">Back to normal view after a mark</div><div class="s">Camera view switches back by itself, so you can set the next take. Gives the editor time to read the slate first.</div></div>
       <div class="seg" data-seg="camRetS"><button data-v="0">Off</button><button data-v="2">2s</button><button data-v="4">4s</button><button data-v="8">8s</button></div></div>
@@ -1650,7 +1657,8 @@ function openSettings(expandAdv){
     <div class="row"><div><div class="n">Bluetooth latency</div><div class="s">Best-case delay of a message. Hold + or − to repeat.</div></div>${stepper('btComp',' ms')}</div>
     <div class="row"><div><div class="n">USB latency</div></div>${stepper('usbComp',' ms')}</div>
     <div class="row"><div><div class="n">Screen → camera delay</div><div class="s">Advance the shown time by this much. Saved per camera (now: ${slate.cam}).</div></div>${stepper('advMs',' ms')}</div>
-    <div class="row"><div><div class="n">Mark sound</div><div class="s">Pop + sweep: a hard-edged pop with a short rising sweep. Easiest for software and editors to line up. Plain tone: a simple 1 kHz beep.</div></div><div class="seg" data-seg="markSound"><button data-v="pop">Pop + sweep</button><button data-v="tone">Plain tone</button></div></div>
+    <div class="row"><div><div class="n">Mark sound</div><div class="s">Pop + sweep: a hard-edged pop with a short rising sweep. Easiest for software and editors to line up. Plain tone: a simple 1 kHz beep.</div></div><div class="seg" data-seg="markSound" style="flex-wrap:wrap"><button data-v="pop">Pop + sweep</button><button data-v="tone">Plain tone</button><button data-v="hi">High beep</button><button data-v="dbl">Double beep</button><button data-v="click">Hard click</button><button data-v="siren">Siren</button></div></div>
+    <div class="row"><div><div class="n">Test the mark sound</div><div class="s">Plays the chosen sound at your beep level.</div></div><button class="btn g" id="sndTest" style="flex:none;padding:8px 14px">Play</button></div>
     <div class="row"><div><div class="n">Timecode burst (LTC)</div><div class="s">Plays one second of timecode as sound right before the beep, so recorders and cameras without a Sync E still get it on their audio. Tip: hold the boom mic next to the camera mic. Sound is slow (1 ms per 34 cm), so two mics at the same distance hear it equally late and stay in sync with each other. The flash and pop still do the exact sync.</div></div>${tg('ltcBurst')}</div>
     <div class="row"><div><div class="n">Extra loud (harsh)</div><div class="s">A buzzier beep that cuts through noise. It cannot go past the phone’s own volume, so keep that at max. Off by default.</div></div>${tg('loud')}</div>
     <div class="row"><div><div class="n">Beep delay</div><div class="s" id="audNote"></div></div><div class="seg" data-seg="audMode"><button data-v="auto">Auto</button><button data-v="manual">Manual</button></div></div>
@@ -1666,7 +1674,7 @@ function mountSettings(){
     const r=$('#rowBright',shBody);if(r)r.style.display=settings.brightMode==='custom'?'flex':'none';
     const a=$('#rowAudMs',shBody);if(a)a.style.display=settings.audMode==='manual'?'flex':'none';
     const L=$('#leadTxt',shBody);if(L)L.textContent=markLead()+' ms';
-    const A=$('#audNote',shBody);if(A)A.textContent=settings.audMode==='auto'?`iPhone reports ${audReported()} ms${demo.btSpk?' (Bluetooth speaker: less exact)':''}.`:'Set by hand.';
+    const A=$('#audNote',shBody);if(A)A.textContent=settings.audMode==='auto'?`phone reports ${audReported()} ms${demo.btSpk?' (Bluetooth speaker: less exact)':''}.`:'Set by hand.';
     const F=$('#flkWarn',shBody);if(F){const low=settings.night||(settings.brightMode==='custom'&&settings.bright<70)||(settings.brightMode==='system'&&demo.sysBri<70)||settings.idleS>0;F.style.display=low?'flex':'none';}
   };
   {const go=$('#flGo',shBody),sv=$('#flSave',shBody),r=$('#flRes',shBody);if(go){const ui=()=>{go.textContent=FL.on?'Stop':'Start';r.textContent=FL.on?'Recording… '+FL.rows.length+' lines. Close Settings and go film.':FL.rows.length?FL.rows.length+' lines kept. Tap Save to download the file.':'Records what the screen shows, so we can find the wrong frames.';};ui();go.onclick=()=>{if(FL.on)flStop();else flStart();ui();};sv.onclick=()=>{if(!FL.rows.length){r.textContent='Nothing recorded yet.';return;}r.textContent=flSave()?'Saved to Downloads ('+FL.rows.length+' lines).':'Could not save the file.';};}}
@@ -1677,6 +1685,7 @@ function mountSettings(){
     sync();
     $$('button',sg).forEach(b=>b.onclick=()=>{settings[k]=(k==='idleS')?+b.dataset.v:b.dataset.v;sync();upd();uiTick();});
   });
+  {const st=$('#sndTest',shBody);if(st)st.onclick=()=>{ensureAudio();beep('green',0,true);};}
   $$('[data-tg]',shBody).forEach(b=>b.onclick=()=>{const k=b.dataset.tg;settings[k]=!settings[k];b.classList.toggle('on',settings[k]);if(k==='voiceSlate')voiceSync();if(k==='volKeys')syncVol();if(k==='mirror')$('#app').classList.toggle('mirror',!!settings.mirror);if(k==='flip'||k==='camBig'){camFitKey='';fit();}upd();uiTick();});
   $$('[data-sl]',shBody).forEach(r=>r.oninput=()=>{const k=r.dataset.sl;settings[k]=+r.value;const o=$(`[data-sv="${k}"]`,shBody);
     o.textContent=k==='freezeMs'?(settings[k]/1000).toFixed(1)+' s':k==='flashHold'?settings[k]+' ms':settings[k]+'%';upd();uiTick();warnVol();});
@@ -1697,7 +1706,7 @@ function mountSettings(){
   upd();warnVol();
 }
 function testTones(){beep('green',0,true);setTimeout(()=>beep('amber',0,true),700);setTimeout(()=>beep('red',0,true),1500);}
-function warnVol(){const w=$('#volWarn',shBody);if(!w)return;const low=demo.sysVol<70;w.className='s'+(low?' w':'');w.textContent=low?`iPhone volume is ${demo.sysVol}%. Raise it with the side buttons or Control Center.`:`Default 80%. iPhone volume is ${demo.sysVol}%.`;}
+function warnVol(){const w=$('#volWarn',shBody);if(!w)return;const low=demo.sysVol<70;w.className='s'+(low?' w':'');w.textContent=low?`phone volume is ${demo.sysVol}%. Raise it with the side buttons or Control Center.`:`Default 80%. phone volume is ${demo.sysVol}%.`;}
 
 /* ---------- cable timecode (LTC) ---------- */
 const LTC_SRC=`
@@ -1972,7 +1981,7 @@ function openSync(){
       <div class="btns" style="margin-bottom:12px"><button class="btn" id="bleAdd">Add a Sync E</button>${ble.devs.length?'<button class="btn g" id="bleStop">Stop</button>':''}</div>`;
     const ltcHtml=`<h3>CABLE TIMECODE (LTC)</h3><div class="grp"><div class="row"><div><div class="n">${ltc.on?'Listening':'Listen to the cable'}</div><div class="s" id="ltcSt">${ltcStatus()}</div></div></div>
       ${ltc.on?`<div class="row"><div style="width:100%"><div class="s">Signal level</div><div class="lvlbar"><i id="ltcMeter"></i></div></div></div>
-      <div class="row"><div><div class="n">Input</div><div class="s">${ltc.devName||'Phone default'}${ltc.devs.length>1?' · '+ltc.devs.length+' found':''}</div></div>${ltc.devs.length>1?'<button class="pbtn" id="ltcDevB">Next input</button>':''}</div>
+      <div class="row"><div><div class="n">Input</div><div class="s">${ltc.devName||'Phone default'}${ltc.devs.length>1?' · '+ltc.devs.length+' found':''}${window.SlateNative&&SlateNative.audioInputs?'<br>Android sees: '+SlateNative.audioInputs():''}</div></div>${ltc.devs.length>1?'<button class="pbtn" id="ltcDevB">Next input</button>':''}</div>
       <div class="row"><div><div class="n">Delay</div><div class="s">Time the phone needs to hear the cable. Calibrate with the camera.</div></div><div class="step"><button data-lc="-5">−</button><span class="val2">${settings.ltcComp} ms</span><button data-lc="5">+</button></div></div>`:''}</div>
       ${ltc.err?`<div class="banner amb">${ltc.err}</div>`:''}
       <div class="btns" style="margin-bottom:12px"><button class="btn ${ltc.on?'g':''}" id="ltcTg">${ltc.on?'Stop listening':'Start listening'}</button></div>`;
@@ -2084,19 +2093,20 @@ function openReport(){
   const rows=marks.slice().reverse().map(m=>`<div class="mrow" data-mid="${m.n}" style="cursor:pointer"><div class="nn">#${m.n}</div><div><div class="t">${m.tc}${m.clk==='phone'?' <span class="pctag">PHONE CLOCK · NOT TC</span>':''}</div><div class="m">${flagHtml(m)}${m.scene} · ${m.shot} · T${pad(m.take)}${tagTxt(m)} · Roll ${m.roll} · Cam ${m.cam}</div>${m.note?`<div class="note">${m.note.replace(/</g,'&lt;')}</div>`:''}</div><div class="m" style="text-align:right"><span class="qd ${m.q}"></span>${m.e!==null?'±'+fmtE(m.e)+' ms':'no lock'}</div></div>`).join('');
   const good=marks.filter(m=>m.flag==='good').length,ng=marks.filter(m=>m.flag==='ng').length;
   const fpsSet=new Set(marks.map(m=>m.fps));
-  const html=`<div class="info">${marks.length} mark${marks.length===1?'':'s'}${good?` · <span style="color:var(--grn)">${good} good</span>`:''}${ng?` · <span style="color:var(--red)">${ng} NG</span>`:''}${marks.some(m=>m.q!=='green')?` · <span style="color:var(--amb)">${marks.filter(m=>m.q!=='green').length} not fully reliable</span>`:''}${marks.some(m=>!m.cal)?` · ${marks.filter(m=>!m.cal).length} before calibration`:''}${fpsSet.size>1?`<br><span style="color:var(--amb)">⚠ Frame rate changed during this session: ${[...fpsSet].join(', ')}</span>`:''}<br>${events.length?'<br>'+events.map(e=>`<span style="color:var(--amb)">⚠ ${e.wall.toTimeString().slice(0,8)} ${e.msg}</span>`).join('<br>'):''}<br><span style="color:var(--dim);font-size:12px">Tap a mark to flag it, add a note, or delete it.</span></div>
+  const html=`<div class="info">${marks.length} mark${marks.length===1?'':'s'}${good?` · <span style="color:var(--grn)">${good} good</span>`:''}${ng?` · <span style="color:var(--red)">${ng} NG</span>`:''}${marks.some(m=>m.q!=='green')?` · <span style="color:var(--amb)">${marks.filter(m=>m.q!=='green').length} not fully reliable</span>`:''}${marks.some(m=>!m.cal)?` · ${marks.filter(m=>!m.cal).length} before calibration`:''}${fpsSet.size>1?`<br><span style="color:var(--amb)">⚠ Frame rate changed during this session: ${[...fpsSet].join(', ')}</span>`:''}<br>${events.length?'<br>'+events.map(e=>`<span style="color:var(--amb)">⚠ ${e.wall.toTimeString().slice(0,8)} ${e.msg}</span>`).join('<br>'):''}</div>${settings.tipsOn?'<div class="info" style="display:flex;gap:8px;align-items:center;color:var(--dim);font-size:12px"><span style="flex:1">Tip: tap a mark to flag it, add a note, or delete it. (Settings → Show tips)</span><button id="tipX" style="background:none;border:0;color:var(--dim);font-size:18px;padding:4px 8px">✕</button></div>':''}
   <h3>MARKS</h3><div class="grp">${rows||'<div class="empty">No marks yet. Press MARK, or use the phone’s volume buttons.</div>'}</div>
   <div class="seg" id="fmtSeg" style="display:flex;margin-top:12px"><button data-f="csv" style="flex:1">CSV</button><button data-f="edl" style="flex:1">EDL markers</button></div>
-  <div class="btns"><button class="btn" id="rCopy">Copy</button><button class="btn g" id="rShow">Show</button><button class="btn g" id="rClear">Clear</button></div>
+  <div class="btns"><button class="btn" id="rShare">Share</button><button class="btn g" id="rCopy">Copy</button><button class="btn g" id="rClear">Clear</button></div>
   <div class="s" id="fmtHint" style="color:var(--dim);font-size:12px;margin-top:8px;line-height:1.4"></div><div id="csvBox"></div>`;
   openSheet('report','Marks',html,()=>{
     $$('[data-mid]',shBody).forEach(r=>r.onclick=()=>{const m=marks.find(x=>x.n===+r.dataset.mid);if(m)openMarkSheet(m,true);});
-    const fmtSync=()=>{$$('#fmtSeg button',shBody).forEach(b=>b.classList.toggle('on',b.dataset.f===repFmt));$('#fmtHint',shBody).textContent=repFmt==='edl'?'Resolve: Timeline → Import → Timeline Markers from EDL. Each marker sits on the mark’s timecode. Green = good, red = NG, yellow = not fully reliable. On a real iPhone this goes to Files or the share sheet.':'Spreadsheet-friendly. On a real iPhone this goes to Files or the share sheet.';};
+    const fmtSync=()=>{$$('#fmtSeg button',shBody).forEach(b=>b.classList.toggle('on',b.dataset.f===repFmt));$('#fmtHint',shBody).textContent=repFmt==='edl'?'Resolve: Timeline → Import → Timeline Markers from EDL. Each marker sits on the mark’s timecode. Green = good, red = NG, yellow = not fully reliable. Share sends it to WhatsApp, mail or Files.':'Spreadsheet-friendly. Share sends it to WhatsApp, mail or Files.';};
     fmtSync();$$('#fmtSeg button',shBody).forEach(b=>b.onclick=()=>{repFmt=b.dataset.f;fmtSync();$('#csvBox',shBody).innerHTML='';$('#rCopy',shBody).textContent='Copy';});
     $('#rCopy',shBody).onclick=async()=>{try{await navigator.clipboard.writeText(exportText());$('#rCopy',shBody).textContent='Copied ✓';}catch(e){showCsv();}};
     const showCsv=()=>{$('#csvBox',shBody).innerHTML='<textarea class="csv" readonly></textarea>';const ta=$('textarea',shBody);ta.value=exportText();ta.focus();ta.select();};
-    $('#rShow',shBody).onclick=showCsv;
-    $('#rClear',shBody).onclick=()=>{marks.length=0;updateLastMark();openReport();};
+    const tx=$('#tipX',shBody);if(tx)tx.onclick=()=>{settings.tipsOn=false;persist();openReport();};
+    $('#rShare',shBody).onclick=()=>{const t=exportText();try{if(window.SlateNative&&SlateNative.shareText)return void SlateNative.shareText('Slate marks',t);if(navigator.share)return void navigator.share({title:'Slate marks',text:t}).catch(()=>{});}catch(e){}showCsv();};
+    const rc=$('#rClear',shBody);rc.onclick=()=>{if(rc.dataset.sure){marks.length=0;updateLastMark();persist();openReport();}else{rc.dataset.sure=1;rc.textContent='Sure? Tap again';rc.style.color='var(--red)';setTimeout(()=>{rc.dataset.sure='';rc.textContent='Clear';rc.style.color='';},3000);}};
   });
 }
 function openMarkSheet(m,fromReport){
@@ -2112,7 +2122,7 @@ function openMarkSheet(m,fromReport){
     const ni=$('#mNote',shBody);ni.oninput=()=>{m.note=ni.value;};ni.onkeydown=e=>e.stopPropagation();
     const back=()=>fromReport?openReport():closeSheet();
     $('#mOk',shBody).onclick=back;
-    $('#mDel',shBody).onclick=()=>{const i=marks.indexOf(m);if(i>=0)marks.splice(i,1);updateLastMark();back();};
+    const md=$('#mDel',shBody);md.onclick=()=>{if(!md.dataset.sure){md.dataset.sure=1;md.textContent='Sure? Tap again';md.style.color='var(--red)';setTimeout(()=>{md.dataset.sure='';md.textContent='Delete mark';md.style.color='';},3000);return;}const i=marks.indexOf(m);if(i>=0)marks.splice(i,1);updateLastMark();persist();back();};
   });
 }
 $('#lastMark').onclick=()=>{const m=marks[marks.length-1];if(m)openMarkSheet(m,false);};
@@ -2174,7 +2184,7 @@ function fitCam(){const key=[landOn,camView,usePhone(),settings.hideClock,slate.
  fitCols();
  fitList().forEach(([sel,mx])=>{const e=$(sel);if(!e)return;const box=e.closest('.big');let f=landOn&&camView?Math.min(mx,80):mx;
   if(camView&&box){f=Math.min(f,Math.floor((box.clientHeight-36)/1.06));e.style.lineHeight=Math.round(f*1.06)+'px';}
-  e.style.fontSize=f+'px';while(e.scrollWidth>e.clientWidth+1&&f>16){f-=2;e.style.fontSize=f+'px';if(camView&&box)e.style.lineHeight=Math.round(f*1.06)+'px';}});}
+  e.style.fontSize=f+'px';const tw=()=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width;};while((e.scrollWidth>e.clientWidth+1||tw()>(box?box.clientWidth-12:1e9))&&f>16){f-=2;e.style.fontSize=f+'px';if(camView&&box)e.style.lineHeight=Math.round(f*1.06)+'px';}});}
 let smKey='';try{document.fonts&&document.fonts.ready.then(()=>{smKey='';camFitKey='';});document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{smKey='';camFitKey='';});}catch(e){}
 function fitSmall(){const key=[slate.roll,slate.cam,dateStr(),camView,landOn,view,device,innerWidth,innerHeight].join('|');
  const chk=['#vRoll','#vCam','#vDate'].some(x=>{const e=$(x);if(!e)return false;const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width>e.clientWidth-3;});
@@ -2193,20 +2203,25 @@ function marquee(){if(mqBusy)return;const L=['#vProd','#vDir'].map(x=>$(x)).filt
 let nameKey='';setInterval(()=>{try{if(!pendingMark&&!markLocked&&!curSheet)marquee();}catch(e){}},9000);
 function nameCheck(){const k=slate.prod+'|'+slate.dir;if(k!==nameKey){const first=nameKey==='';nameKey=k;if(!first)setTimeout(marquee,250);}}
 function fitReset(){['#vScene','#vShot','#vTake'].forEach(x=>{const e=$(x);if(e){e.style.fontSize='';e.style.lineHeight='';}});const c=$('#vScene').closest('.cells');if(c)c.style.gridTemplateColumns='';}
-function fitTick(){fitSmall();nameCheck();const want=camView||(usePhone()&&settings.hideClock&&!landOn);if(want){fitCam();fitOn=true;}else if(fitOn){fitOn=false;camFitKey='';fitReset();}}
+let nfKey='';function fitNormal(){const k=slate.scene+'|'+slate.shot+'|'+innerWidth+'|'+view;if(k===nfKey)return;nfKey=k;['#vScene','#vShot'].forEach(x=>{const e=$(x),bx=e&&e.closest('.big');if(!e||!bx)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);const r=document.createRange();r.selectNodeContents(e);while(f>20&&r.getBoundingClientRect().width>bx.clientWidth-14){f-=2;e.style.fontSize=f+'px';}});}
+function fitTick(){fitSmall();nameCheck();if(!camView&&!(usePhone()&&settings.hideClock&&!landOn))fitNormal();const want=camView||(usePhone()&&settings.hideClock&&!landOn);if(want){fitCam();fitOn=true;}else if(fitOn){fitOn=false;camFitKey='';nfKey='';fitReset();}}
 function setCam(on){camView=on;setTimeout(marquee,500);camFitKey='';smKey='';if(!on)fitReset();$('#app').classList.toggle('camview',on);closeSheet(true);if(on)camHintT=now()+4500;uiTick();}
 $('#bView').onclick=()=>setCam(true);
 {const st=$('.strip');let ht=0;{const xp=$('#exitPill');xp.addEventListener('pointerdown',()=>xp.classList.add('holding'));['pointerup','pointerleave','pointercancel'].forEach(n=>xp.addEventListener(n,()=>xp.classList.remove('holding')));}
-let pt=0;st.addEventListener('pointerdown',()=>{if(!camView)return;pt=now();st.classList.add('holding');ht=setTimeout(()=>{st.classList.remove('holding');setCam(false);},600);});
+let pt=0;st.addEventListener('pointerdown',()=>{if(!camView)return;pt=now();st.classList.add('holding');ht=setTimeout(()=>{st.classList.remove('holding');setCam(false);},300);});
 ['pointerup','pointerleave','pointercancel'].forEach(n=>st.addEventListener(n,e=>{clearTimeout(ht);st.classList.remove('holding');if(e.type==='pointerup'&&camView&&now()-pt<450){camReason=camWhy();camReasonT=now()+3500;uiTick();}}));}
 $('#bReport').onclick=openReport;$('#bSync').onclick=openSync;$('#bSet').onclick=()=>openSettings();
-$('#qChip').onclick=openSync;
-$$('[data-step]').forEach(b=>b.onclick=()=>stepField(b.dataset.step,+b.dataset.d));
+$('#qChip').onclick=openSync;$('#tcbar').addEventListener('click',()=>{if(!camView&&$('#tcbar').classList.contains('phoneclk'))openSync();});
+$$('[data-step]').forEach(b=>{let ht2=0,held=0;const k=b.dataset.step;
+ if(k==='sceneL'||k==='shotL'){const f=k==='sceneL'?'scene':'shot';
+  b.addEventListener('pointerdown',()=>{held=0;ht2=setTimeout(()=>{held=1;const m=/^(.*?\d)([A-Za-z]*)$/.exec(slate[f]||'');if(m&&m[2]){slate[f]=m[1]+m[2].slice(0,-1);renderSlate();persist();}},500);});
+  ['pointerup','pointerleave','pointercancel'].forEach(n=>b.addEventListener(n,()=>clearTimeout(ht2)));}
+ b.onclick=()=>{if(held){held=0;return;}stepField(k,+b.dataset.d);};});
 $$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
 const volHold={};
 /* Android app: the app sends 'slatevol' for the volume buttons, and asks here whether they should mark */
 const syncVol=()=>{try{window.SlateNative&&SlateNative.setVol(!!settings.volKeys);}catch(e){}};syncVol();
-window.addEventListener('slatevol',()=>{if(settings.volKeys)doMark({timeStamp:now()},'volume');});
+let nvT=0;window.addEventListener('slatevol',()=>{if(!settings.volKeys)return;if(holdOn()&&!markLocked){clearTimeout(nvT);nvT=setTimeout(()=>doMark({timeStamp:now()},'volume'),300);}else doMark({timeStamp:now()},'volume');});window.addEventListener('slatevolup',()=>clearTimeout(nvT));
 function volPress(el,e){
   if(!settings.volKeys)return;
   el.classList.add('press');
@@ -2343,7 +2358,7 @@ function drawGraph(){
   const W=cv.width,H=cv.height,t=now(),rate=src.cfg.rate,fm=1000/rate;
   cx.clearRect(0,0,W,H);
   const lo=-120,hi=45,Y=v=>H-6-(clamp(v,lo,hi)-lo)/(hi-lo)*(H-12);
-  cx.fillStyle='rgba(48,209,88,.09)';cx.fillRect(0,Y(fm/4),W,Y(-fm/4)-Y(fm/4));
+  cx.fillStyle='rgba(20,180,20,.09)';cx.fillRect(0,Y(fm/4),W,Y(-fm/4)-Y(fm/4));
   cx.strokeStyle='#1f232b';cx.lineWidth=1;cx.fillStyle='#5f6672';cx.font='20px ui-monospace,Menlo,monospace';
   for(const v of [0,-40,-80]){cx.beginPath();cx.moveTo(0,Y(v));cx.lineTo(W,Y(v));cx.stroke();cx.fillText(v+' ms',4,Y(v)-4);}
   const span=20000;
@@ -2532,8 +2547,8 @@ const TIPS=[
  ['#pills','Your Sync E units','One dot per unit. Green = it agrees with the others. Amber = it disagrees (thrown out). Red = no signal. “USB” = cable.'],
  ['.tcbar','Timecode bar','Hours, minutes, seconds on top, frames below. It never flashes. On a mark it freezes for 1 second so you can read it.'],
  ['#lastMark','Last mark','The timecode of the last flash and how accurate it was. Tap to flag it good or NG and add a note.'],
- ['[data-edit="scene"],#vScene','Scene','Tap the number to type it. − and + change the number. A↻ cycles the letter.'],
- ['[data-edit="shot"],#vShot','Shot','Tap to type. − and + change the number, A↻ cycles the letter (3A, 3B…).'],
+ ['[data-edit="scene"],#vScene','Scene','Tap the number to type it. − and + change the number. A steps the letter (hold = remove).'],
+ ['[data-edit="shot"],#vShot','Shot','Tap to type. − and + change the number, A steps the letter (3A, 3B…), hold removes it.'],
  ['.fb','Slate boxes','INT/EXT and DAY/NIGHT cycle when you tap (INT, EXT, INT/EXT and DAY, NIGHT). PU = pick-up, MOS = filmed without sound, TAIL = slated at the end of the take. Set boxes turn white. The same row shows in Camera view, like the boxes on a paper slate.'],
  ['[data-edit="take"],#vTake','Take','Tap to type. The white + is the next take. Marks are logged as T07 etc.'],
  ['[data-edit="roll"],#vRoll','Roll','The card or roll name. Tap it to type a new one.'],
@@ -2550,7 +2565,7 @@ const TIPS=[
  ['.app.camview .strip','Leave Camera view','Hold the small EXIT pill (or this bar) to leave. Tap here to see why the dot is amber or red. The dot pulses after every mark: green = all good, amber = something late or off, red = a mark failed.'],
  ['.statusbar,.island,.punch','Phone status bar','This is the phone itself, not the app.'],
  ['#volUp,#volDn','Volume buttons','These mark when turned on. A website cannot read them on a real phone, the app can.'],
- ['#actBtn','Action button','Can start a mark through a Shortcut (iPhone).'],
+ ['#actBtn','Action button','Can start a mark through a Shortcut (phone).'],
  ['#pwrBtn','Power button','Just the power button.'],
  ['.se','Sync E unit (simulated)','A Sync E box on the table. Tap to connect it by Bluetooth, tap again for USB, again to disconnect. Only one unit can use USB. The light shows if it is sending good timecode.'],
  ['.mp','Linked phone (simulated)','This shows what the other camera’s phone shows. It flashes at the same timecode. Tap to link or unlink. The MARK button on it marks from that side.'],
