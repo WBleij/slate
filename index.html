@@ -595,14 +595,63 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 .btns .btn{flex:1}
 .ico{vertical-align:-3px;margin-right:6px;flex:none}.flag .ico{margin:0}.bot .ico{margin-right:5px;vertical-align:-3px;width:15px;height:15px}
 @media(max-width:400px){.bot .ico{display:none}}
-.mcard{background:var(--s1);border:1px solid var(--line);border-left:4px solid #2a2d35;border-radius:14px;padding:10px 12px;margin-top:8px;cursor:pointer}
-.mcard.good{border-left-color:var(--grn)}.mcard.ng{border-left-color:var(--red)}
-.mcard .sst{font-size:19px;font-weight:800;color:#fff;letter-spacing:.01em}
-.mcard .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.mcard .chip2{font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:4px}.mcard .chip2 .ico{margin:0;width:14px;height:14px}
-.mcard .chip2.good{color:var(--grn)}.mcard .chip2.ng{color:var(--red)}
-.mcard .sub{font-size:13px;color:var(--dim);font-weight:600;margin-top:3px;font-family:var(--mono)}
-.mcard .nt{font-size:13px;color:#b8bcc6;margin-top:4px}
+.sheet.rep .bd{display:flex;flex-direction:column;padding-bottom:0}
+.sheet .hd #selAll{width:auto;height:30px;border-radius:15px;padding:0 12px;font-size:13px;font-weight:700;margin:0 10px 0 auto;background:var(--s3);color:#fff;transition:opacity .2s}
+.sheet .hd #selAll.dim{opacity:.4}
+#mCount{flex:none;background:#16181d;border:1px solid #2d3038;border-radius:12px;padding:10px 12px;font-size:13px;display:flex;align-items:center;gap:12px;color:var(--dim);transition:border-color .2s}
+#mCount b{color:#fff;font-weight:700}
+#mCount.tap{cursor:pointer}#mCount.open{border-color:#4a3f26}
+#mCount .wn{color:var(--amb);display:inline-flex;align-items:center;gap:5px;font-weight:600}
+#mCount .wn .ico,#mCount .chv .ico{margin:0;width:14px;height:14px}
+#mCount .chv{margin-left:auto;display:inline-flex;transition:transform .25s}#mCount.open .chv{transform:rotate(180deg)}
+#wBox{flex:none;overflow:hidden;max-height:0;opacity:0;transition:max-height .28s ease,opacity .22s;font-size:12px;color:var(--amb);line-height:1.5}
+#wBox.on{max-height:320px;opacity:1}#wBox .wi{padding:8px 4px 0}
+#mList{flex:1;min-height:0;overflow:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.mr{position:relative;display:flex;align-items:center;gap:6px;background:var(--s1);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px 8px 12px;margin-top:6px;cursor:pointer;overflow:hidden;max-height:80px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:border-color .18s,transform .12s,background .18s,max-height .26s ease,opacity .22s,margin .26s,padding .26s}
+.mr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--qc,var(--grn))}
+.mr:active{transform:scale(.985)}
+.mr.sel{border-color:#fff;background:#1b1c21}
+.mr.gone{max-height:0;opacity:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0}
+.mr.in{animation:mrIn .28s ease both;animation-delay:calc(var(--i)*30ms)}
+@keyframes mrIn{from{opacity:0;transform:translateY(8px)}}
+.mn{width:30px;flex:none;text-align:center;color:var(--dim);font-size:12px;font-family:var(--mono)}
+.mb{flex:1;min-width:0}
+.m1,.mdbig{color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m1{font-size:15px}.mdbig{font-size:30px;font-weight:800}
+.m1 i,.mdbig i{font-style:normal;color:#5d626d;margin:0 .22em;font-weight:500}
+.m2,.mdsub{display:flex;align-items:center;gap:9px;margin-top:2px;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;font-weight:600}
+.mdsub{font-size:15px;margin-top:4px;flex-wrap:wrap}
+.m2 .tc,.mdsub span:first-child{font-family:var(--mono);flex:none}
+.m2 .w{color:var(--amb);flex:none}.m2 .r{color:var(--red);flex:none}.m2 .nc{flex:none}
+.mtg{color:#b8bcc6;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nt2{flex:1 1 40px;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#b8bcc6}
+.nt2 .ico{width:12px;height:12px;margin-right:3px;vertical-align:-2px}
+.dock{flex:none;padding:8px 0 30px;background:#111216}
+.dk{display:flex;gap:6px}
+.dbtn{height:46px;box-sizing:border-box;border-radius:12px;background:#1a1c22;border:1.5px solid #2d3038;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;overflow:hidden;transition:border-color .2s,color .2s,background .2s,opacity .2s,transform .12s;touch-action:manipulation}
+.dbtn:active{transform:scale(.97)}
+.dbtn .ico{margin:0}
+.dbin{width:25%;flex:none;color:var(--red);border-color:#5a2a28;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.dbin.sel{border-color:var(--red)}
+.dbin.armed{background:#2a1816;border-color:var(--red);color:#fff}
+.dbin .fl{position:absolute;left:0;top:0;bottom:0;width:0;background:#7a2a26;transition:width .2s}
+.dbin.hold .fl{width:100%;transition:width .9s linear}
+.dbin .lb{position:relative;display:flex;align-items:center}
+.dbin.ok{border-color:var(--grn);color:var(--grn);background:#1a1c22}.dbin.ok .fl{width:0}
+.dsh{flex:1;color:var(--grn)}
+.dsh.sel{border-color:var(--grn)}
+.dbtn.off{color:#5d626d;border-color:#2d3038;pointer-events:none}
+.dsh.dis{color:#5d626d;pointer-events:none}
+#xp{overflow:hidden;max-height:0;opacity:0;transform:translateY(8px);transition:max-height .3s cubic-bezier(.2,.8,.2,1),opacity .22s,transform .3s}
+#xp.on{max-height:420px;opacity:1;transform:none}
+#xp .xi{background:#16181d;border:1px solid #2d3038;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+#xp .xh{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.08em;color:var(--dim);font-weight:700}
+#xp .xh button{background:none;border:0;color:var(--dim);padding:2px 4px}
+#xp .xs{display:flex;gap:4px;margin-top:8px;background:#0a0b0d;border-radius:10px;padding:2px}
+#xp .xs button{flex:1;border:1.5px solid transparent;background:transparent;color:var(--dim);border-radius:8px;padding:8px;font-weight:700;font-size:13px;transition:all .2s}
+#xp .xs button.on{background:#2a2d35;color:#fff;border-color:var(--grn)}
+#xp .xd{font-size:12px;color:var(--dim);line-height:1.4;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.mr,.mr.in,#xp,#wBox,.dbtn{transition:none;animation:none}}
 .mrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid #23252c}
 .mrow:first-child{border-top:0}
 .mrow .nn{font-family:var(--mono);color:var(--dim);font-weight:700;font-size:13px}
@@ -867,7 +916,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
       <li>The mark is <b>scheduled</b> a short moment after your press (about 50–150 ms, shown as “mark lead”). That moment is the one all three outputs agree on: the flash is drawn early by the screen delay, the beep starts early by the speaker delay, and the logged timecode is the one frozen on screen. So they line up for the camera and the recorder even though neither is instant.</li>
       <li>Everything except the timecode bar flashes <b>white</b> with a hard on and a hard off, always the same so it is easy to find in footage. The first sound is always the same 1 kHz sync beep. If the mark is not fully reliable, two soft blips follow 0.4 s later (one low tone if there is no lock). The freeze line and the last-mark dot also show the quality. Status tones can be turned off.</li>
       <li>The timecode freezes for 1 s on the marked frame. A line under it counts down.</li>
-      <li>Tap the last mark to flag it <b>Good ✓</b> or <b>NG ✗</b>, add a note, or delete it. <b>VIEW</b> switches to Camera view (see below).</li>
+      <li>Tap the last mark to add a note or delete it. In the Marks list, press and hold a mark to select it for sharing or deleting. <b>VIEW</b> switches to Camera view (see below).</li>
       <li>Hold-to-mark (Settings → Triggers) is optional and stays in sync, because everything follows the delayed mark moment.</li>
       <li>If the device’s frame rate changes mid-session, a warning appears and the report flags it.</li>
     </ul>
@@ -1415,16 +1464,15 @@ function flash(q){
   const l=$('#tcLbl');l.textContent='MARKED';l.style.color=QCOL[q];
   flashTimers.push(setTimeout(()=>{l.textContent='FRAMES';l.style.color='';},settings.freezeMs));
 }
-const ICP={share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12"/><path d="M9 7V4h6v3"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',more:'<path d="M6 9l6 6 6-6"/>',note:'<path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5"/>',list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',sync:'<path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
+const ICP={share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12"/><path d="M9 7V4h6v3"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',more:'<path d="M6 9l6 6 6-6"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',note:'<path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5"/>',list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',sync:'<path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
 const IC=n=>`<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]}</svg>`;
 const ICLINK='<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>';
-function flagHtml(m){return m.flag==='good'?'<span class="flag good">'+IC('check')+'</span>':m.flag==='ng'?'<span class="flag ng">'+IC('x')+'</span>':''}
 function updateLastMark(){
   const m=marks[marks.length-1];
   $('#mkCount').style.display=marks.length?'inline':'none';$('#mkCount').textContent=marks.length;
   if(!m){$('#lmTc').textContent='--:--:--:--';$('#lmInfo').textContent='—';$('#lmQ').textContent='no marks yet';$('#lmDot').style.background='var(--dim)';return;}
   $('#lmTc').textContent=(m.clk==='phone'&&settings.hideClock)?'MARK #'+m.n:m.tc;
-  $('#lmInfo').innerHTML=`${m.clk==='phone'?'<span class="pctag">PHONE CLOCK</span> ':''}${flagHtml(m)}${m.scene} · ${m.shot} · T${pad(m.take)}${tagTxt(m)}`;
+  $('#lmInfo').innerHTML=`${m.clk==='phone'?'<span class="pctag">PHONE CLOCK</span> ':''}${m.scene} · ${m.shot} · T${pad(m.take)}${tagTxt(m)}`;
   const dot=$('#lmDot');dot.style.background={green:'var(--grn)',amber:'var(--amb)',red:'var(--red)'}[m.q];
   $('#lmQ').textContent=(m.e!==null?'±'+fmtE(m.e)+' ms':'no lock')+' · #'+m.n;
   {const L=m.links||[];if(L.length)$('#lmQ').innerHTML+=' · '+L.map(x=>{const g=x.status==='OK',w=x.status==='LATE'||x.status==='OFF';return `<span class="lkc ${g?'g':w?'w':'r'}">${x.id}${g?' ✓':x.status==='LATE'?' late':x.status==='OFF'?' '+(x.skew>=0?'+':'')+Math.round(x.skew)+'ms':' ✗'}</span>`;}).join(' ');}
@@ -1569,16 +1617,16 @@ function stepField(k,dl){
 const sheet=$('#sheet'),scrim=$('#scrim'),shBody=$('#shBody');
 let curSheet=null,sheetTimer=null;
 function openSheet(name,title,html,mount,live){
-  curSheet=name;sheet.classList.toggle('compact',name==='edit');$('#shTitle').textContent=title;shBody.innerHTML=html;
+  curSheet=name;sheet.classList.toggle('compact',name==='edit');sheet.classList.toggle('rep',name==='report');{const c=$('#selAll');if(c)c.remove();selExit=null;}$('#shTitle').textContent=title;shBody.innerHTML=html;
   sheet.classList.add('on');scrim.classList.add('on');
   if(mount)mount();
   clearInterval(sheetTimer);
   if(live)sheetTimer=setInterval(live,500);
 }
 function closeSheet(fast){
-  curSheet=null;sheet.classList.remove('on');scrim.classList.remove('on');clearInterval(sheetTimer);
+  curSheet=null;{const c=$('#selAll');if(c)c.remove();selExit=null;}sheet.classList.remove('on');scrim.classList.remove('on');clearInterval(sheetTimer);
 }
-$('#shClose').onclick=()=>closeSheet();scrim.onclick=()=>{if(curSheet==='edit'){const o=$('#edOk',shBody);if(o){o.click();return;}}closeSheet();};
+$('#shClose').onclick=()=>{if(selExit)selExit();else closeSheet();};scrim.onclick=()=>{if(curSheet==='edit'){const o=$('#edOk',shBody);if(o){o.click();return;}}closeSheet();};
 
 function tg(k){return `<button class="tg ${settings[k]?'on':''}" data-tg="${k}"></button>`}
 function sld(k,min,max,step=1){return `<input type="range" data-sl="${k}" min="${min}" max="${max}" step="${step}" value="${settings[k]}">`}
@@ -2075,68 +2123,145 @@ function drawCal(){
   });
 }
 
-function csvText(){
+function csvText(list=marks){
   const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const head='n,timecode,time_source,phone_time,fps,scene,shot,take,pickup,mos,tail_slate,extra_tags,int_ext,day_night,roll,camera,flag,note,sync,error_ms,units_agreeing,display_offset_ms,calibrated,linked_phones,shoot_date,wallclock';
-  return [head,...marks.map(m=>[m.n,m.clk==='phone'?'':m.tc,m.clk==='phone'?'PHONE CLOCK (not timecode)':'timecode',m.clk==='phone'?m.tc:'',m.fps,m.scene,m.shot,m.take,m.pu?'yes':'',m.mos?'yes':'',m.tail?'TAIL':'HEAD',[m.wt&&'WT',m.ins&&'INS',m.plate&&'PLATE',m.u2&&'2U'].filter(Boolean).join(' '),m.ie||'',m.dn||'',m.roll,m.cam,m.flag||'',q(m.note||''),m.q,m.e===null?'':m.e.toFixed(1),m.units,m.adv,m.cal?'yes':'no',q((m.links||[]).map(x=>x.id+':'+x.status+(x.skew===null?'':' '+(x.skew>=0?'+':'')+Math.round(x.skew)+'ms')).join('; ')),m.date||'',m.wall.toISOString()].join(','))].join('\n');
+  return [head,...list.map(m=>[m.n,m.clk==='phone'?'':m.tc,m.clk==='phone'?'PHONE CLOCK (not timecode)':'timecode',m.clk==='phone'?m.tc:'',m.fps,m.scene,m.shot,m.take,m.pu?'yes':'',m.mos?'yes':'',m.tail?'TAIL':'HEAD',[m.wt&&'WT',m.ins&&'INS',m.plate&&'PLATE',m.u2&&'2U'].filter(Boolean).join(' '),m.ie||'',m.dn||'',m.roll,m.cam,m.flag||'',q(m.note||''),m.q,m.e===null?'':m.e.toFixed(1),m.units,m.adv,m.cal?'yes':'no',q((m.links||[]).map(x=>x.id+':'+x.status+(x.skew===null?'':' '+(x.skew>=0?'+':'')+Math.round(x.skew)+'ms')).join('; ')),m.date||'',m.wall.toISOString()].join(','))].join('\n');
 }
-function edlText(){
-  const ms=marks.filter(m=>m.frame!==null&&m.frame!==undefined);
+function edlText(list=marks){
+  const ms=list.filter(m=>m.frame!==null&&m.frame!==undefined);
   if(!ms.length)return 'No marks with timecode yet.';
   const key=ms[0].cfgKey||'24',cfg=RATES[key]||src.cfg;
-  const colors={good:'ResolveColorGreen',ng:'ResolveColorRed'};
   const L=['TITLE: SLATE MARKS','FCM: '+(cfg.df?'DROP FRAME':'NON-DROP FRAME'),''];
   let i=0,skipped=false;
   ms.forEach(m=>{
     if((m.cfgKey||'24')!==key){skipped=true;return;}
     i++;
     const a=tcStr(fToTC(m.frame,cfg),cfg),b=tcStr(fToTC(m.frame+1,cfg),cfg);
-    const col=m.flag?colors[m.flag]:(m.q!=='green'?'ResolveColorYellow':'ResolveColorBlue');
-    const nm=`${m.scene}/${m.shot}/T${pad(m.take)}${tagTxt(m)}${m.flag==='ng'?' NG':m.flag==='good'?' GOOD':''}${m.note?' - '+m.note:''}`.replace(/\|/g,'/');
+    const col=(m.q!=='green'?'ResolveColorYellow':'ResolveColorBlue');
+    const nm=`${m.scene}/${m.shot}/T${pad(m.take)}${tagTxt(m)}${m.note?' - '+m.note:''}`.replace(/\|/g,'/');
     L.push(`${pad(i,3)}  001      V     C        ${a} ${b} ${a} ${b}`);
     L.push(` |C:${col} |M:${nm} |D:1`);L.push('');
   });
   if(skipped)L.push('* Marks at other frame rates were left out.');
-  if(marks.some(m=>m.clk==='phone'))L.push('* Marks made on the phone clock are not timecode and were left out.');
+  if(list.some(m=>m.clk==='phone'))L.push('* Marks made on the phone clock are not timecode and were left out.');
   return L.join('\n');
 }
-const exportText=()=>repFmt==='edl'?edlText():csvText();
+let repSel=new Set(),repXp=false,selExit=null;
+const mq=m=>m.q!=='green'?m.q:((m.clk==='phone'||!m.cal)?'amber':'green');
+const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function rowHtml(m,i,anim){
+  const qc={green:'var(--grn)',amber:'var(--amb)',red:'var(--red)'}[mq(m)],tg=tagTxt(m).trim();
+  let x='';
+  if(m.clk==='phone')x='<span class="pctag" style="margin:0">PHONE CLOCK</span>';
+  else if(m.e===null)x='<span class="r">no lock</span>';
+  else if(m.q!=='green')x=`<span class="w">±${fmtE(m.e)} ms</span>`;
+  else if(!m.cal)x='<span class="nc">not calibrated</span>';
+  return `<div class="mr${anim&&i<9?' in':''}" data-mid="${m.n}" style="--qc:${qc};--i:${i}"><span class="mn">#${m.n}</span><div class="mb"><div class="m1">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="m2"><span class="tc">${m.tc}</span>${x}${tg?`<span class="mtg">${tg}</span>`:''}${m.note?`<span class="nt2">${IC('note')}${escH(m.note)}</span>`:''}</div></div></div>`;
+}
+/* hold-to-confirm bin: tap arms it ("Hold"), then hold ~0.9 s while it fills */
+function holdDel(btn,onArm,onDone){
+  let armed=false,t=0,ht=0,fired=false;
+  btn.innerHTML='<span class="fl"></span><span class="lb">'+IC('trash')+'</span>';
+  const lb=btn.querySelector('.lb');
+  const set=a=>{armed=a;btn.classList.toggle('armed',a);lb.innerHTML=a?'Hold':IC('trash');if(onArm)onArm(a);};
+  const rearm=()=>{clearTimeout(t);t=setTimeout(()=>set(false),3500);};
+  btn.addEventListener('click',()=>{if(btn.classList.contains('off')||armed)return;set(true);rearm();});
+  btn.addEventListener('pointerdown',()=>{if(!armed||btn.classList.contains('off'))return;fired=false;clearTimeout(t);btn.classList.add('hold');
+    ht=setTimeout(()=>{fired=true;btn.classList.remove('hold','armed');btn.classList.add('ok');lb.innerHTML=IC('check');try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}onDone();
+      setTimeout(()=>{btn.classList.remove('ok');set(false);},900);},900);});
+  const up=()=>{if(!armed||fired)return;clearTimeout(ht);btn.classList.remove('hold');rearm();};
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,up));
+  btn.oncontextmenu=e=>e.preventDefault();
+  return{reset:()=>set(false)};
+}
 function openReport(){
-  const rows=marks.slice().reverse().map(m=>`<div class="mcard ${m.flag}" data-mid="${m.n}"><div class="top"><span class="sst">${m.scene} · ${m.shot} · T${pad(m.take)}${tagTxt(m)}</span>${m.flag==='good'?'<span class="chip2 good">'+IC('check')+'Good</span>':m.flag==='ng'?'<span class="chip2 ng">'+IC('x')+'NG</span>':''}</div><div class="sub">${m.tc} · Cam ${m.cam}${m.clk==='phone'?' <span class="pctag">PHONE CLOCK</span>':''}<span style="float:right"><span class="qd ${m.q}" style="margin-right:4px"></span>#${m.n}</span></div>${m.note?`<div class="nt">${IC('note')}${m.note.replace(/</g,'&lt;')}</div>`:''}</div>`).join('');
-  const good=marks.filter(m=>m.flag==='good').length,ng=marks.filter(m=>m.flag==='ng').length;
-  const fpsSet=new Set(marks.map(m=>m.fps));
-  const html=`<div class="info">${marks.length} mark${marks.length===1?'':'s'}${good?` · <span style="color:var(--grn)">${good} good</span>`:''}${ng?` · <span style="color:var(--red)">${ng} NG</span>`:''}${marks.some(m=>m.q!=='green')?` · <span style="color:var(--amb)">${marks.filter(m=>m.q!=='green').length} not fully reliable</span>`:''}${marks.some(m=>!m.cal)?` · ${marks.filter(m=>!m.cal).length} before calibration`:''}${fpsSet.size>1?`<br><span style="color:var(--amb)">⚠ Frame rate changed during this session: ${[...fpsSet].join(', ')}</span>`:''}<br>${events.length?'<br>'+events.map(e=>`<span style="color:var(--amb)">⚠ ${e.wall.toTimeString().slice(0,8)} ${e.msg}</span>`).join('<br>'):''}</div>${settings.tipsOn?'<div class="info" style="display:flex;gap:8px;align-items:center;color:var(--dim);font-size:12px"><span style="flex:1">Tip: tap a mark to mark it Good or NG (no good), add a note, or delete it. (Settings → Show tips)</span><button id="tipX" style="background:none;border:0;color:var(--dim);padding:4px 8px">'+IC('x')+'</button></div>':''}
-  <div>${rows||'<div class="empty">No marks yet. Press MARK, or use the phone’s volume buttons.</div>'}</div>
-  <div class="btns"><button class="btn" id="rShare">${IC('share')}Share</button><button class="btn g" id="rMore">More ${IC('more')}</button></div>
-  <div id="moreBox" style="display:none"><div class="seg" id="fmtSeg" style="display:flex;margin-top:12px"><button data-f="csv" style="flex:1">CSV</button><button data-f="edl" style="flex:1">EDL markers</button></div>
-  <div class="btns"><button class="btn g" id="rCopy">${IC('copy')}Copy</button><button class="btn g" id="rClear">${IC('trash')}Clear</button></div>
-  <div class="s" id="fmtHint" style="color:var(--dim);font-size:12px;margin-top:8px;line-height:1.4"></div><div id="csvBox"></div></div>`;
+  repSel=new Set();repXp=false;selExit=null;
+  const html=`<div id="mCount"></div><div id="wBox"></div><div id="mList"></div><div class="dock"><div id="xp"></div><div class="dk"><button class="dbtn dbin" id="dBin"></button><button class="dbtn dsh" id="dShare"></button></div></div>`;
   openSheet('report','Marks',html,()=>{
-    $$('[data-mid]',shBody).forEach(r=>r.onclick=()=>{const m=marks.find(x=>x.n===+r.dataset.mid);if(m)openMarkSheet(m,true);});
-    const fmtSync=()=>{$$('#fmtSeg button',shBody).forEach(b=>b.classList.toggle('on',b.dataset.f===repFmt));$('#fmtHint',shBody).textContent=repFmt==='edl'?'Resolve: Timeline → Import → Timeline Markers from EDL. Each marker sits on the mark’s timecode. Green = good, red = NG, yellow = not fully reliable. Share sends it to WhatsApp, mail or Files.':'Spreadsheet-friendly. Share sends it to WhatsApp, mail or Files.';};
-    fmtSync();$$('#fmtSeg button',shBody).forEach(b=>b.onclick=()=>{repFmt=b.dataset.f;fmtSync();$('#csvBox',shBody).innerHTML='';$('#rCopy',shBody).innerHTML=IC('copy')+'Copy';});
-    $('#rCopy',shBody).onclick=async()=>{try{await navigator.clipboard.writeText(exportText());$('#rCopy',shBody).innerHTML=IC('check')+'Copied';}catch(e){showCsv();}};
-    const showCsv=()=>{$('#csvBox',shBody).innerHTML='<textarea class="csv" readonly></textarea>';const ta=$('textarea',shBody);ta.value=exportText();ta.focus();ta.select();};
-    const tx=$('#tipX',shBody);if(tx)tx.onclick=()=>{settings.tipsOn=false;persist();openReport();};
-    $('#rShare',shBody).onclick=()=>{const t=exportText();try{if(window.SlateNative&&SlateNative.shareText)return void SlateNative.shareText('Slate marks',t);if(navigator.share)return void navigator.share({title:'Slate marks',text:t}).catch(()=>{});}catch(e){}showCsv();};
-    $('#rMore',shBody).onclick=()=>{const b=$('#moreBox',shBody);b.style.display=b.style.display==='none'?'block':'none';};
-    const rc=$('#rClear',shBody);rc.onclick=()=>{if(rc.dataset.sure){marks.length=0;updateLastMark();persist();openReport();}else{rc.dataset.sure=1;rc.textContent='Sure? Tap again';rc.style.color='var(--red)';setTimeout(()=>{rc.dataset.sure='';rc.innerHTML=IC('trash')+'Clear';rc.style.color='';},3000);}};
+    const $L=$('#mList',shBody),$C=$('#mCount',shBody),$W=$('#wBox',shBody),$sh=$('#dShare',shBody),$xp=$('#xp',shBody),$bin=$('#dBin',shBody);
+    let wOpen=false,held=false,lpT=0,sx=0,sy=0;
+    const sel=()=>repSel.size,list=()=>sel()?marks.filter(m=>repSel.has(m.n)):marks;
+    const warns=()=>{
+      const w=[],ph=marks.filter(m=>m.clk==='phone').length,nl=marks.filter(m=>m.clk!=='phone'&&m.e===null).length,
+        am=marks.filter(m=>m.clk!=='phone'&&m.e!==null&&m.q!=='green').length,uc=marks.filter(m=>m.clk!=='phone'&&m.q==='green'&&!m.cal).length;
+      if(nl)w.push(`${nl} with no lock (red stripe)`);if(am)w.push(`${am} with a sync error above the limit (shown in ms)`);
+      if(ph)w.push(`${ph} on the phone clock (not timecode)`);if(uc)w.push(`${uc} made before calibration`);
+      const fps=new Set(marks.map(m=>m.fps));if(fps.size>1)w.push(`Frame rate changed during this session: ${[...fps].join(', ')}`);
+      events.forEach(e=>w.push(`${e.wall.toTimeString().slice(0,8)} ${e.msg}`));
+      return w;};
+    function drawTop(){
+      const n=marks.length,bad=marks.filter(m=>mq(m)!=='green').length,w=warns();
+      $C.innerHTML=`<b>${n} mark${n===1?'':'s'}</b>${w.length?`<span class="wn">${IC('alert')}${bad?bad+' not fully reliable':'warnings'}</span><span class="chv">${IC('more')}</span>`:''}`;
+      if(!w.length)wOpen=false;
+      $C.classList.toggle('tap',!!w.length);$C.classList.toggle('open',wOpen);
+      $W.innerHTML=w.length?'<div class="wi">'+w.map(escH).join('<br>')+'</div>':'';$W.classList.toggle('on',wOpen);
+    }
+    function drawList(anim){
+      $L.innerHTML=marks.length?marks.slice().reverse().map((m,i)=>rowHtml(m,i,anim)).join(''):'<div class="empty">No marks yet. Press MARK, or use the phone’s volume buttons.</div>';
+    }
+    function drawXp(){
+      if(!repXp){$xp.classList.remove('on');return;}
+      $xp.innerHTML=`<div class="xi"><div class="xh"><span>EXPORT ${sel()?sel()+' MARK'+(sel()===1?'':'S')+' ':''}AS</span><button id="xX" aria-label="Close">${IC('x')}</button></div><div class="xs"><button data-f="csv">CSV</button><button data-f="edl">EDL markers</button></div><div class="xd"></div><div id="csvBox"></div></div>`;
+      const fm=()=>{$$('.xs button',$xp).forEach(b=>b.classList.toggle('on',b.dataset.f===repFmt));$('.xd',$xp).textContent=repFmt==='edl'?'For Resolve: Timeline → Import → Timeline Markers from EDL. Yellow = not fully reliable.':'Spreadsheet-friendly. One line per mark.';drawSel(true);};
+      $$('.xs button',$xp).forEach(b=>b.onclick=()=>{repFmt=b.dataset.f;$('#csvBox',$xp).innerHTML='';fm();});
+      $('#xX',$xp).onclick=()=>{repXp=false;drawXp();drawSel();};
+      fm();requestAnimationFrame(()=>$xp.classList.add('on'));
+    }
+    function drawSel(skipXp){
+      $$('.mr',$L).forEach(r=>r.classList.toggle('sel',repSel.has(+r.dataset.mid)));
+      $('#shTitle').textContent=sel()?sel()+' selected':'Marks';
+      let ch=$('#selAll');
+      if(sel()&&!ch){ch=document.createElement('button');ch.id='selAll';ch.textContent='Select all';ch.onclick=()=>{marks.forEach(m=>repSel.add(m.n));drawSel();};$('#shClose').before(ch);}
+      if(!sel()&&ch)ch.remove();
+      if(ch)ch.classList.toggle('dim',sel()===marks.length);
+      selExit=sel()?()=>{repSel.clear();drawSel();}:null;
+      $bin.classList.toggle('sel',sel()>0);$bin.classList.toggle('off',!marks.length);
+      $sh.classList.toggle('sel',sel()>0||repXp);$sh.classList.toggle('off',!marks.length);
+      $sh.innerHTML=IC('share')+(repXp?'Share '+(repFmt==='edl'?'EDL':'CSV'):sel()?'Share '+sel():'Share all');
+      if(repXp&&!skipXp){const h=$('.xh span',$xp);if(h)h.textContent=`EXPORT ${sel()?sel()+' MARK'+(sel()===1?'':'S')+' ':''}AS`;}
+    }
+    holdDel($bin,a=>$sh.classList.toggle('dis',a),()=>{
+      const ids=sel()?new Set(repSel):null;
+      $$('.mr',$L).filter(r=>!ids||ids.has(+r.dataset.mid)).forEach(r=>r.classList.add('gone'));
+      setTimeout(()=>{if(ids){for(let i=marks.length-1;i>=0;i--)if(ids.has(marks[i].n))marks.splice(i,1);}else marks.length=0;
+        repSel.clear();repXp=false;updateLastMark();persist();drawXp();drawTop();drawList(false);drawSel();},300);});
+    $C.onclick=()=>{if(!$C.classList.contains('tap'))return;wOpen=!wOpen;$C.classList.toggle('open',wOpen);$W.classList.toggle('on',wOpen);};
+    const showCsv=t=>{const b=$('#csvBox',shBody);if(!b)return;b.innerHTML='<textarea class="csv" readonly></textarea>';const ta=$('textarea',b);ta.value=t;ta.focus();ta.select();};
+    $sh.onclick=()=>{
+      if(!marks.length)return;
+      if(!repXp){repXp=true;drawXp();drawSel(true);return;}
+      const t=repFmt==='edl'?edlText(list()):csvText(list());
+      try{if(window.SlateNative&&SlateNative.shareText)return void SlateNative.shareText('Slate marks',t);if(navigator.share)return void navigator.share({title:'Slate marks',text:t}).catch(()=>{});}catch(e){}
+      showCsv(t);
+    };
+    /* long-press selects, tap toggles (when selecting) or opens the mark */
+    const rowOf=e=>e.target.closest&&e.target.closest('.mr');
+    $L.addEventListener('pointerdown',e=>{const r=rowOf(e);if(!r)return;sx=e.clientX;sy=e.clientY;held=false;clearTimeout(lpT);
+      lpT=setTimeout(()=>{const id=+r.dataset.mid;if(!repSel.has(id)){repSel.add(id);held=true;try{navigator.vibrate&&navigator.vibrate(15);}catch(_){}drawSel();}},450);});
+    $L.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8)clearTimeout(lpT);});
+    ['pointerup','pointercancel','pointerleave'].forEach(ev=>$L.addEventListener(ev,()=>clearTimeout(lpT)));
+    $L.addEventListener('scroll',()=>clearTimeout(lpT));
+    $L.oncontextmenu=e=>e.preventDefault();
+    $L.onclick=e=>{const r=rowOf(e);if(!r)return;if(held){held=false;return;}const id=+r.dataset.mid;
+      if(sel()){if(repSel.has(id))repSel.delete(id);else repSel.add(id);drawSel();return;}
+      const m=marks.find(x=>x.n===id);if(m)openMarkSheet(m,true);};
+    drawTop();drawList(true);drawXp();drawSel();
   });
 }
 function openMarkSheet(m,fromReport){
   const lk=m.links&&m.links.length?'<br><br>'+m.links.map(x=>`${x.name}: <b class="${x.status==='OK'?'g':x.status==='OFF'||x.status==='LATE'?'w':'r'}">${x.status}</b>${x.skew===null?'':' '+(x.skew>=0?'+':'')+Math.round(x.skew)+' ms vs the mark time'}`).join('<br>'):'';
-  const html=`<div style="padding:2px 2px 10px"><div style="font-size:30px;font-weight:800;color:#fff">${m.scene} · ${m.shot} · T${pad(m.take)}${tagTxt(m)}</div><div style="font-family:var(--mono);color:var(--dim);font-weight:600;font-size:15px;margin-top:3px">${m.tc} · Cam ${m.cam}</div></div>
-  <div class="btns" id="fgSeg" style="margin-top:4px"><button class="btn g" data-f="good">${IC('check')}Good</button><button class="btn g" data-f="ng">${IC('x')}NG</button></div>
-  <div class="edit" style="margin-top:10px"><input id="mNote" maxlength="80" placeholder="Note, e.g. plane noise" style="font-size:16px;padding:12px" value="${(m.note||'').replace(/"/g,'&quot;')}"></div>
-  <div class="btns"><button class="btn g" id="mDel">${IC('trash')}Delete</button><button class="btn" id="mOk">${IC('check')}Done</button></div>
+  const tg=tagTxt(m).trim();
+  const html=`<div style="padding:2px 2px 10px"><div class="mdbig">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="mdsub"><span>${m.tc}</span>${m.clk==='phone'?'<span class="pctag" style="margin:0">PHONE CLOCK</span>':''}${tg?`<span class="mtg">${tg}</span>`:''}</div></div>
+  <div class="edit" style="margin-top:6px"><input id="mNote" maxlength="80" placeholder="Note, e.g. plane noise" style="font-size:16px;padding:12px" value="${escH(m.note||'')}"></div>
+  <div class="dk" style="margin-top:14px"><button class="dbtn dbin" id="mDel"></button><button class="dbtn dsh" id="mOk">${IC('check')}Done</button></div>
   <details style="margin-top:14px;color:var(--dim);font-size:13px"><summary style="cursor:pointer">Details</summary><div style="margin-top:8px;line-height:1.5">Roll ${m.roll} · mark #${m.n}<br>${m.e!==null?'±'+fmtE(m.e)+' ms':'no lock'} · sync ${m.q}${lk}</div></details>`;
   openSheet('mark','Mark #'+m.n,html,()=>{
-    const sync=()=>$$('#fgSeg button',shBody).forEach(b=>{const on=b.dataset.f===(m.flag||'');b.classList.toggle('g',!on);b.style.background=on?(b.dataset.f==='good'?'var(--grn)':'var(--red)'):'';b.style.color=on?'#000':'';});sync();
-    $$('#fgSeg button',shBody).forEach(b=>b.onclick=()=>{m.flag=m.flag===b.dataset.f?'':b.dataset.f;sync();updateLastMark();persist();});
     const ni=$('#mNote',shBody);ni.oninput=()=>{m.note=ni.value;};ni.onkeydown=e=>e.stopPropagation();
     const back=()=>fromReport?openReport():closeSheet();
-    $('#mOk',shBody).onclick=back;
-    const md=$('#mDel',shBody);md.onclick=()=>{if(!md.dataset.sure){md.dataset.sure=1;md.textContent='Sure? Tap again';md.style.color='var(--red)';setTimeout(()=>{md.dataset.sure='';md.innerHTML=IC('trash')+'Delete';md.style.color='';},3000);return;}const i=marks.indexOf(m);if(i>=0)marks.splice(i,1);updateLastMark();persist();back();};
+    $('#mOk',shBody).onclick=()=>{persist();back();};
+    const md=$('#mDel',shBody);
+    holdDel(md,a=>$('#mOk',shBody).classList.toggle('dis',a),()=>{const i=marks.indexOf(m);if(i>=0)marks.splice(i,1);updateLastMark();persist();setTimeout(back,550);});
   });
 }
 $('#lastMark').onclick=()=>{const m=marks[marks.length-1];if(m)openMarkSheet(m,false);};
