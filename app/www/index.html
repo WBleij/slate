@@ -607,10 +607,10 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 #wBox{flex:none;overflow:hidden;max-height:0;opacity:0;transition:max-height .28s ease,opacity .22s;font-size:12px;color:var(--amb);line-height:1.5}
 #wBox.on{max-height:320px;opacity:1}#wBox .wi{padding:8px 4px 0}
 #mList{flex:1;min-height:0;overflow:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
-.mr{position:relative;display:flex;align-items:center;gap:6px;background:var(--s1);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px 8px 12px;margin-top:6px;cursor:pointer;overflow:hidden;max-height:80px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:border-color .18s,transform .12s,background .18s,max-height .26s ease,opacity .22s,margin .26s,padding .26s}
-.mr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--qc,var(--grn))}
+.mr{position:relative;display:flex;align-items:center;gap:6px;background:var(--s1);border:1.5px solid var(--line);border-left:3px solid var(--qc,var(--grn));border-radius:12px;padding:8px 10px 8px 8px;margin-top:6px;cursor:pointer;overflow:hidden;max-height:80px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:border-color .18s,transform .12s,background .18s,max-height .26s ease,opacity .22s,margin .26s,padding .26s}
 .mr:active{transform:scale(.985)}
-.mr.sel{border-color:#fff;background:#1b1c21}
+.mr.sel{border-color:#fff #fff #fff var(--qc);background:#1b1c21}
+.mr.sel.del{border-color:var(--red) var(--red) var(--red) var(--qc)}
 .mr.gone{max-height:0;opacity:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0}
 .mr.in{animation:mrIn .28s ease both;animation-delay:calc(var(--i)*30ms)}
 @keyframes mrIn{from{opacity:0;transform:translateY(8px)}}
@@ -655,7 +655,7 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 .xs button{flex:1;border:1.5px solid transparent;background:transparent;color:var(--dim);border-radius:8px;padding:8px;font-weight:700;font-size:13px;transition:all .2s}
 .xs button.on{background:#2a2d35;color:#fff;border-color:var(--grn)}
 #sySeg{flex:none}
-#syScroll{flex:1;min-height:0;overflow:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+#syScroll{flex:0 1 auto;min-height:0;overflow:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch}
 .dk>.dbtn:not(.dbin){flex:1}
 .dbtn.warn{border-color:var(--amb)}
 .sy-st{background:#16181d;border:1px solid #2d3038;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:12px;cursor:pointer;transition:border-color .2s}
@@ -674,6 +674,14 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 .sy-lk{background:none;border:0;color:var(--dim);display:inline-flex;align-items:center;font-size:12px;padding:0}.sy-lk .ico{margin:0 0 0 2px;width:13px;height:13px}
 .sy-cw{display:flex;align-items:center;gap:6px;color:var(--amb);font-size:13px;margin-bottom:7px}.sy-cw .ico{margin:0}
 .tapr{cursor:pointer}.tapr .ico{margin:0;color:var(--dim)}
+.sheet.sy{top:auto;max-height:calc(100% - 60px)}.sheet.sy .bd{flex:0 1 auto}
+.dsh.neutral{color:#e4e7ec}
+.pill{background:#1a1c22;border:1px solid #2d3038;border-radius:9px;padding:6px 14px;color:var(--grn);font-weight:600;font-size:13px;flex:none}
+.xbtn{background:none;border:0;color:var(--dim);padding:6px;flex:none}.xbtn .ico{margin:0}
+.row.subr{padding-left:26px;background:#14151a}
+.sig{display:flex;gap:2px;align-items:flex-end;height:14px;margin-top:3px}.sig i{width:3px;background:#33363d;border-radius:1px}.sig i.on{background:var(--grn)}
+.pk-ok{color:var(--grn);display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:13px}.pk-ok .ico{margin:0}
+.sy-st.msg{cursor:default;font-size:13px;line-height:1.5;color:#cfd3da;margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.mr,.mr.in,#xp,#wBox,.dbtn,.sy-det,.sy-chv{transition:none;animation:none}}
 .mrow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid #23252c}
 .mrow:first-child{border-top:0}
@@ -1640,7 +1648,7 @@ function stepField(k,dl){
 const sheet=$('#sheet'),scrim=$('#scrim'),shBody=$('#shBody');
 let curSheet=null,sheetTimer=null;
 function openSheet(name,title,html,mount,live){
-  curSheet=name;sheet.classList.toggle('compact',name==='edit');sheet.classList.toggle('rep',name==='report'||name==='sync');{const c=$('#selAll');if(c)c.remove();selExit=null;}$('#shTitle').textContent=title;shBody.innerHTML=html;
+  curSheet=name;sheet.classList.toggle('compact',name==='edit');sheet.classList.toggle('rep',name==='report'||name==='sync'||name==='cal');sheet.classList.toggle('sy',name==='sync'||name==='cal');{const c=$('#selAll');if(c)c.remove();selExit=null;}$('#shTitle').textContent=title;shBody.innerHTML=html;
   sheet.classList.add('on');scrim.classList.add('on');
   if(mount)mount();
   clearInterval(sheetTimer);
@@ -1739,6 +1747,7 @@ function openSettings(expandAdv){
   <div class="grp">
     <div class="row"><div><div class="n">Bluetooth latency</div><div class="s">Best-case delay of a message. Hold + or − to repeat.</div></div>${stepper('btComp',' ms')}</div>
     <div class="row"><div><div class="n">USB latency</div></div>${stepper('usbComp',' ms')}</div>
+    <div class="row"><div><div class="n">Cable latency</div></div>${stepper('ltcComp',' ms',5)}</div>
     <div class="row"><div><div class="n">Screen → camera delay</div><div class="s">Advance the shown time by this much. Saved per camera (now: ${slate.cam}).</div></div>${stepper('advMs',' ms')}</div>
     <div class="row"><div><div class="n">Mark sound</div><div class="s">Pop + sweep: a hard-edged pop with a short rising sweep. Easiest for software and editors to line up. Plain tone: a simple 1 kHz beep.</div></div><div class="seg" data-seg="markSound" style="flex-wrap:wrap"><button data-v="dbl">Double beep</button><button data-v="hi">High beep</button><button data-v="tone">Plain tone</button><button data-v="pop">Pop + sweep</button></div></div>
     <div class="row"><div><div class="n">Test the mark sound</div><div class="s">Plays the chosen sound at your beep level.</div></div><button class="btn g" id="sndTest" style="flex:none;padding:8px 14px">Play</button></div>
@@ -2048,14 +2057,30 @@ function bleStop(){
   ble.on=false;ble.saved=null;resetEst();drawUnits(true);
 }
 
-let clkAsk=null,syDet=false;
+let clkAsk=null,syDet=false,syPick=false;
 function setClockMode(m){settings.clockMode=m;if(m==='tc')settings.hideClock=false;clkAsk=null;resetEst();persist();uiTick();showToast(m==='phone'?'Phone clock on. This is NOT timecode.':'Back on TC device timecode.');}
+const bleNative=()=>!!(window.SlateNative&&SlateNative.bleStart);
+function bleAttach(addr){
+  const v=bn.seen.get(addr);if(!v||bn.ents.has(addr))return;
+  if(ble.devs.length>=units.length){ble.err='All '+units.length+' places are used.';return;}
+  const first=!ble.on;
+  if(first){ble.saved=units.map(u=>({on:u.on,tr:u.tr}));units.forEach(u=>{u.on=false;u.real=false;u.kind='';unitReset(u);});ble.on=true;}
+  const u=units.find(x=>!x.real);u.on=true;u.real=true;u.kind='ble';u.tr='BT';unitReset(u);
+  const ent={dev:{name:(v.name||'TC device')+' …'+addr.slice(-5),id:addr,removeEventListener(){}},u,ac:{abort(){}},nat:1,rc:0,rs:0,rf:0,nx:0,since:now(),rssi:v.rssi,last:0,tc:'',n:0,bad:0,h:null,ev:0,sd:0,sk:'',mk:'',mh:'',uu:''};
+  bn.ents.set(addr,ent);ble.devs.push(ent);resetEst();drawUnits(true);persist();
+}
+function bleRemove(e){
+  try{e.ac.abort();e.dev.removeEventListener('advertisementreceived',e.h);}catch(x){}
+  ble.devs=ble.devs.filter(x=>x!==e);bn.ents.delete(e.dev.id);
+  if(!ble.devs.length){bleStop();return;}
+  const u=e.u;u.real=false;u.kind='';u.on=false;unitReset(u);resetEst();drawUnits(true);persist();
+}
 function openSync(){
   const draw=()=>{
     if(curSheet!=='sync')return;
     const sg=$('#sySeg',shBody),sc=$('#syScroll',shBody),dk=$('#syDock',shBody);if(!sc)return;
     const ph=usePhone();
-    sg.innerHTML=`<div class="xs"><button data-m="tc" class="${ph?'':'on'}">TC device</button><button data-m="phone" class="${ph?'on':''}">Phone clock</button></div>`;
+    sg.innerHTML=syPick?'':`<div class="xs"><button data-m="tc" class="${ph?'':'on'}">TC device</button><button data-m="phone" class="${ph?'on':''}">Phone clock</button></div>`;
     $$('[data-m]',sg).forEach(b=>b.onclick=()=>{
       if(b.dataset.m==='tc'){if(ph){setClockMode('tc');draw();}}
       else if(!ph){clkAsk='phone';draw();}
@@ -2073,9 +2098,18 @@ function openSync(){
       $('#mYes',shBody).onclick=()=>{setClockMode('phone');draw();};
       return;
     }
+    if(syPick){
+      const t=now(),heard=[...bn.seen].filter(([a,v])=>bn.ents.has(a)||t-v.at<10000).sort((x,y)=>y[1].rssi-x[1].rssi);
+      const bars=r=>r>-55?4:r>-65?3:r>-75?2:1;
+      sc.innerHTML=`<h3 style="margin-top:2px">TC DEVICES NEARBY</h3><div class="grp">${heard.map(([a,v])=>`<div class="row"><div><div class="n">${escH((v.name||'TC device')+' …'+a.slice(-5))}</div><div class="s sig">${[1,2,3,4].map(i=>`<i class="${i<=bars(v.rssi)?'on':''}" style="height:${3+i*2.5}px"></i>`).join('')}</div></div>${bn.ents.has(a)?`<span class="pk-ok">${IC('check')}Connected</span>`:`<button class="pill" data-pk="${a}">Connect</button>`}</div>`).join('')}<div class="row"><div class="s">${bn.err?escH(bn.err):'Looking for TC devices…'}</div></div></div>${ble.err?`<div class="banner amb">${escH(ble.err)}</div>`:''}`;
+      dk.style.display='';dk.innerHTML=`<div class="dk"><button class="dbtn dsh" id="pkDone">Done</button></div>`;
+      $$('[data-pk]',sc).forEach(b=>b.onclick=()=>{ble.err='';bleAttach(b.dataset.pk);draw();});
+      $('#pkDone',dk).onclick=()=>{syPick=false;if(!ble.devs.length)try{SlateNative.bleStop();}catch(e){}draw();};
+      return;
+    }
     const act=units.filter(actU).length,locked=est.locked,qc=!locked?'var(--dim)':({green:'var(--grn)',amber:'var(--amb)',red:'var(--red)'}[est.q]||'var(--grn)');
-    const title=locked?'Locked':(act?'Getting a lock':'Searching');
-    const sub=locked?`${est.agreeN} of ${act} units agree`:(act?'Waiting for the timecode':'No TC device or cable yet');
+    const title=locked?'Locked':(act?'Getting a lock…':'Not connected');
+    const sub=locked?`${est.agreeN} of ${act} units agree`:(act?'Waiting for the timecode':'Add a TC device to start');
     const subCol=locked&&est.agreeN<act?'var(--amb)':'var(--dim)';
     const shown=units.filter(u=>u.on&&(!noSim()||u.real));
     const unitRows=shown.map(u=>{
@@ -2087,32 +2121,27 @@ function openSync(){
     }).join('');
     const ignored=shown.filter(u=>u.o!==null&&!u.agree).map(u=>(u.kind==='ltc'?'Cable':'TC device '+u.id)+' is ignored until it agrees again.');
     const det=`${unitRows||'<div class="dim" style="padding:6px 0">No units yet.</div>'}${ignored.map(t=>`<div class="a" style="padding:4px 0 0">${t}</div>`).join('')}${est.agreeN===1?'<div class="a" style="padding:4px 0 0">Only one unit is working, so nothing cross-checks it and the ± is padded.</div>':''}
-      <div class="sy-ft"><div class="dim">Screen to camera ${settings.advMs} ms</div><div class="sy-ln"><span class="dim" style="flex:1">Bluetooth ${settings.btComp} ms · USB ${settings.usbComp} ms delay</span><button class="sy-lk" id="goDel">Settings ${IC('chev')}</button></div></div>`;
-    const bleRows=ble.devs.length?ble.devs.map(e=>`<div class="row"><div><div class="n">${escH(e.dev.name||'TC device')}</div><div class="s">${bleDevStatus(e)}</div></div></div>`).join(''):`<div class="row"><div><div class="n">Bluetooth</div><div class="s">No TC device added. Switch the TC device on, then add it.</div></div></div>`;
-    const ltcRows=ltc.on?`<div class="row"><div style="width:100%"><div class="s" id="ltcSt">${ltcStatus()}</div><div class="lvlbar"><i id="ltcMeter"></i></div></div></div>
-      <div class="row"><div><div class="n">Input</div><div class="s">${escH(ltc.devName||'Phone default')}${ltc.devs.length>1?' · '+ltc.devs.length+' found':''}${window.SlateNative&&SlateNative.audioInputs?'<br>Android sees: '+escH(SlateNative.audioInputs()):''}</div></div>${ltc.devs.length>1?'<button class="pbtn" id="ltcDevB">Next input</button>':''}</div>
-      <div class="row"><div><div class="n">Cable delay</div></div><div class="step"><button data-lc="-5">−</button><span class="val2">${settings.ltcComp} ms</span><button data-lc="5">+</button></div></div>`:'';
+      <div class="sy-ft"><div class="dim">Screen to camera ${settings.advMs} ms</div><div class="sy-ln"><span class="dim" style="flex:1">Delays: Bluetooth ${settings.btComp} · USB ${settings.usbComp} · cable ${settings.ltcComp} ms</span><button class="sy-lk" id="goDel">Settings ${IC('chev')}</button></div></div>`;
+    const n=ble.devs.length;
+    const bleRows=`<div class="row"><div><div class="n">Bluetooth</div><div class="s">${n?n+' TC device'+(n===1?'':'s'):'No TC device added'}</div></div><button class="pill" id="bleAdd">Add</button></div>`+ble.devs.map((e,i)=>`<div class="row subr"><div><div class="n">${escH(e.dev.name||'TC device')}</div><div class="s">${bleDevStatus(e)}</div></div><button class="xbtn" data-rm="${i}" aria-label="Remove">${IC('x')}</button></div>`).join('');
     sc.innerHTML=`<div class="sy-st" id="syBlk"><div class="sy-hd"><span class="pnd" style="color:${qc}"></span><div class="sy-t"><div class="sy-t1"><b>${title}</b>${locked?`<span class="dim">±${fmtE(effE())} ms</span>`:''}<span class="dim">${src.cfg.txt} fps</span></div><div style="margin-top:3px;color:${subCol}">${sub}</div></div><span class="sy-chv ${syDet?'open':''}">${IC('more')}</span></div><div class="sy-det ${syDet?'on':''}"><div class="sy-in">${det}</div></div></div>
       <h3>CONNECTIONS</h3><div class="grp">${bleRows}
-      <div class="row tapr" id="bleAdd"><div><div class="s" style="margin:0;font-size:13px">${ble.devs.length?'Add another TC device':'Add a TC device'}</div></div>${IC('plus')}</div>
-      ${ble.devs.length?`<div class="row tapr" id="bleStop"><div><div class="s" style="margin:0;font-size:13px">Stop Bluetooth</div></div></div>`:''}
-      <div class="row"><div><div class="n">Cable (LTC)</div>${ltc.on?'':'<div class="s">Off</div>'}</div><button class="tg ${ltc.on?'on':''}" id="ltcTg"></button></div>${ltcRows}</div>
+      <div class="row"><div style="flex:1"><div class="n">Cable (LTC)</div>${ltc.on?`<div class="s" id="ltcSt">${ltcStatus()}</div><div class="lvlbar"><i id="ltcMeter"></i></div>`:''}</div><button class="tg ${ltc.on?'on':''}" id="ltcTg"></button></div></div>
       ${ble.err?`<div class="banner amb">${escH(ble.err)}</div>`:''}${ltc.err?`<div class="banner amb">${escH(ltc.err)}</div>`:''}`;
     const cs=est.cal;dk.style.display='';
-    dk.innerHTML=!locked?`<div class="dk"><button class="dbtn off">Calibrate…</button></div>`
-      :cs==='recal'?`<div class="sy-cw">${IC('alert')}${settings.calVer!==2?'The calibration is old':`Calibrated for ${settings.calSig}, you now use ${curSig()}`}</div><div class="dk">${settings.calVer===2?'<button class="dbtn" id="keepCal">Keep as is</button>':''}<button class="dbtn warn" id="goCal2">Recalibrate…</button></div>`
-      :cs==='none'?`<div class="dk"><button class="dbtn warn" id="goCal2">Calibrate…</button></div>`
-      :`<div class="dk"><button class="dbtn" id="goCal2">Recalibrate…</button></div>`;
+    dk.innerHTML=!locked?`<div class="dk"><button class="dbtn off">Calibrate</button></div>`
+      :cs==='recal'?`<div class="sy-cw">${IC('alert')}${settings.calVer!==2?'The calibration is old':`Calibrated for ${settings.calSig}, you now use ${curSig()}`}</div><div class="dk">${settings.calVer===2?'<button class="dbtn" id="keepCal">Keep as is</button>':''}<button class="dbtn warn" id="goCal2">Recalibrate</button></div>`
+      :cs==='none'?`<div class="dk"><button class="dbtn warn" id="goCal2">Calibrate</button></div>`
+      :`<div class="dk"><button class="dbtn" id="goCal2">Recalibrate</button></div>`;
     $('#syBlk',shBody).onclick=e=>{if(e.target.closest('#goDel'))return;syDet=!syDet;$('.sy-det',shBody).classList.toggle('on',syDet);$('.sy-chv',shBody).classList.toggle('open',syDet);};
     const gd=$('#goDel',shBody);if(gd)gd.onclick=()=>openSettings(true);
     const gc=$('#goCal2',dk);if(gc)gc.onclick=openCal;
-    const kc=$('#keepCal',dk);if(kc)kc.onclick=()=>{settings.calibrated=true;settings.calVer=2;settings.calSig=curSig()||settings.calSig;persist();draw();};
-    const ba=$('#bleAdd',shBody);if(ba)ba.onclick=async()=>{await bleAdd();draw();};
-    const bs=$('#bleStop',shBody);if(bs)bs.onclick=()=>{bleStop();draw();};
+    const kc=$('#keepCal',dk);if(kc)kc.onclick=()=>{settings.calSig=curSig()||settings.calSig;persist();draw();};
+    const ba=$('#bleAdd',shBody);if(ba)ba.onclick=async()=>{ble.err='';if(ltc.on){ble.err='Turn off the cable first.';draw();return;}if(bleNative()){bn.seen.clear();bn.err='';bn.ask=0;SlateNative.bleStart();syPick=true;}else await bleAdd();draw();};
+    $$('[data-rm]',shBody).forEach(b=>b.onclick=()=>{const e=ble.devs[+b.dataset.rm];if(e)bleRemove(e);draw();});
     const tg=$('#ltcTg',shBody);if(tg)tg.onclick=async()=>{if(ltc.on)stopLtc();else{await startLtc();}draw();};
-    const db=$('#ltcDevB',shBody);if(db)db.onclick=async()=>{await ltcSwitchInput();draw();};
-    $$('[data-lc]',shBody).forEach(b=>b.onclick=()=>{settings.ltcComp=clamp(settings.ltcComp+ +b.dataset.lc,0,300);ltc.lastN=null;ltc.run=0;resetEst();persist();draw();});
   };
+  syPick=false;
   openSheet('sync','Sync','<div id="sySeg"></div><div id="syScroll"></div><div id="syDock" class="dock"></div>',()=>draw(),()=>draw());
 }
 
@@ -2123,24 +2152,28 @@ function calD(){const istar=calM===0?8:calM-1;return calF0+1-istar/8+1/16;}
 function calMs(){return calMode==='pattern'?Math.round(calD()*1000/src.cfg.rate):calVal;}
 function openCal(){calStep=0;calVal=0;calF0=0;calM=0;calMode='pattern';drawCal();}
 function drawCal(){
-  const fm=1000/src.cfg.rate;let html='';
-  if(calStep===0)html=`<div class="info"><b>Step 1 of 3 · Film the slate</b><br>Put the camera’s timecode on screen (burn-in or monitor) and point the camera at this phone. Start the pattern and record about 10 seconds.<br><br>The slate flashes once a second, a little later each time. Where the camera’s frame number moves by one tells us the delay to about ±${Math.round(fm/8+4)} ms (a bit better on a 120 Hz iPhone).</div>
-    <div class="btns"><button class="btn" id="cPat">Start pattern</button></div>
-    <div class="btns"><button class="btn g" id="cManual">I’ll enter a measured value instead</button></div>`;
-  else if(calStep===1&&calMode==='pattern')html=`<div class="info"><b>Step 2 of 3 · Read the clip</b><br>Find flash 1 (first dot lit). Note the camera’s frame number (ff) on the first frame that shows white. Then find the first flash number that lands one frame <i>later</i>.</div>
-    <div class="grp"><div class="row"><div><div class="n">Camera frame of flash 1</div><div class="s">Last frames of a second count as minus: ff ${src.cfg.nom-1} = −1, ff ${src.cfg.nom-2} = −2.</div></div><div class="step"><button data-cf0="-1">−</button><span class="val2" id="cf0"></span><button data-cf0="1">+</button></div></div>
-    <div class="row"><div><div class="n">First flash that moves a frame later</div><div class="s">“none” = all 8 flashes land on the same frame.</div></div><div class="step"><button data-cm="-1">−</button><span class="val2" id="cm"></span><button data-cm="1">+</button></div></div></div>
-    <div class="bigtxt" id="calV"></div><div class="s" id="calW" style="text-align:center;color:var(--dim);font-size:12px;margin-bottom:6px"></div>
-    <div class="btns"><button class="btn g" id="cBack">Back</button><button class="btn" id="cNext">Next</button></div>`;
-  else if(calStep===1)html=`<div class="info"><b>Step 2 of 3 · Enter the difference</b><br>How far is the slate’s number behind the camera’s, averaged over several frames? One frame is ${fm.toFixed(1)} ms.</div>
-    <div class="bigtxt" id="calV"></div>
-    <div class="grp"><div class="row"><div class="n">Slate is behind camera by</div><div class="step"><button data-c="-10">−10</button><button data-c="-1">−1</button><button data-c="1">+1</button><button data-c="10">+10</button></div></div>
-    <div class="row"><div class="n">Whole frames</div><div class="step"><button data-cf="-1">−1 f</button><button data-cf="1">+1 f</button></div></div></div>
-    <div class="btns"><button class="btn g" id="cBack">Back</button><button class="btn" id="cNext">Next</button></div>`;
-  else html=`<div class="info"><b>Step 3 of 3 · Apply</b><br>The shown time will be advanced by <b>${sgn(calMs())} ms</b>.<br>Current: ${settings.advMs} ms → new: <b>${settings.advMs+calMs()} ms</b> (saved for camera ${slate.cam}).<br><br>Run the pattern again to check. The result should be close to zero.</div>
-    <div class="btns"><button class="btn g" id="cBack">Back</button><button class="btn" id="cApply">Apply &amp; mark calibrated</button></div>
-    <div class="btns"><button class="btn g" id="cReset">Reset to 0 ms, uncalibrated</button></div>`;
-  openSheet('cal','Calibrate',html,()=>{
+  const fm=1000/src.cfg.rate;let body='',btns='';
+  if(calStep===0){
+    body=`<div class="sy-st msg"><b>1 of 3 · Film the slate</b><br>Show the camera’s timecode on its screen. Point it at this phone and record 10 seconds.</div>`;
+    btns=`<button class="dbtn" id="cManual">Enter a value</button><button class="dbtn dsh" id="cPat">Start</button>`;
+  }else if(calStep===1&&calMode==='pattern'){
+    body=`<div class="sy-st msg"><b>2 of 3 · Read the clip</b><br>Find flash 1, the first lit dot.</div>
+     <div class="grp"><div class="row"><div><div class="n">Camera frame of flash 1</div><div class="s">Before a second ends counts as minus: ff ${src.cfg.nom-1} = −1.</div></div><div class="step"><button data-cf0="-1">−</button><span class="val2" id="cf0"></span><button data-cf0="1">+</button></div></div>
+     <div class="row"><div><div class="n">First flash one frame later</div><div class="s">none = all on the same frame</div></div><div class="step"><button data-cm="-1">−</button><span class="val2" id="cm"></span><button data-cm="1">+</button></div></div></div>
+     <div class="bigtxt" id="calV"></div><div class="s" id="calW" style="text-align:center;color:var(--dim);font-size:12px"></div>`;
+    btns=`<button class="dbtn" id="cBack">Back</button><button class="dbtn dsh" id="cNext">Next</button>`;
+  }else if(calStep===1){
+    body=`<div class="sy-st msg"><b>2 of 3 · Enter the delay</b><br>How far is the slate behind the camera? One frame is ${fm.toFixed(1)} ms.</div>
+     <div class="bigtxt" id="calV"></div>
+     <div class="grp"><div class="row"><div class="n">Milliseconds</div><div class="step"><button data-c="-10">−10</button><button data-c="-1">−1</button><button data-c="1">+1</button><button data-c="10">+10</button></div></div>
+     <div class="row"><div class="n">Frames</div><div class="step"><button data-cf="-1">−1 f</button><button data-cf="1">+1 f</button></div></div></div>`;
+    btns=`<button class="dbtn" id="cBack">Back</button><button class="dbtn dsh" id="cNext">Next</button>`;
+  }else{
+    body=`<div class="sy-st msg"><b>3 of 3 · Apply</b><br>Delay: ${settings.advMs} ms → <b>${settings.advMs+calMs()} ms</b> (saved for camera ${slate.cam}).<br><span class="dim">Run the pattern again to check. It should read about 0.</span></div>
+     <button class="sy-lk" id="cReset" style="margin:12px 2px">Reset to 0 ms</button>`;
+    btns=`<button class="dbtn" id="cBack">Back</button><button class="dbtn dsh" id="cApply">Apply</button>`;
+  }
+  openSheet('cal','Calibrate',`<div id="syScroll">${body}</div><div class="dock"><div class="dk">${btns}</div></div>`,()=>{
     const upd=()=>{const e1=$('#cf0',shBody);if(e1){const nm=src.cfg.nom,raw=((calF0%nm)+nm)%nm;e1.textContent=calF0<0?('ff '+raw+' = '+calF0):('ff '+raw);}const e2=$('#cm',shBody);if(e2)e2.textContent=calM||'none';const v=$('#calV',shBody);if(v)v.textContent=sgn(calMs())+' ms';const w=$('#calW',shBody);if(w)w.textContent=calMs()>=0?'Slate is behind the camera':'Slate is ahead of the camera';};
     upd();
     const n=$('#cNext',shBody);if(n)n.onclick=()=>{calStep++;drawCal();};
@@ -2180,7 +2213,7 @@ function edlText(list=marks){
   if(list.some(m=>m.clk==='phone'))L.push('* Marks made on the phone clock are not timecode and were left out.');
   return L.join('\n');
 }
-let repSel=new Set(),repXp=false,selExit=null;
+let repSel=new Set(),repXp=false,repDel=false,selExit=null;
 const mtc=m=>m.clk==='phone'?m.tc.slice(0,8):m.tc;
 const mq=m=>m.q!=='green'?m.q:((m.clk==='phone'||!m.cal)?'amber':'green');
 const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -2193,24 +2226,23 @@ function rowHtml(m,i,anim){
   else if(!m.cal)x='<span class="nc">not calibrated</span>';
   return `<div class="mr${anim&&i<9?' in':''}" data-mid="${m.n}" style="--qc:${qc};--i:${i}"><span class="mn">#${m.n}</span><div class="mb"><div class="m1">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="m2"><span class="tc">${mtc(m)}</span>${x}${tg?`<span class="mtg">${tg}</span>`:''}${m.note?`<span class="nt2">${IC('note')}${escH(m.note)}</span>`:''}</div></div></div>`;
 }
-/* hold-to-confirm bin: tap arms it ("Hold"), then hold ~0.9 s while it fills */
-function holdDel(btn,onArm,onDone){
-  let armed=false,t=0,ht=0,fired=false;
+/* bin: a short tap calls onTap, holding ~0.9 s (it fills up) deletes */
+function holdDel(btn,onTap,onDone){
+  let t0=0,ft=0,ht=0,hintT=0,fired=false;
   btn.innerHTML='<span class="fl"></span><span class="lb">'+IC('trash')+'</span>';
   const lb=btn.querySelector('.lb');
-  const set=a=>{armed=a;btn.classList.toggle('armed',a);lb.innerHTML=a?'Hold':IC('trash');if(onArm)onArm(a);};
-  const rearm=()=>{clearTimeout(t);t=setTimeout(()=>set(false),3500);};
-  btn.addEventListener('click',()=>{if(btn.classList.contains('off')||armed)return;set(true);rearm();});
-  btn.addEventListener('pointerdown',()=>{if(!armed||btn.classList.contains('off'))return;fired=false;clearTimeout(t);btn.classList.add('hold');
+  const hint=()=>{lb.textContent='Hold';btn.classList.add('armed');clearTimeout(hintT);hintT=setTimeout(()=>{lb.innerHTML=IC('trash');btn.classList.remove('armed');},1500);};
+  btn.addEventListener('pointerdown',()=>{if(btn.classList.contains('off'))return;fired=false;t0=Date.now();
+    ft=setTimeout(()=>btn.classList.add('hold'),150);
     ht=setTimeout(()=>{fired=true;btn.classList.remove('hold','armed');btn.classList.add('ok');lb.innerHTML=IC('check');try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}onDone();
-      setTimeout(()=>{btn.classList.remove('ok');set(false);},900);},900);});
-  const up=()=>{if(!armed||fired)return;clearTimeout(ht);btn.classList.remove('hold');rearm();};
+      setTimeout(()=>{btn.classList.remove('ok');lb.innerHTML=IC('trash');},900);},900);});
+  const up=()=>{clearTimeout(ft);clearTimeout(ht);if(!fired)btn.classList.remove('hold');};
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,up));
+  btn.addEventListener('click',()=>{if(btn.classList.contains('off')||fired)return;if(Date.now()-t0<350)onTap(hint);});
   btn.oncontextmenu=e=>e.preventDefault();
-  return{reset:()=>set(false)};
 }
 function openReport(){
-  repSel=new Set();repXp=false;selExit=null;
+  repSel=new Set();repXp=false;repDel=false;selExit=null;
   const html=`<div id="mCount"></div><div id="wBox"></div><div id="mList"></div><div class="dock"><div id="xp"></div><div class="dk"><button class="dbtn dbin" id="dBin"></button><button class="dbtn dsh" id="dShare"></button></div></div>`;
   openSheet('report','Marks',html,()=>{
     const $L=$('#mList',shBody),$C=$('#mCount',shBody),$W=$('#wBox',shBody),$sh=$('#dShare',shBody),$xp=$('#xp',shBody),$bin=$('#dBin',shBody);
@@ -2225,6 +2257,7 @@ function openReport(){
       events.forEach(e=>w.push(`${e.wall.toTimeString().slice(0,8)} ${e.msg}`));
       return w;};
     function drawTop(){
+      if(repDel){$C.innerHTML='<b>Select</b>';$C.classList.remove('tap','open');$W.classList.remove('on');return;}
       const n=marks.length,bad=marks.filter(m=>mq(m)!=='green').length,w=warns();
       $C.innerHTML=`<b>${n} mark${n===1?'':'s'}</b>${w.length?`<span class="wn">${IC('alert')}${bad?bad+' not fully reliable':'warnings'}</span><span class="chv">${IC('more')}</span>`:''}`;
       if(!w.length)wOpen=false;
@@ -2243,27 +2276,29 @@ function openReport(){
       fm();requestAnimationFrame(()=>$xp.classList.add('on'));
     }
     function drawSel(skipXp){
-      $$('.mr',$L).forEach(r=>r.classList.toggle('sel',repSel.has(+r.dataset.mid)));
+      if(repDel&&repXp){repXp=false;drawXp();}drawTop();
+      $$('.mr',$L).forEach(r=>{r.classList.toggle('sel',repSel.has(+r.dataset.mid));r.classList.toggle('del',repDel);});
       $('#shTitle').textContent=sel()?sel()+' selected':'Marks';
       let ch=$('#selAll');
-      if(sel()&&!ch){ch=document.createElement('button');ch.id='selAll';ch.textContent='Select all';ch.onclick=()=>{marks.forEach(m=>repSel.add(m.n));drawSel();};$('#shClose').before(ch);}
-      if(!sel()&&ch)ch.remove();
+      if(sel()&&!repDel&&!ch){ch=document.createElement('button');ch.id='selAll';ch.textContent='Select all';ch.onclick=()=>{marks.forEach(m=>repSel.add(m.n));drawSel();};$('#shClose').before(ch);}
+      if((!sel()||repDel)&&ch)ch.remove();
       if(ch)ch.classList.toggle('dim',sel()===marks.length);
-      selExit=sel()?()=>{repSel.clear();drawSel();}:null;
-      $bin.classList.toggle('sel',sel()>0);$bin.classList.toggle('off',!marks.length);
-      $sh.classList.toggle('sel',sel()>0||repXp);$sh.classList.toggle('off',!marks.length);
-      $sh.innerHTML=IC('share')+(repXp?'Share '+(repFmt==='edl'?'EDL':'CSV'):sel()?'Share '+sel():'Share all');
+      selExit=(sel()||repDel)?()=>{repSel.clear();repDel=false;drawSel();}:null;
+      $bin.classList.toggle('sel',sel()>0||repDel);$bin.classList.toggle('off',!marks.length);
+      $sh.classList.toggle('sel',!repDel&&(sel()>0||repXp));$sh.classList.toggle('neutral',repDel);$sh.classList.toggle('off',!marks.length);
+      $sh.innerHTML=repDel?'Select all':IC('share')+(repXp?'Share '+(repFmt==='edl'?'EDL':'CSV'):'Share');
       if(repXp&&!skipXp){const h=$('.xh span',$xp);if(h)h.textContent=`EXPORT ${sel()?sel()+' MARK'+(sel()===1?'':'S')+' ':''}AS`;}
     }
-    holdDel($bin,a=>$sh.classList.toggle('dis',a),()=>{
+    holdDel($bin,hint=>{if(!repDel){repDel=true;drawSel();}else hint();},()=>{
       const ids=sel()?new Set(repSel):null;
       $$('.mr',$L).filter(r=>!ids||ids.has(+r.dataset.mid)).forEach(r=>r.classList.add('gone'));
       setTimeout(()=>{if(ids){for(let i=marks.length-1;i>=0;i--)if(ids.has(marks[i].n))marks.splice(i,1);}else marks.length=0;
-        repSel.clear();repXp=false;updateLastMark();persist();drawXp();drawTop();drawList(false);drawSel();},300);});
+        repSel.clear();repXp=false;repDel=false;updateLastMark();persist();drawXp();drawTop();drawList(false);drawSel();},300);});
     $C.onclick=()=>{if(!$C.classList.contains('tap'))return;wOpen=!wOpen;$C.classList.toggle('open',wOpen);$W.classList.toggle('on',wOpen);};
     const showCsv=t=>{const b=$('#csvBox',shBody);if(!b)return;b.innerHTML='<textarea class="csv" readonly></textarea>';const ta=$('textarea',b);ta.value=t;ta.focus();ta.select();};
     $sh.onclick=()=>{
       if(!marks.length)return;
+      if(repDel){marks.forEach(m=>repSel.add(m.n));drawSel();return;}
       if(!repXp){repXp=true;drawXp();drawSel(true);return;}
       const t=repFmt==='edl'?edlText(list()):csvText(list());
       try{if(window.SlateNative&&SlateNative.shareText)return void SlateNative.shareText('Slate marks',t);if(navigator.share)return void navigator.share({title:'Slate marks',text:t}).catch(()=>{});}catch(e){}
@@ -2278,7 +2313,7 @@ function openReport(){
     $L.addEventListener('scroll',()=>clearTimeout(lpT));
     $L.oncontextmenu=e=>e.preventDefault();
     $L.onclick=e=>{const r=rowOf(e);if(!r)return;if(held){held=false;return;}const id=+r.dataset.mid;
-      if(sel()){if(repSel.has(id))repSel.delete(id);else repSel.add(id);drawSel();return;}
+      if(sel()||repDel){if(repSel.has(id))repSel.delete(id);else repSel.add(id);drawSel();return;}
       const m=marks.find(x=>x.n===id);if(m)openMarkSheet(m,true);};
     drawTop();drawList(true);drawXp();drawSel();
   });
@@ -2295,7 +2330,7 @@ function openMarkSheet(m,fromReport){
     const back=()=>fromReport?openReport():closeSheet();
     $('#mOk',shBody).onclick=()=>{persist();back();};
     const md=$('#mDel',shBody);
-    holdDel(md,a=>$('#mOk',shBody).classList.toggle('dis',a),()=>{const i=marks.indexOf(m);if(i>=0)marks.splice(i,1);updateLastMark();persist();setTimeout(back,550);});
+    holdDel(md,hint=>hint(),()=>{const i=marks.indexOf(m);if(i>=0)marks.splice(i,1);updateLastMark();persist();setTimeout(back,550);});
   });
 }
 $('#lastMark').onclick=()=>{const m=marks[marks.length-1];if(m)openMarkSheet(m,false);};
