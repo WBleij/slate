@@ -941,7 +941,7 @@ function jamTod(){const d=new Date();src.t0=now()-d.getMilliseconds();src.startF
 const truePos=t=>src.startFrames+src.cfg.rate*(t-src.t0)/1000;
 const oTrue=()=>src.startFrames-src.cfg.rate*src.t0/1000;
 
-const settings={tipsOn:true,prodProfiles:[],takeReset:true,camBig:false,mirror:false,rowTags:['ie','dn','pu','mos'],brightMode:'max',bright:80,flash:100,night:false,hc:false,beep:80,freezeMs:1000,flashHold:120,volKeys:true,autoTake:false,btComp:40,usbComp:2,advMs:0,calibrated:false,audMode:'auto',audMs:40,audFine:0,remoteMs:100,sun:false,idleS:0,holdMark:false,actionMark:false,calSig:'',calVer:0,statusTones:true,linkAny:true,jamAlert:true,camHold:true,camRetS:4,groupCode:'4821',clockMode:'tc',markSound:'pop',ltcBurst:false,hideClock:false,voiceSlate:false,voiceRate:'fast',voiceWords:'short',loud:false,flip:false,dateMode:'auto',dateManual:'',dayStartH:6,ltcDev:'',ltcComp:40};
+const settings={markSound:'dbl',tipsOn:true,prodProfiles:[],takeReset:true,camBig:false,mirror:false,rowTags:['ie','dn','pu','mos'],brightMode:'max',bright:80,flash:100,night:false,hc:false,beep:80,freezeMs:1000,flashHold:120,volKeys:true,autoTake:false,btComp:40,usbComp:2,advMs:0,calibrated:false,audMode:'auto',audMs:40,audFine:0,remoteMs:100,sun:false,idleS:0,holdMark:false,actionMark:false,calSig:'',calVer:0,statusTones:true,linkAny:true,jamAlert:true,camHold:true,camRetS:4,groupCode:'4821',clockMode:'tc',markSound:'pop',ltcBurst:false,hideClock:false,voiceSlate:false,voiceRate:'fast',voiceWords:'short',loud:false,flip:false,dateMode:'auto',dateManual:'',dayStartH:6,ltcDev:'',ltcComp:40};
 const demo={orient:'portrait',sound:true,sysVol:75,sysBri:55,glare:0,btSpk:false};
 const link={jit:.35,loss:3,btBase:38,dropUntil:0,stormUntil:0};
 const truth={dispLat:55,camOff:0,audLat:38};
@@ -954,7 +954,7 @@ const holdOn=()=>settings.holdMark||(camView&&settings.camHold);const events=[];
 const profiles={};
 const LS='slate.proto.v2';
 function persist(force){try{profiles[slate.cam]={advMs:settings.advMs,calibrated:settings.calibrated,calSig:settings.calSig};const st={...settings};delete st.night;delete st.sun;delete st.idleS;localStorage.setItem(LS,JSON.stringify({settings:st,slate,profiles}));}catch(e){}try{const mk=marks.length+'|'+marks.map(m=>m.n+m.flag+m.note).join('');if(force||mk!==persist.mk){persist.mk=mk;localStorage.setItem(LS+'.marks',JSON.stringify(marks.slice(-300)));}}catch(e){}}
-function restore(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(!j)return;Object.assign(settings,j.settings||{});settings.night=false;settings.sun=false;settings.idleS=0;Object.assign(slate,j.slate||{});Object.assign(profiles,j.profiles||{});}catch(e){}}
+function restore(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(!j)return;Object.assign(settings,j.settings||{});settings.night=false;settings.sun=false;settings.idleS=0;if(!['dbl','hi','tone','pop'].includes(settings.markSound))settings.markSound='dbl';Object.assign(slate,j.slate||{});Object.assign(profiles,j.profiles||{});}catch(e){}}
 restore();
 let restoredMarks=0;
 try{const mj=JSON.parse(localStorage.getItem(LS+'.marks')||'[]');if(Array.isArray(mj))mj.forEach(m=>{if(m&&typeof m==='object'){m.wall=new Date(m.wall);marks.push(m);markSeq=Math.max(markSeq,m.n||0);}});restoredMarks=marks.length;}catch(e){}
@@ -1206,7 +1206,7 @@ function ensureAudio(){
     if(!actx){
       const AC=window.AudioContext||window.webkitAudioContext;
       try{actx=new AC({latencyHint:'interactive'});}catch(e){actx=new AC();}
-      const buf=actx.createBuffer(1,Math.max(1,(actx.sampleRate/10)|0),actx.sampleRate);
+      const buf=actx.createBuffer(1,Math.max(1,(actx.sampleRate/10)|0),actx.sampleRate);{const kd=buf.getChannelData(0);for(let i=0;i<kd.length;i++)kd[i]=(Math.random()-.5)*4e-4;}
       const ks=actx.createBufferSource();ks.buffer=buf;ks.loop=true;ks.connect(actx.destination);ks.start(0);
       actx.onstatechange=audStat;
     }
@@ -1221,14 +1221,12 @@ function tone(freq,start,dur,vol){
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.003);g.gain.setValueAtTime(vol,t0+dur-0.01);g.gain.linearRampToValueAtTime(0,t0+dur);
   o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+0.02);
 }
-function sq(f1,f2,start,dur,vol){const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+start;o.type='square';o.frequency.setValueAtTime(f1,t0);if(f2!==f1)o.frequency.linearRampToValueAtTime(f2,t0+dur);const v=Math.min(1,vol*1.7);g.gain.setValueAtTime(v,t0);g.gain.setValueAtTime(v,t0+dur-0.005);g.gain.linearRampToValueAtTime(0,t0+dur);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+0.02);}
+function sq(f1,f2,start,dur,vol){const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+start;o.type='square';o.frequency.setValueAtTime(f1,t0);if(f2!==f1)o.frequency.linearRampToValueAtTime(f2,t0+dur);const v=Math.min(1,vol*1.7);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+0.003);g.gain.setValueAtTime(v,t0+dur-0.008);g.gain.linearRampToValueAtTime(0,t0+dur);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+0.02);}
 function syncSound(start,vol){
   const ms=settings.markSound;
   if(ms==='tone'){tone(1000,start,0.12,vol);return;}
   if(ms==='hi'){sq(2800,2800,start,0.14,vol);return;}
   if(ms==='dbl'){sq(2400,2400,start,0.06,vol);sq(2400,2400,start+0.11,0.06,vol);return;}
-  if(ms==='siren'){sq(900,3200,start,0.2,vol);return;}
-  if(ms==='click'){const t=actx.currentTime+start,n=Math.floor(actx.sampleRate*0.03),bf=actx.createBuffer(1,n,actx.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(n*0.25));const bs=actx.createBufferSource();bs.buffer=bf;const g=actx.createGain();g.gain.value=Math.min(1.5,vol*2.2);bs.connect(g).connect(actx.destination);bs.start(t);sq(1800,1800,start,0.02,vol);return;}
   const t0=actx.currentTime+start,sr=actx.sampleRate;
   const o=actx.createOscillator(),g=actx.createGain();o.type=settings.loud?'square':'sine';
   o.frequency.setValueAtTime(1000,t0);o.frequency.exponentialRampToValueAtTime(5000,t0+0.045);
@@ -1658,7 +1656,7 @@ function openSettings(expandAdv){
     <div class="row"><div><div class="n">Bluetooth latency</div><div class="s">Best-case delay of a message. Hold + or − to repeat.</div></div>${stepper('btComp',' ms')}</div>
     <div class="row"><div><div class="n">USB latency</div></div>${stepper('usbComp',' ms')}</div>
     <div class="row"><div><div class="n">Screen → camera delay</div><div class="s">Advance the shown time by this much. Saved per camera (now: ${slate.cam}).</div></div>${stepper('advMs',' ms')}</div>
-    <div class="row"><div><div class="n">Mark sound</div><div class="s">Pop + sweep: a hard-edged pop with a short rising sweep. Easiest for software and editors to line up. Plain tone: a simple 1 kHz beep.</div></div><div class="seg" data-seg="markSound" style="flex-wrap:wrap"><button data-v="pop">Pop + sweep</button><button data-v="tone">Plain tone</button><button data-v="hi">High beep</button><button data-v="dbl">Double beep</button><button data-v="click">Hard click</button><button data-v="siren">Siren</button></div></div>
+    <div class="row"><div><div class="n">Mark sound</div><div class="s">Pop + sweep: a hard-edged pop with a short rising sweep. Easiest for software and editors to line up. Plain tone: a simple 1 kHz beep.</div></div><div class="seg" data-seg="markSound" style="flex-wrap:wrap"><button data-v="dbl">Double beep</button><button data-v="hi">High beep</button><button data-v="tone">Plain tone</button><button data-v="pop">Pop + sweep</button></div></div>
     <div class="row"><div><div class="n">Test the mark sound</div><div class="s">Plays the chosen sound at your beep level.</div></div><button class="btn g" id="sndTest" style="flex:none;padding:8px 14px">Play</button></div>
     <div class="row"><div><div class="n">Timecode burst (LTC)</div><div class="s">Plays one second of timecode as sound right before the beep, so recorders and cameras without a TC device still get it on their audio. Tip: hold the boom mic next to the camera mic. Sound is slow (1 ms per 34 cm), so two mics at the same distance hear it equally late and stay in sync with each other. The flash and pop still do the exact sync.</div></div>${tg('ltcBurst')}</div>
     <div class="row"><div><div class="n">Extra loud (harsh)</div><div class="s">A buzzier beep that cuts through noise. It cannot go past the phone’s own volume, so keep that at max. Off by default.</div></div>${tg('loud')}</div>
