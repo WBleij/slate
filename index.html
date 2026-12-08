@@ -1712,8 +1712,7 @@ const stPages={
   ${R('Volume buttons mark','Volume down marks. Volume up still changes the volume.',tg('volKeys'))}
   ${R('Hold to mark','A 0.3 s hold, so a bump does nothing',tg('holdMark'))}</div>`,
  delays:()=>`<div class="dock"><div class="dk"><button class="dbtn dsh" id="goCal">Calibrate</button></div></div>
-  <div class="grp" style="margin-top:12px"><div class="row go" id="advRow"><div style="flex:1"><div class="n">Advanced</div><div class="s">Set by hand: only if you know what these do</div></div><span class="ic" id="advChv">${IC('fwd')}</span></div>
-  <div id="advBox" style="display:none">
+  <h3>BY HAND, ONLY IF YOU KNOW WHY</h3><div class="grp"><div id="advBox">
   ${R('Screen to camera delay','Camera '+escH(slate.cam),stepper('advMs',' ms'))}
   ${R('Bluetooth latency','',stepper('btComp',' ms'))}
   ${R('USB latency','',stepper('usbComp',' ms'))}
@@ -1732,8 +1731,8 @@ const stPages={
 };
 const stCats=[['screen','scr','Display',()=>settings.night?'Night mode':settings.sun?'Daylight mode':settings.brightMode==='custom'?'Custom '+settings.bright+'%':settings.brightMode==='system'?'System brightness':'Brightness max'],
  ['marking','snd','Marking',()=>`Beep ${settings.beep}%, flash ${settings.flash}%`],
- ['delays','clk','Delays',()=>'Calibrate the TC device and camera'],
- ['more','dots','More',()=>'']];
+ ['more','dots','More',()=>''],
+ ['delays','clk','Advanced',()=>'Calibrate and set delays']];
 function stHome(){return `<div id="stRes" style="display:none"></div><div id="stCats" class="grp" style="margin-top:12px">${stCats.map(c=>`<div class="row go" data-go="${c[0]}"><span class="ic">${IC(c[1])}</span><div style="flex:1"><div class="n">${c[2]}</div>${c[3]()?`<div class="s">${c[3]()}</div>`:''}</div><span class="ic">${IC('fwd')}</span></div>`).join('')}</div>`;}
 function stFind(q){
   if(!stIdx){stIdx=[];for(const c of stCats){const d=document.createElement('div');d.innerHTML=stPages[c[0]]();d.querySelectorAll('.row').forEach(r=>{const n=r.querySelector('.n');if(!n||['rowDate'].includes(r.id))return;stIdx.push({pg:c[0],pn:c[2],name:n.textContent.trim(),sub:((r.querySelector('.s')||{}).textContent||'')});});}}
@@ -1750,7 +1749,6 @@ function stShow(pg){
     q.oninput=()=>{const v=q.value.trim(),res=$('#stRes',shBody),h=v?stFind(v):[];res.style.display=v?'block':'none';$('#stCats',shBody).style.display=v?'none':'';
     res.innerHTML=v?`<div class="grp" style="margin-top:12px">${h.map((x,i)=>`<div class="row go" data-hit="${i}"><div style="flex:1"><div class="n">${x.name}</div><div class="s">${x.pn}</div></div><span class="ic">${IC('fwd')}</span></div>`).join('')||'<div class="row"><div class="s">No settings found</div></div>'}</div>`:'';
     $$('[data-hit]',res).forEach(r=>r.onclick=()=>{const x=h[+r.dataset.hit];stShow(x.pg);const row=$$('.row',shBody).find(e=>{const n=e.querySelector('.n');return n&&n.textContent.trim()===x.name;});if(row){const ab=row.closest('#advBox');if(ab)ab.style.display='block';row.scrollIntoView({block:'center'});row.classList.add('hit');}});};};
-  const ar=$('#advRow',shBody);if(ar)ar.onclick=()=>{const bx=$('#advBox',shBody),o=bx.style.display==='none';bx.style.display=o?'block':'none';$('#advChv',shBody).style.transform=o?'rotate(90deg)':'';};
   const vt=$('#verTap',shBody);if(vt){let n=0;vt.onclick=()=>{if(++n>=10&&!stDev){stDev=true;showToast('Testing tools on');stShow('more');}};}
 }
 function openSettings(pg){
