@@ -1734,22 +1734,22 @@ const stCats=[['screen','scr','Display',()=>settings.night?'Night mode':settings
  ['marking','snd','Marking',()=>`Beep ${settings.beep}%, flash ${settings.flash}%`],
  ['delays','clk','Delays',()=>'Calibrate the TC device and camera'],
  ['more','dots','More',()=>'']];
-function stHome(){return `<div class="grp"><div class="row" style="padding:4px 0"><span class="ic">${IC('search')}</span><input id="stQ" placeholder="Search settings" autocomplete="off" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:16px;font-family:var(--ui)"></div></div>
-<div id="stRes" style="display:none"></div><div id="stCats" class="grp" style="margin-top:12px">${stCats.map(c=>`<div class="row go" data-go="${c[0]}"><span class="ic">${IC(c[1])}</span><div style="flex:1"><div class="n">${c[2]}</div>${c[3]()?`<div class="s">${c[3]()}</div>`:''}</div><span class="ic">${IC('fwd')}</span></div>`).join('')}</div>`;}
+function stHome(){return `<div id="stRes" style="display:none"></div><div id="stCats" class="grp" style="margin-top:12px">${stCats.map(c=>`<div class="row go" data-go="${c[0]}"><span class="ic">${IC(c[1])}</span><div style="flex:1"><div class="n">${c[2]}</div>${c[3]()?`<div class="s">${c[3]()}</div>`:''}</div><span class="ic">${IC('fwd')}</span></div>`).join('')}</div>`;}
 function stFind(q){
   if(!stIdx){stIdx=[];for(const c of stCats){const d=document.createElement('div');d.innerHTML=stPages[c[0]]();d.querySelectorAll('.row').forEach(r=>{const n=r.querySelector('.n');if(!n||['rowDate'].includes(r.id))return;stIdx.push({pg:c[0],pn:c[2],name:n.textContent.trim(),sub:((r.querySelector('.s')||{}).textContent||'')});});}}
   const w=q.toLowerCase().split(/\s+/).filter(Boolean);return stIdx.filter(x=>w.every(k=>(x.name+' '+x.sub+' '+x.pn).toLowerCase().includes(k)));
 }
 function stShow(pg){
   stPg=pg;const t=$('#shTitle');
-  t.innerHTML=pg==='home'?'Settings':`<span class="bk" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">${IC('back')}${stCats.find(c=>c[0]===pg)[2]}</span>`;
+  t.innerHTML=pg==='home'?`Settings<span id="stSb" class="ic" style="margin-left:14px;vertical-align:middle;cursor:pointer">${IC('search')}</span>`:`<span class="bk" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">${IC('back')}${stCats.find(c=>c[0]===pg)[2]}</span>`;
   t.onclick=pg==='home'?null:()=>stShow('home');
   shBody.innerHTML=pg==='home'?stHome():stPages[pg]();shBody.scrollTop=0;
   $$('[data-go]',shBody).forEach(r=>r.onclick=()=>stShow(r.dataset.go));
   mountSettings();
-  const q=$('#stQ',shBody);if(q)q.oninput=()=>{const v=q.value.trim(),res=$('#stRes',shBody),h=v?stFind(v):[];res.style.display=v?'block':'none';$('#stCats',shBody).style.display=v?'none':'';
+  const sb=$('#stSb');if(sb)sb.onclick=e=>{e.stopPropagation();t.innerHTML='<input id="stQ" placeholder="Search settings" autocomplete="off" style="width:0;transition:width .2s;background:transparent;border:0;border-bottom:1px solid var(--line);outline:0;color:#fff;font:inherit;font-size:20px;padding:2px 0">';const q=$('#stQ');q.onkeydown=e=>e.stopPropagation();requestAnimationFrame(()=>{q.style.width='min(260px,60vw)';q.focus();});
+    q.oninput=()=>{const v=q.value.trim(),res=$('#stRes',shBody),h=v?stFind(v):[];res.style.display=v?'block':'none';$('#stCats',shBody).style.display=v?'none':'';
     res.innerHTML=v?`<div class="grp" style="margin-top:12px">${h.map((x,i)=>`<div class="row go" data-hit="${i}"><div style="flex:1"><div class="n">${x.name}</div><div class="s">${x.pn}</div></div><span class="ic">${IC('fwd')}</span></div>`).join('')||'<div class="row"><div class="s">No settings found</div></div>'}</div>`:'';
-    $$('[data-hit]',res).forEach(r=>r.onclick=()=>{const x=h[+r.dataset.hit];stShow(x.pg);const row=$$('.row',shBody).find(e=>{const n=e.querySelector('.n');return n&&n.textContent.trim()===x.name;});if(row){row.scrollIntoView({block:'center'});row.classList.add('hit');}});};
+    $$('[data-hit]',res).forEach(r=>r.onclick=()=>{const x=h[+r.dataset.hit];stShow(x.pg);const row=$$('.row',shBody).find(e=>{const n=e.querySelector('.n');return n&&n.textContent.trim()===x.name;});if(row){const ab=row.closest('#advBox');if(ab)ab.style.display='block';row.scrollIntoView({block:'center'});row.classList.add('hit');}});};};
   const ar=$('#advRow',shBody);if(ar)ar.onclick=()=>{const bx=$('#advBox',shBody),o=bx.style.display==='none';bx.style.display=o?'block':'none';$('#advChv',shBody).style.transform=o?'rotate(90deg)':'';};
   const vt=$('#verTap',shBody);if(vt){let n=0;vt.onclick=()=>{if(++n>=10&&!stDev){stDev=true;showToast('Testing tools on');stShow('more');}};}
 }
