@@ -481,7 +481,7 @@ body.real .app.land .content{padding-bottom:max(12px,env(safe-area-inset-bottom)
 body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 5px #ff2d3a;pointer-events:none;z-index:300}
 .app.mos .fb[data-fb="mos"].on,.app.camview.mos .fb[data-fb="mos"].on{background:#ff2d3a!important;color:#fff!important;border-color:#ff2d3a!important}
 .app.camview .fb[data-fb="mos"].on{font-size:0!important}
-.app.camview .fb[data-fb="mos"].on::after{content:'MOS · NO SOUND';font-size:19px;font-weight:900;letter-spacing:.06em}
+.app.camview .fb[data-fb="mos"].on::after{content:'MOS, NO SOUND';font-size:19px;font-weight:900;letter-spacing:.06em}
 .app.land .content>.markrow{order:-1}
 .app.camview .big .v{top:calc(50% + 14px)!important;transform:translateY(-50%)}
 .pills{min-width:0;overflow:hidden}
@@ -504,7 +504,7 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 .xtag{display:none;align-items:center;background:#b388ff;color:#140026;font-weight:900;font-size:12px;letter-spacing:.06em;padding:5px 9px;border-radius:9px;white-space:nowrap;flex:none;margin-right:6px}
 .app.camview .xtag{font-size:13px}
 .app.camview .fb[data-fb="wt"].on{font-size:0!important}
-.app.camview .fb[data-fb="wt"].on::after{content:'WILD TRACK · NO FLASH';font-size:17px;font-weight:900;letter-spacing:.05em}
+.app.camview .fb[data-fb="wt"].on::after{content:'WILD TRACK, NO FLASH';font-size:17px;font-weight:900;letter-spacing:.05em}
 /* v31 crowded cam view */
 .app.camview .fb.on{min-width:0;flex:1 1 0;padding:0 4px;overflow:hidden}
 .app.camview .fbrow.many .fb.on{font-size:16px!important}
@@ -771,7 +771,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
             <div class="pills" id="pills"></div>
             <span class="xtag" id="xTag"></span>
             <span class="tailtag" id="tailTag"><b>TAIL</b><i> SLATE</i></span>
-            <span class="mostag" id="mosTag"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>MOS · NO SOUND</span>
+            <span class="mostag" id="mosTag"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>MOS, NO SOUND</span>
             <span class="camdot" id="camDot"></span><span id="camHint"></span>
             <button class="exitpill" id="exitPill"><i></i>EXIT</button>
           </div>
@@ -779,7 +779,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
           <div class="tcbar" id="tcbar">
             <div class="rowA" id="rowA"></div>
             <div class="rowB">
-              <div class="l"><span class="lbl" id="tcLbl">FRAMES</span><span class="val" id="fpsLbl">24 fps</span><span class="pcap" id="pcAp">APPROX<span class="tapt"> · TAP TO CHANGE</span></span></div>
+              <div class="l"><span class="lbl" id="tcLbl">FRAMES</span><span class="val" id="fpsLbl">24 fps</span><span class="pcap" id="pcAp">APPROX<span class="tapt">, TAP TO CHANGE</span></span></div>
               <div class="rowBd" id="rowB"></div>
               <div class="r"></div>
             </div>
@@ -912,7 +912,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     <h5>What this is</h5>
     <p>A vertical film slate for phone. It reads timecode from one or more <b>TC device</b> units over USB or Bluetooth, shows it huge, and when you hit <b>MARK</b> it flashes, beeps, freezes the timecode for 1 s and logs the exact frame. Everything on the left is simulated: the units, their Bluetooth, the camera. Use the controls to break things and watch the app cope.</p>
 
-    <h5>1 · Getting steady time out of messy Bluetooth</h5>
+    <h5>1. Getting steady time out of messy Bluetooth</h5>
     <p>Each Bluetooth message says “the timecode is frame N”, but it arrives late by a random amount, and it only has whole frames. Averaging that would be wrong, because lateness only ever makes a message <i>older</i>, never newer. So the app does the opposite:</p>
     <ul>
       <li>Every message gives a <b>floor</b>: “the clock is at least this far along”.</li>
@@ -921,7 +921,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     </ul>
     <p>Watch the graph: the blue dots are raw and messy, the yellow line is the fused clock and stays flat inside the band.</p>
 
-    <h5>2 · Using several TC devices</h5>
+    <h5>2. Using several TC devices</h5>
     <ul>
       <li>They all carry the same timecode, so every unit is another set of lottery tickets for a good message. More units, tighter lock.</li>
       <li>The units are <b>cross-checked</b>. A unit that disagrees (try the Δ button in the unit list) is thrown out and flagged, and the dot turns amber.</li>
@@ -929,19 +929,19 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
       <li>A <b>USB</b> unit (MIDI timecode) is almost jitter-free and quickly dominates the result.</li>
     </ul>
 
-    <h5>3 · When Bluetooth drops</h5>
+    <h5>3. When Bluetooth drops</h5>
     <p>A TC device keeps perfect time by itself (it drifts less than a frame in 24 hours). So the slate <b>coasts</b>: it keeps counting, shows <code>COAST</code>, and the error figure slowly grows. Marks made while coasting get the amber flash and a double beep.</p>
 
-    <h5>4 · Constant delays (settings)</h5>
+    <h5>4. Constant delays (settings)</h5>
     <ul>
       <li><b>Bluetooth latency</b> and <b>USB latency</b>: how late a message is at best. Defaults 40 ms and 2 ms.</li>
       <li><b>Screen → camera delay</b>: the time between the app drawing a number and the camera seeing it. This depends on your phone and camera, so you measure it once with the <b>Calibrate</b> wizard. It flashes a pattern once a second, each flash a little later (8 steps). You read two numbers from the clip and the app works out the delay to about ±8 ms (about ±4 ms on a 120 Hz phone Pro). The “Pattern capture” box above plays the camera for you. The value is saved per camera letter.</li>
     </ul>
 
-    <h5>5 · The reliability marker</h5>
-<div class="box">The chip at the top left is the one marker. <b>● green “LOCK ±ms · CAL ✓”</b> = locked, error under ¼ frame, and calibrated for the connection type in use (Bluetooth or USB). <b>● amber “NO CAL”</b> or <b>“RECAL”</b> = locked but not calibrated for this connection. Amber also means acquiring, coasting, jumped or units disagree. <b>● red</b> = no lock or the error is too big.</div>
+    <h5>5. The reliability marker</h5>
+<div class="box">The chip at the top left is the one marker. <b>● green “LOCK ±ms, CAL ✓”</b> = locked, error under ¼ frame, and calibrated for the connection type in use (Bluetooth or USB). <b>● amber “NO CAL”</b> or <b>“RECAL”</b> = locked but not calibrated for this connection. Amber also means acquiring, coasting, jumped or units disagree. <b>● red</b> = no lock or the error is too big.</div>
 <p>It can never be 100% proven: the phone can’t see what the camera records. The ± is the spread of the measurement. Calibrating with the camera folds in the rest, and switching between Bluetooth and USB asks for a recheck.</p>
-<h5>6 · Marking</h5>
+<h5>6. Marking</h5>
     <ul>
       <li>The mark is <b>scheduled</b> a short moment after your press (about 50–150 ms, shown as “mark lead”). That moment is the one all three outputs agree on: the flash is drawn early by the screen delay, the beep starts early by the speaker delay, and the logged timecode is the one frozen on screen. So they line up for the camera and the recorder even though neither is instant.</li>
       <li>Everything except the timecode bar flashes <b>white</b> with a hard on and a hard off, always the same so it is easy to find in footage. The first sound is always the same 1 kHz sync beep. If the mark is not fully reliable, two soft blips follow 0.4 s later (one low tone if there is no lock). The freeze line and the last-mark dot also show the quality. Status tones can be turned off.</li>
@@ -951,34 +951,34 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
       <li>If the device’s frame rate changes mid-session, a warning appears and the report flags it.</li>
     </ul>
 
-    <h5>7 · Brightness and loudness</h5>
+    <h5>7. Brightness and loudness</h5>
     <ul>
       <li>Default screen brightness is <b>Max</b>. <b>Night mode</b> dims the screen and flash for dark sets.</li>
       <li>The beep has its own level (default 80%). phone volume can’t be set by apps, so the app warns when it’s below 70%.</li>
     </ul>
 
-    <h5>8 · Beep delay</h5>
+    <h5>8. Beep delay</h5>
 <p>A phone speaker, and especially a Bluetooth speaker, plays sound late. iOS reports a delay for the built-in speaker, the app uses it (Auto), and you can fine-tune by ear in the footage. A Bluetooth speaker reports less exactly, so the app warns you; try “Bluetooth speaker connected” and look at “Beep vs flash”. Sound also travels about 3 ms per meter to the microphone, which no app can fix.</p>
-<h5>9 · Re-jam warning</h5>
+<h5>9. Re-jam warning</h5>
 <p>If the device’s timecode suddenly jumps, the dot turns amber (“TC JUMP?”), and after about a second the slate follows the jump, shows a warning, vibrates, plays four soft tones (you can turn that off), goes amber for 10 s and writes it in the report. Try the Re-jam buttons.</p>
-<h5>10 · Daylight, flicker, standby</h5>
+<h5>10. Daylight, flicker, standby</h5>
 <ul>
 <li><b>Daylight mode</b> makes the slate light with dark text. The timecode bar stays black with white digits. The flash goes black so it still shows.</li>
 <li>Phone OLED screens can <b>flicker on camera</b> at low brightness. Use the flicker test (grey screen) at your shutter speed before relying on a dim setting.</li>
 <li><b>Dim after idle</b> is off by default. The first tap still marks, but the screen may still be brightening, so tap once before a take.</li>
 </ul>
-<h5>11 · Other ways to mark</h5>
+<h5>11. Other ways to mark</h5>
 <p>Volume buttons, the on-screen button (optionally hold), the Action Button via a Shortcut, and Bluetooth clickers, AirPods or Apple Watch. Remote ones arrive late by an unknown amount, so the app moves the mark back by “Remote trigger latency”. Treat remote triggers as less precise and test them.</p>
-<h5>12 · Export</h5>
+<h5>12. Export</h5>
 <p>The report copies as CSV or as an EDL of markers for DaVinci Resolve (Timeline → Import → Timeline Markers from EDL). On a real phone this goes to Files or the share sheet.</p>
 <h5>Slate flags</h5>
 <p>Scene and shot can both have letters (12B, 3A). <b>PU</b> marks a pick-up and <b>MOS</b> marks a take filmed without sound. A row of boxes holds INT / EXT / INT/EXT, DAY / NIGHT, PU and MOS (tap to cycle or switch on). The <b>+</b> box opens more tags (TAIL, WT, INS, PLATE, 2U) and lets you choose which four live in the row. <b>WT</b> = wild track, sound only: the beep stays and the flash is skipped. <b>TAIL</b> means you slate at the end of the take: the mark is flagged TAIL in the report, CSV and EDL, and the voice slate says “tail slate”. It is the same row in Camera view, like the boxes on a paper slate. The date is the phone’s date, but a new day only starts at 06:00 so night shoots keep one date (changeable in Settings). When on, they show big in Camera view and are written next to every mark in the log, CSV and EDL.</p>
 <h5>Camera view</h5>
 <p>When you hold the slate up to a camera, the editor should only see slate info and timecode. <b>VIEW</b> hides everything else: the reliability chip, the units, the last-mark strip, the buttons. What stays is a big slate, the timecode and a quiet dark MARK button (volume buttons also mark). Everything except MARK ignores touches, and MARK needs a 0.3 s press, so a bump does nothing. A tiny dot in the top-left corner stays: dim green when all is well, amber or red if something needs attention (sync, calibration, a linked phone). After a mark it switches back to the normal view by itself (after 4 s by default, adjustable or off), so you can set the next take. You can also hold that corner to go back, or tap it to see in faint text why the dot is amber or red. After every mark the dot pulses green (all marked on time), amber (something late or off) or red (a mark failed).</p>
-<h5>13 · Linking several phones</h5>
+<h5>13. Linking several phones</h5>
 <p>Every camera has its own phone and its own TC devices, all jammed to the same timecode. So the phones already share a clock and never need to sync with each other. When you mark, your phone picks a moment a little in the future, such as 02:30:02:10, and sends <b>“flash at 02:30:02:10”</b> to the others. Each phone flashes when <b>its own</b> timecode reaches that number. A slow message only matters if it arrives after that moment, so your mark fires a bit later (about 60–200 ms) to give it time. Messages are sent three times so a lost packet does not matter.</p>
 <p>Each phone logs the timecode of <b>its own</b> flash, so even a late phone writes an honest mark. The checks: a phone whose timecode differs is not triggered (re-jam it), a phone that is not calibrated is flagged (its flash is late by its screen delay), and the report has a “linked phones” column. Any phone can mark the group.</p>
-<h5>14 · Samsung Galaxy and your own phone</h5>
+<h5>14. Samsung Galaxy and your own phone</h5>
 <p>Pick “Galaxy S25 Ultra” in the demo panel to see the Android version (punch-hole camera, volume keys on the right). Open this page on a real phone and it switches to full screen by itself. The TC device link is simulated there, but the flash, beep, calibration pattern and report are real, so you can film the calibration with a real camera. A web page cannot read the volume buttons or Bluetooth TC devices; the native app can. Android has its own audio delay, which the “beep delay” setting and calibration cover.</p>
 <h5>Building it for real</h5>
     <ul>
@@ -1290,7 +1290,7 @@ function setTC(o){
 
 /* ---------- audio ---------- */
 let actx=null;
-function audStat(){const e=$('#audStat',shBody);if(e)e.textContent=!actx?'Audio not started yet. Tap anywhere once.':actx.state==='running'?'Audio ready.':'Audio paused. Tap anywhere to wake it.';const b=$('#audBrowser');if(b)b.textContent=actx?Math.round(((actx.baseLatency||0)+(actx.outputLatency||0))*1000)+' ms · '+actx.state:'not started';}
+function audStat(){const e=$('#audStat',shBody);if(e)e.textContent=!actx?'Audio not started yet. Tap anywhere once.':actx.state==='running'?'Audio ready.':'Audio paused. Tap anywhere to wake it.';const b=$('#audBrowser');if(b)b.textContent=actx?Math.round(((actx.baseLatency||0)+(actx.outputLatency||0))*1000)+' ms, '+actx.state:'not started';}
 function ensureAudio(){
   try{
     if(!actx){
@@ -1475,7 +1475,7 @@ function drawChk(){
   if(!chk)return;
   $('#chkTc').textContent=chk.flashTc;
   const sk=$('#chkSkew');sk.textContent=(chk.skew>=0?'+':'')+chk.skew.toFixed(0)+' ms '+(Math.abs(chk.skew)<8?'✓':chk.skew>0?'(beep late)':'(beep early)');sk.className=Math.abs(chk.skew)<8?'good':Math.abs(chk.skew)<20?'mid':'bad';
-  const lg=$('#chkLog');if(chk.logged===null){lg.textContent=chk.phone?'n/a · phone clock':'no lock';lg.className='bad';}else{const m=chk.loggedMs;lg.textContent=(m>=0?'+':'')+m.toFixed(0)+' ms'+(Math.abs(m)<12?' ✓':'');lg.className=Math.abs(m)<12?'good':Math.abs(m)<25?'mid':'bad';}
+  const lg=$('#chkLog');if(chk.logged===null){lg.textContent=chk.phone?'n/a, phone clock':'no lock';lg.className='bad';}else{const m=chk.loggedMs;lg.textContent=(m>=0?'+':'')+m.toFixed(0)+' ms'+(Math.abs(m)<12?' ✓':'');lg.className=Math.abs(m)<12?'good':Math.abs(m)<25?'mid':'bad';}
   $('#chkLead').textContent=Math.round(chk.lead)+' ms';
 }
 const flashEl=$('#flash');
@@ -1503,10 +1503,10 @@ function updateLastMark(){
   $('#mkCount').style.display=marks.length?'inline':'none';$('#mkCount').textContent=marks.length;
   if(!m){$('#lmTc').textContent='--:--:--:--';$('#lmInfo').textContent='—';$('#lmQ').textContent='no marks yet';$('#lmDot').style.background='var(--dim)';return;}
   $('#lmTc').textContent=mtc(m);
-  $('#lmInfo').innerHTML=`${m.clk==='phone'?'<span class="pctag">PHONE CLOCK</span> ':''}${m.scene} · ${m.shot} · T${pad(m.take)}${tagTxt(m)}`;
+  $('#lmInfo').innerHTML=`${m.clk==='phone'?'<span class="pctag">PHONE CLOCK</span> ':''}${m.scene} / ${m.shot} / T${pad(m.take)}${tagTxt(m)}`;
   const dot=$('#lmDot');dot.style.background={green:'var(--grn)',amber:'var(--amb)',red:'var(--red)'}[m.q];
-  $('#lmQ').textContent=(m.e!==null?'±'+fmtE(m.e)+' ms':'no lock')+' · #'+m.n;
-  {const L=m.links||[];if(L.length)$('#lmQ').innerHTML+=' · '+L.map(x=>{const g=x.status==='OK',w=x.status==='LATE'||x.status==='OFF';return `<span class="lkc ${g?'g':w?'w':'r'}">${x.id}${g?' ✓':x.status==='LATE'?' late':x.status==='OFF'?' '+(x.skew>=0?'+':'')+Math.round(x.skew)+'ms':' ✗'}</span>`;}).join(' ');}
+  $('#lmQ').textContent=(m.e!==null?'±'+fmtE(m.e)+' ms':'no lock')+', #'+m.n;
+  {const L=m.links||[];if(L.length)$('#lmQ').innerHTML+=', '+L.map(x=>{const g=x.status==='OK',w=x.status==='LATE'||x.status==='OFF';return `<span class="lkc ${g?'g':w?'w':'r'}">${x.id}${g?' ✓':x.status==='LATE'?' late':x.status==='OFF'?' '+(x.skew>=0?'+':'')+Math.round(x.skew)+'ms':' ✗'}</span>`;}).join(' ');}
 }
 const fmtE=e=>e<10?e.toFixed(1):Math.round(e);
 const effE=()=>est.e+(est.agreeN===1?3:0);
@@ -1563,7 +1563,7 @@ function uiTick(){
   // chip
   const chip=$('#qChip');chip.className='chip '+(est.q==='green'?'green':est.q==='amber'?'amber':units.some(actU)?'red':'');// grey until a TC device is connected
   $('#qTxt').textContent=est.txt;
-  $('#qErr').textContent=!est.locked?'':usePhone()?'NOT TIMECODE':est.txt==='RECAL'?(settings.calVer!==2?'OLD CAL · RECAL':settings.calSig+'→'+curSig()):'±'+fmtE(effE())+' ms'+(est.agreeN===1?' · 1 UNIT':est.q==='green'?' · CAL ✓':'');
+  $('#qErr').textContent=!est.locked?'':usePhone()?'NOT TIMECODE':est.txt==='RECAL'?(settings.calVer!==2?'OLD CAL, RECAL':settings.calSig+'→'+curSig()):'±'+fmtE(effE())+' ms'+(est.agreeN===1?', 1 UNIT':est.q==='green'?', CAL ✓':'');
   // pills
   {const on=units.filter(actU),many=on.length>3,pr=peers.filter(q=>q.on),dotm=pr.length>0;
    let h='';
@@ -1578,7 +1578,7 @@ function uiTick(){
    $('#pills').innerHTML=h;}
   $$('#pills [data-lk]').forEach(el=>el.onclick=openLink);
   fpsLbl.textContent=src.cfg.txt+' fps';
-  {const ph=usePhone(),hid=ph&&settings.hideClock;const tb=$('#tcbar');tb.classList.toggle('phoneclk',ph);tb.classList.toggle('hid',hid);document.body.classList.toggle('phoneclk',ph);$('#pcNote').innerHTML=hid?'':'<span>PHONE CLOCK · NOT TIMECODE</span>';const ap=$('#app');ap.classList.toggle('pclk',ph&&!hid);ap.classList.toggle('hidc',hid);placeMk();}
+  {const ph=usePhone(),hid=ph&&settings.hideClock;const tb=$('#tcbar');tb.classList.toggle('phoneclk',ph);tb.classList.toggle('hid',hid);document.body.classList.toggle('phoneclk',ph);$('#pcNote').innerHTML=hid?'':'<span>PHONE CLOCK, NOT TIMECODE</span>';const ap=$('#app');ap.classList.toggle('pclk',ph&&!hid);ap.classList.toggle('hidc',hid);placeMk();}
   fitTick();
   {const pulse=now()<camPulseUntil?' pulse '+camPulseCls:'';const pr=peers.filter(q=>q.on),red=est.q==='red'||pr.some(q=>q.state==='lost'||q.state==='tc'),warn=est.q==='amber'||pr.some(q=>!q.cal);
    $('#camDot').className='camdot'+(red?' r':warn?' w':'')+pulse;$('#camHint').textContent=now()<camReasonT?camReason:now()<camHintT?'HOLD EXIT TO LEAVE':'';}
@@ -1589,7 +1589,7 @@ function uiTick(){
   if(markLocked){hint.className='hint';hint.textContent='HOLD LOCK TO ARM';}
   else if(lowVol&&view!=='real'){hint.className='hint warn';hint.textContent=demo.sound?`⚠ ${device==='galaxy'?'PHONE':'iPHONE'} VOLUME ${demo.sysVol}% — RAISE IT`:'⚠ SOUND OFF';}
   else if(peers.some(p=>p.on&&(p.state!=='ok'||!p.cal))){const q=peers.find(p=>p.on&&(p.state!=='ok'||!p.cal));hint.className='hint warn';hint.textContent=`⚠ ${q.name.toUpperCase()} ${q.state==='lost'?'NO LINK':q.state==='tc'?'TIMECODE OFF':'NOT CALIBRATED'}`;}
-  else{hint.className='hint';const np=peers.filter(p=>p.on).length;hint.textContent=`${voiceOn()?'VOICE · ':''}${settings.ltcBurst?'LTC · ':''}${holdOn()?'HOLD TO MARK · ':''}BEEP ${Math.round(effBeep()*100)}%${np?` · ALSO MARKS ${np} PHONE${np>1?'S':''}`:view==='real'?'':' · VOL ▲▼ ALSO MARK'}`;}
+  else{hint.className='hint';const np=peers.filter(p=>p.on).length;hint.textContent=`${voiceOn()?'VOICE, ':''}${settings.ltcBurst?'LTC, ':''}${holdOn()?'HOLD TO MARK, ':''}BEEP ${Math.round(effBeep()*100)}%${np?`, ALSO MARKS ${np} PHONE${np>1?'S':''}`:view==='real'?'':', VOL ▲▼ ALSO MARK'}`;}
   // clock
   const d=new Date();$('#clock').textContent=`${d.getHours()}:${pad(d.getMinutes())}`;
   // brightness
@@ -1619,7 +1619,7 @@ function renderSlate(){
   $('#vScene').textContent=slate.scene;$('#vShot').textContent=slate.shot;$('#vTake').textContent=String(slate.take);
   buildRow();$('#fbRow').classList.toggle('many',Object.keys(TAGS).filter(k=>slate[k]).length>2);
   $$('.fb').forEach(b=>{const k=b.dataset.fb;b.textContent=k==='ie'?(slate.ie||'INT/EXT'):k==='dn'?(slate.dn||'DAY/NIGHT'):TAGS[k];b.classList.toggle('on',!!slate[k]);});
-  {const ex=Object.keys(TAGS).filter(k=>slate[k]&&!settings.rowTags.includes(k)&&k!=='mos'&&k!=='tail'&&k!=='ie'&&k!=='dn').map(k=>TAGS[k]);const xt=$('#xTag');xt.textContent=ex.join(' · ');xt.style.display=ex.length?'flex':'none';}
+  {const ex=Object.keys(TAGS).filter(k=>slate[k]&&!settings.rowTags.includes(k)&&k!=='mos'&&k!=='tail'&&k!=='ie'&&k!=='dn').map(k=>TAGS[k]);const xt=$('#xTag');xt.textContent=ex.join(', ');xt.style.display=ex.length?'flex':'none';}
   $('#vRoll').textContent=slate.roll;$('#vCam').textContent=slate.cam;$('#vProd').textContent=slate.prod;$('#vDir').textContent=slate.dir;
   $('#vDate').textContent=dateStr();
   $('#app').classList.toggle('mos',!!slate.mos);document.body.classList.toggle('mos',!!slate.mos);$('#app').classList.toggle('tail',!!slate.tail);smKey='';
@@ -1769,7 +1769,7 @@ function mountSettings(){
     const F=$('#flkWarn',shBody);if(F){const low=settings.night||(settings.brightMode==='custom'&&settings.bright<70)||(settings.brightMode==='system'&&demo.sysBri<70)||settings.idleS>0;F.style.display=low?'flex':'none';}
   };
   {const go=$('#flGo',shBody),sv=$('#flSave',shBody),r=$('#flRes',shBody);if(go){const ui=()=>{go.textContent=FL.on?'Stop':'Start';r.textContent=FL.on?'Recording… '+FL.rows.length+' lines. Close Settings and go film.':FL.rows.length?FL.rows.length+' lines kept. Tap Save to download the file.':'Records what the screen shows, so we can find the wrong frames.';};ui();go.onclick=()=>{if(FL.on)flStop();else flStart();ui();};sv.onclick=()=>{if(!FL.rows.length){r.textContent='Nothing recorded yet.';return;}r.textContent=flSave()?'Saved to Downloads ('+FL.rows.length+' lines).':'Could not save the file.';};}}
-  {const vt=$('#voiceTest',shBody);if(vt)vt.onclick=()=>{const r=$('#voiceTestRes',shBody);let n=0;try{n=(speechSynthesis.getVoices()||[]).length;}catch(e){}r.textContent='Voices found: '+n+'. Trying…';speakSlate('12 B, 3, 7',()=>{},(ok,msg)=>{r.textContent=(ok?'Heard it? Then it works. ':'No sound: ')+msg+' · voices found: '+n+'.';});};}
+  {const vt=$('#voiceTest',shBody);if(vt)vt.onclick=()=>{const r=$('#voiceTestRes',shBody);let n=0;try{n=(speechSynthesis.getVoices()||[]).length;}catch(e){}r.textContent='Voices found: '+n+'. Trying…';speakSlate('12 B, 3, 7',()=>{},(ok,msg)=>{r.textContent=(ok?'Heard it? Then it works. ':'No sound: ')+msg+', voices found: '+n+'.';});};}
   $$('[data-seg]',shBody).forEach(sg=>{
     const k=sg.dataset.seg;
     const sync=()=>$$('button',sg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(settings[k])));
@@ -1859,7 +1859,7 @@ function ltcStatus(){
   if(ltc.starting)return 'Starting…';
   if(!ltc.on)return 'Off. Plug the cable in, then tap Start.';
   const t=now();
-  if(ltc.words&&t-ltc.lastAt<800&&est.locked)return 'Reading timecode · '+ltc.tc+' · '+src.cfg.txt+' fps';
+  if(ltc.words&&t-ltc.lastAt<800&&est.locked)return 'Reading timecode, '+ltc.tc+', '+src.cfg.txt+' fps';
   if(ltc.words&&t-ltc.lastAt<800)return 'Reading timecode… getting a lock';
   if(t-ltc.lvlAt>1500)return 'No audio coming in. Check the app can use the microphone.';
   if(ltc.pk<0.01)return 'No signal. Check the cable, the adapter, and that the TC device is sending LTC.';
@@ -1951,7 +1951,7 @@ function bleDevStatus(e){
   if(e.n&&e.rs&&now()-e.rs<20000&&now()-e.last>2500)return 'Listening again (restart '+e.rc+')…';
   if(!e.n)return 'Waiting for messages… (adverts heard: '+e.ev+(e.ev?', with data: '+e.sd+', service '+(e.sk||'none')+', maker '+(e.mk||'none')+' '+(e.mh||'')+', seen UUIDs '+(e.uu||'none')+', unreadable: '+e.bad:'')+')';
   const t=now();if(t-e.last>2500)return 'No messages for '+Math.round((t-e.last)/1000)+' s';
-  return e.tc+' · '+src.cfg.txt+' fps · '+(e.u.n10/10).toFixed(1)+' msg/s'+(e.rssi!=null?' · '+e.rssi+' dBm':'');
+  return e.tc+', '+src.cfg.txt+' fps, '+(e.u.n10/10).toFixed(1)+' msg/s'+(e.rssi!=null?', '+e.rssi+' dBm':'');
 }
 async function bleAdd(){
   ble.err='';
@@ -2118,7 +2118,7 @@ function openSync(){
     }).join('');
     const ignored=shown.filter(u=>u.o!==null&&!u.agree).map(u=>(u.kind==='ltc'?'Cable':'TC device '+u.id)+' is ignored until it agrees again.');
     const det=`${unitRows||'<div class="dim" style="padding:6px 0">No units yet.</div>'}${ignored.map(t=>`<div class="a" style="padding:4px 0 0">${t}</div>`).join('')}${est.agreeN===1?'<div class="a" style="padding:4px 0 0">Only one unit is working, so nothing cross-checks it and the ± is padded.</div>':''}
-      <div class="sy-ft"><div class="dim">Screen to camera ${settings.advMs} ms</div><div class="sy-ln"><span class="dim" style="flex:1">Delays: Bluetooth ${settings.btComp} · USB ${settings.usbComp} · cable ${settings.ltcComp} ms</span><button class="sy-lk" id="goDel">Settings ${IC('chev')}</button></div></div>`;
+      <div class="sy-ft"><div class="dim">Screen to camera ${settings.advMs} ms</div><div class="sy-ln"><span class="dim" style="flex:1">Delays: Bluetooth ${settings.btComp}, USB ${settings.usbComp}, cable ${settings.ltcComp} ms</span><button class="sy-lk" id="goDel">Settings ${IC('chev')}</button></div></div>`;
     const n=ble.devs.length;
     const bleRows=`<div class="row"><div><div class="n">Bluetooth</div><div class="s">${n?n+' TC device'+(n===1?'':'s'):'No TC device added'}</div></div><button class="pill" id="bleAdd">Add</button></div>`+ble.devs.map((e,i)=>`<div class="row subr"><div><div class="n">${escH(e.dev.name||'TC device')}</div><div class="s">${bleDevStatus(e)}</div></div><button class="xbtn" data-rm="${i}" aria-label="Remove">${IC('x')}</button></div>`).join('');
     sc.innerHTML=`<div class="sy-st" id="syBlk"><div class="sy-hd"><span class="pnd" style="color:${qc}"></span><div class="sy-t"><div class="sy-t1"><b>${title}</b>${locked?`<span class="dim">±${fmtE(effE())} ms</span>`:''}<span class="dim">${src.cfg.txt} fps</span></div><div style="margin-top:3px;color:${subCol}">${sub}</div></div><span class="sy-chv ${syDet?'open':''}">${IC('more')}</span></div><div class="sy-det ${syDet?'on':''}"><div class="sy-in">${det}</div></div></div>
@@ -2324,7 +2324,7 @@ function openMarkSheet(m,fromReport){
   const html=`<div style="padding:2px 2px 10px"><div class="mdbig">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="mdsub"><span>${mtc(m)}</span>${m.clk==='phone'?'<span class="pctag" style="margin:0">PHONE CLOCK</span>':''}${tg?`<span class="mtg">${tg}</span>`:''}</div></div>
   <div class="edit" style="margin-top:6px"><input id="mNote" maxlength="80" placeholder="Note, e.g. plane noise" style="font-size:16px;padding:12px" value="${escH(m.note||'')}"></div>
   <div class="dk" style="margin-top:14px"><button class="dbtn dbin" id="mDel"></button><button class="dbtn dsh" id="mOk">${IC('check')}Done</button></div>
-  <details style="margin-top:14px;color:var(--dim);font-size:13px"><summary style="cursor:pointer">Details</summary><div style="margin-top:8px;line-height:1.5">Roll ${m.roll} · mark #${m.n}<br>${m.e!==null?'±'+fmtE(m.e)+' ms':'no lock'} · sync ${m.q}${lk}</div></details>`;
+  <details style="margin-top:14px;color:var(--dim);font-size:13px"><summary style="cursor:pointer">Details</summary><div style="margin-top:8px;line-height:1.5">Roll ${m.roll}, mark #${m.n}<br>${m.e!==null?'±'+fmtE(m.e)+' ms':'no lock'}, sync ${m.q}${lk}</div></details>`;
   openSheet('mark','Mark #'+m.n,html,()=>{
     const ni=$('#mNote',shBody);ni.oninput=()=>{m.note=ni.value;};ni.onkeydown=e=>e.stopPropagation();
     const back=()=>fromReport?openReport():closeSheet();
@@ -2344,7 +2344,7 @@ function openEdit(k){
     $('#edOk',shBody).onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok();e.stopPropagation();};
     if(k==='prod'){
       const box=document.createElement('div');box.className='profl';shBody.appendChild(box);
-      const draw=()=>{const L=settings.prodProfiles;box.innerHTML=`<h4>SAVED PRODUCTIONS</h4>`+(L.length?L.map((x,ix)=>`<div class="prow"><button class="pl" data-pl="${ix}">${x.n.replace(/</g,'&lt;')}<small>${(x.dir||'').replace(/</g,'&lt;')} · ${x.rowTags.map(t=>TAGS[t]).join(' ')}${x.camBig?' · big camera view':''}</small></button><button class="px" data-px="${ix}" aria-label="Delete">×</button></div>`).join(''):'<div class="s" style="color:#8a8f99;font-size:13px;margin-bottom:8px">None yet. Fill in the name, then save it here.</div>')+'<div class="btns"><button class="btn g" id="prSave">Save this production</button></div>';
+      const draw=()=>{const L=settings.prodProfiles;box.innerHTML=`<h4>SAVED PRODUCTIONS</h4>`+(L.length?L.map((x,ix)=>`<div class="prow"><button class="pl" data-pl="${ix}">${x.n.replace(/</g,'&lt;')}<small>${(x.dir||'').replace(/</g,'&lt;')}, ${x.rowTags.map(t=>TAGS[t]).join(' ')}${x.camBig?', big camera view':''}</small></button><button class="px" data-px="${ix}" aria-label="Delete">×</button></div>`).join(''):'<div class="s" style="color:#8a8f99;font-size:13px;margin-bottom:8px">None yet. Fill in the name, then save it here.</div>')+'<div class="btns"><button class="btn g" id="prSave">Save this production</button></div>';
         $$('[data-pl]',box).forEach(b=>b.onclick=()=>{const x=settings.prodProfiles[+b.dataset.pl];slate.prod=x.n;slate.dir=x.dir;settings.rowTags=[...x.rowTags];settings.camBig=!!x.camBig;camFitKey='';fbKey='';renderSlate();persist();closeSheet();showToast('Production “'+x.n+'” loaded.');});
         $$('[data-px]',box).forEach(b=>b.onclick=()=>{settings.prodProfiles.splice(+b.dataset.px,1);persist();draw();});
         $('#prSave',box).onclick=()=>{const n=i.value.trim()||slate.prod;if(!n)return;const x={n,dir:slate.dir,rowTags:[...settings.rowTags],camBig:!!settings.camBig};const L=settings.prodProfiles,ix=L.findIndex(y=>y.n===n);if(ix>=0)L[ix]=x;else L.push(x);persist();draw();};};
@@ -2518,14 +2518,14 @@ $('#btSpkSw').onclick=e=>{demo.btSpk=!demo.btSpk;e.target.classList.toggle('on',
 $('#tClick').onclick=e=>doMark(e,'remote');$('#tPods').onclick=e=>doMark(e,'remote');$('#tWatch').onclick=e=>doMark(e,'watch');
 /* tour */
 const TOUR=[
- {t:'1 · Watch it lock',d:'The timecode appears after about 1.5 s. The chip is the one reliability marker. It turns green only when the timecode is locked, the error is under ¼ frame, and the slate is calibrated for this connection type. The pills are the three TC devices.',hl:['#qChip','#tcbar','#pills']},
- {t:'2 · Make a mark',d:'The whole slate flashes white (never the timecode bar), the sync beep plays, and the timecode freezes for 1 s. Quality shows in the freeze line and the last-mark dot, not in the flash. The flash comes a moment after the press so the flash and beep line up. See “Mark sync check” in Controls.',hl:['#markBtn','#tcbar'],btn:'Mark now',act:()=>doMark({timeStamp:now()},'panel')},
- {t:'3 · Wreck the Bluetooth',d:'Heavy jitter and 25% packet loss. Watch the blue dots scatter in the graph while the yellow line stays flat.',hl:['#qChip'],btn:'Crowded RF',act:()=>scenario('rf')},
- {t:'4 · One unit lies',d:'Unit 3 now reports 2 frames wrong. It gets thrown out and the dot goes amber with “UNITS DIFFER”.',hl:['#pills','#qChip'],btn:'Make 3 disagree',act:()=>{const u=units[2];u.dis=2;u.bounds=[];u.trustFrom=0;u.wasAgree=undefined;pend=pend.filter(p=>p.u!==u);drawUnitCtl();}},
- {t:'5 · Re-jam',d:'Someone re-jams the TC device and the timecode jumps. The slate shows a banner, vibrates and plays four soft tones instead of quietly following.',hl:['#qChip','#tcbar'],btn:'Re-jam +1 min',act:()=>{scenario('good');src.startFrames+=Math.round(60*src.cfg.nom);}},
- {t:'6 · Calibrate',d:'Run the pattern, read two numbers from the “Pattern capture” box, and the screen→camera delay is set. Then marks line up with the camera.',hl:['#qChip'],btn:'Open calibration',act:()=>openCal()},
- {t:'7 · Link phones',d:'Connect Cam B and Cam C (simulated). A mark on this phone now also flashes theirs. In the demo panel, press “Presses MARK” on B to mark from the other side.',hl:['#bLink'],btn:'Connect both',act:()=>{peers.forEach(p=>{if(!p.on){p.on=true;p.rtt=[];p.lat95=null;p.state='ok';p.seen=now();p.tcDelta=0;}});openLink();}},
- {t:'8 · Marks',d:'All marks, with flags, notes, and CSV or EDL markers for Resolve.',hl:['#bReport'],btn:'Open marks',act:()=>openReport()}
+ {t:'1. Watch it lock',d:'The timecode appears after about 1.5 s. The chip is the one reliability marker. It turns green only when the timecode is locked, the error is under ¼ frame, and the slate is calibrated for this connection type. The pills are the three TC devices.',hl:['#qChip','#tcbar','#pills']},
+ {t:'2. Make a mark',d:'The whole slate flashes white (never the timecode bar), the sync beep plays, and the timecode freezes for 1 s. Quality shows in the freeze line and the last-mark dot, not in the flash. The flash comes a moment after the press so the flash and beep line up. See “Mark sync check” in Controls.',hl:['#markBtn','#tcbar'],btn:'Mark now',act:()=>doMark({timeStamp:now()},'panel')},
+ {t:'3. Wreck the Bluetooth',d:'Heavy jitter and 25% packet loss. Watch the blue dots scatter in the graph while the yellow line stays flat.',hl:['#qChip'],btn:'Crowded RF',act:()=>scenario('rf')},
+ {t:'4. One unit lies',d:'Unit 3 now reports 2 frames wrong. It gets thrown out and the dot goes amber with “UNITS DIFFER”.',hl:['#pills','#qChip'],btn:'Make 3 disagree',act:()=>{const u=units[2];u.dis=2;u.bounds=[];u.trustFrom=0;u.wasAgree=undefined;pend=pend.filter(p=>p.u!==u);drawUnitCtl();}},
+ {t:'5. Re-jam',d:'Someone re-jams the TC device and the timecode jumps. The slate shows a banner, vibrates and plays four soft tones instead of quietly following.',hl:['#qChip','#tcbar'],btn:'Re-jam +1 min',act:()=>{scenario('good');src.startFrames+=Math.round(60*src.cfg.nom);}},
+ {t:'6. Calibrate',d:'Run the pattern, read two numbers from the “Pattern capture” box, and the screen→camera delay is set. Then marks line up with the camera.',hl:['#qChip'],btn:'Open calibration',act:()=>openCal()},
+ {t:'7. Link phones',d:'Connect Cam B and Cam C (simulated). A mark on this phone now also flashes theirs. In the demo panel, press “Presses MARK” on B to mark from the other side.',hl:['#bLink'],btn:'Connect both',act:()=>{peers.forEach(p=>{if(!p.on){p.on=true;p.rtt=[];p.lat95=null;p.state='ok';p.seen=now();p.tcDelta=0;}});openLink();}},
+ {t:'8. Marks',d:'All marks, with flags, notes, and CSV or EDL markers for Resolve.',hl:['#bReport'],btn:'Open marks',act:()=>openReport()}
 ];
 let tourI=0;
 function tourClear(){$$('.tourhl').forEach(e=>e.classList.remove('tourhl'));}
@@ -2664,7 +2664,7 @@ function peerPress(p){
     if(late>3)showToast(p.name+'’s mark arrived '+Math.round(late)+' ms late. The mark is logged at the real flash time.');
   },d===null?0:d);
 }
-const linkSum=m=>{const L=m.links||[];if(!L.length)return '';const ok=L.filter(x=>x.status==='OK').length;return ' · ⇄ '+ok+'/'+L.length+(ok===L.length?' ✓':'');};
+const linkSum=m=>{const L=m.links||[];if(!L.length)return '';const ok=L.filter(x=>x.status==='OK').length;return ', ⇄ '+ok+'/'+L.length+(ok===L.length?' ✓':'');};
 function slowPeer(){
   const lp=livePeers();if(lp.length<2)return null;
   const a=lp.slice().sort((x,y)=>pLat(y)-pLat(x));
@@ -2741,10 +2741,10 @@ $('#netSeg button').classList.add('on');
 drawPeerCtl();
 $('#bLink').onclick=openLink;
 
-function voiceSync(){let n=0;peers.forEach(p=>{p.voice=!!(p.on&&settings.voiceSlate&&!p.voiceOff);if(p.voice)n++;});if(peers.some(p=>p.on))showToast('Voice slate '+(settings.voiceSlate?'on':'off')+(settings.voiceSlate?' · '+n+' linked phone'+(n===1?'':'s')+' follow':' on all linked phones'));}
+function voiceSync(){let n=0;peers.forEach(p=>{p.voice=!!(p.on&&settings.voiceSlate&&!p.voiceOff);if(p.voice)n++;});if(peers.some(p=>p.on))showToast('Voice slate '+(settings.voiceSlate?'on':'off')+(settings.voiceSlate?', '+n+' linked phone'+(n===1?'':'s')+' follow':' on all linked phones'));}
 function setPeer(p,on){p.on=on;p.voice=!!(on&&settings.voiceSlate&&!p.voiceOff);if(on){p.rtt=[];p.lat95=null;p.state='ok';p.seen=now();p.tcDelta=0;}else p.state='off';uiTick();}
 const minis=$('#minis');
-minis.innerHTML=peers.map(p=>`<div class="mp off" data-peer="${p.id}"><div class="mpc">⇄ ${p.name} · tap to link</div><div class="mpb"><div class="mpf"><div class="mpfl"></div><div class="mph"><span>${p.name.toUpperCase()}</span><span class="mpq"></span></div><div class="mptc">--:--:--:--</div><div class="mpst"></div><div class="mplm">LAST MARK<b>--:--:--:--</b><span></span></div><div class="mpbtn">MARK</div></div><div class="mpn">${p.model}</div></div></div>`).join('');
+minis.innerHTML=peers.map(p=>`<div class="mp off" data-peer="${p.id}"><div class="mpc">⇄ ${p.name}, tap to link</div><div class="mpb"><div class="mpf"><div class="mpfl"></div><div class="mph"><span>${p.name.toUpperCase()}</span><span class="mpq"></span></div><div class="mptc">--:--:--:--</div><div class="mpst"></div><div class="mplm">LAST MARK<b>--:--:--:--</b><span></span></div><div class="mpbtn">MARK</div></div><div class="mpn">${p.model}</div></div></div>`).join('');
 $$('.mp',minis).forEach(el=>el.onclick=()=>{const p=peers.find(x=>x.id===el.dataset.peer);if(!sameCode(p)){showToast(p.name+' uses another group code ('+p.code+').');return;}setPeer(p,!p.on);});
 $$('.mpbtn',minis).forEach(el=>el.onclick=e=>{const p=peers.find(x=>x.id===el.closest('.mp').dataset.peer);if(p.on){e.stopPropagation();peerPress(p);}});
 function miniTick(){
