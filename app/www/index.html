@@ -690,7 +690,7 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 textarea.csv{width:100%;height:150px;background:#0a0b0d;color:#cfd3da;border:1px solid var(--line);border-radius:12px;font-family:var(--mono);font-size:10.5px;padding:8px;margin-top:10px;resize:none}
 .edit input{width:100%;background:#0a0b0d;border:1px solid #3a3d45;color:#fff;border-radius:12px;padding:14px;font-size:24px;font-weight:700;font-family:var(--ui)}
 .info{font-size:13px;line-height:1.5;color:#cfd3da;background:var(--s2);border-radius:14px;padding:12px 14px}
-.row.go{cursor:pointer}.row.hit{animation:hit 1.8s}@keyframes hit{0%,70%{background:#1c3324}}.ic{display:inline-flex;color:var(--dim)}.ic .ico{width:20px;height:20px}.sheet .row .seg{flex:none}
+.row.go{cursor:pointer}.blk{margin-top:10px}.blk:first-child{margin-top:0}.row.hit{animation:hit 1.8s}@keyframes hit{0%,70%{background:#1c3324}}.ic{display:inline-flex;color:var(--dim)}.ic .ico{width:20px;height:20px}.sheet .row .seg{flex:none}
 .pg{display:flex;gap:5px;margin:0 0 10px}.pg i{flex:1;height:4px;border-radius:2px;background:#2d3038}.pg i.on{background:var(--grn)}.cal-t{font-size:16px;font-weight:700;color:#fff}.cal-s{color:var(--dim);font-size:13px;line-height:1.45;margin-top:3px}.sy-st.msg .bigtxt{padding:8px 0 2px}.sy-st.msg .sy-lk{margin-top:8px}
 .bigtxt{font-family:var(--mono);font-size:30px;font-weight:800;text-align:center;padding:14px 0}
 
@@ -1493,7 +1493,7 @@ function flash(q){
   const l=$('#tcLbl');l.textContent='MARKED';l.style.color=QCOL[q];
   flashTimers.push(setTimeout(()=>{l.textContent='FRAMES';l.style.color='';},settings.freezeMs));
 }
-const ICP={search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',scr:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',snd:'<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/>',flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',trg:'<path d="M3 3l7 17 2.5-7.5L20 10z"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',clk:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',dots:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',back:'<path d="M15 18l-6-6 6-6"/>',fwd:'<path d="M9 18l6-6-6-6"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12"/><path d="M9 7V4h6v3"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',more:'<path d="M6 9l6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',chev:'<path d="M9 6l6 6-6 6"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',note:'<path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5"/>',list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',sync:'<path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
+const ICP={bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',scr:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',snd:'<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/>',flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',trg:'<path d="M3 3l7 17 2.5-7.5L20 10z"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',clk:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',dots:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',back:'<path d="M15 18l-6-6 6-6"/>',fwd:'<path d="M9 18l6-6-6-6"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12"/><path d="M9 7V4h6v3"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',more:'<path d="M6 9l6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',chev:'<path d="M9 6l6 6-6 6"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',note:'<path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5"/>',list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',sync:'<path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
 const IC=n=>`<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]}</svg>`;
 const ICLINK='<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>';
 function updateLastMark(){
@@ -1677,6 +1677,8 @@ const R=(n,sub,ctl,id)=>`<div class="row"${id?` id="${id}"`:''}><div><div class=
 const SEG=(k,o)=>`<div class="seg" data-seg="${k}">${o.map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
 const SLD=(k,min,max,st,txt)=>`<div style="display:flex;align-items:center;gap:8px">${sld(k,min,max,st)}<span class="val2" data-sv="${k}">${txt}</span></div>`;
 const PB=(id,t)=>`<button class="pill" id="${id}">${t}</button>`;
+const stSum={sound:()=>`Beep ${settings.beep}%, ${({dbl:'double',hi:'high',tone:'plain',pop:'pop'})[settings.markSound]||''}`,flash:()=>settings.flash+'%',after:()=>(settings.autoTake?'Next take after a mark':'Take stays')+', freeze '+(settings.freezeMs/1000).toFixed(1)+' s',voice:()=>settings.voiceSlate?'On':'Off',trig:()=>`Volume buttons ${settings.volKeys?'on':'off'}, hold ${settings.holdMark?'on':'off'}`};
+const BLK=(id,ic,t,body)=>`<div class="grp blk" data-blk="${id}"><div class="row go bh"><span class="ic">${IC(ic)}</span><div style="flex:1"><div class="n">${t}</div><div class="s" data-sum="${id}">${stSum[id]()}</div></div><span class="ic chv">${IC('fwd')}</span></div><div class="bb" style="display:none">${body}</div></div>`;
 const stPages={
  screen:()=>`<div class="grp">
   ${R('Look','Daylight: light slate. Night: dim.','<div class="seg" id="lookSeg"><button data-look="normal">Normal</button><button data-look="sun">Daylight</button><button data-look="night">Night</button></div>')}
@@ -1689,28 +1691,28 @@ const stPages={
   ${R('Flip screen 180°','Phone upside down',tg('flip'))}
   ${R('Camera view: big numbers','Hides roll, camera, date and production',tg('camBig'))}
   ${R('Camera view: mirror','For filming the phone in a mirror',tg('mirror'))}</div>`,
- marking:()=>`<h3>SOUND</h3><div class="grp">
+ marking:()=>`${BLK('sound','snd','Sound',`
   ${R('Beep level','<span id="volWarn"></span>',SLD('beep',0,100,1,settings.beep+'%'))}
   <div class="row"><div><div class="n">Mark sound</div></div>${SEG('markSound',[['dbl','Double'],['hi','High'],['tone','Plain'],['pop','Pop']])}</div>
   ${R('Test sound','<span id="audStat"></span>',PB('tTest','Play'))}
   ${R('Status tones','Blips after the beep: not reliable or no lock',tg('statusTones'))}
   ${R('Re-jam alert','Vibration and tones when the timecode jumps',tg('jamAlert'))}
   ${R('Extra loud','A harsh beep that cuts through noise',tg('loud'))}
-  ${R('Timecode burst (LTC)','Timecode as sound before the beep, for recorders without a TC device. Hold the boom mic next to the camera mic.',tg('ltcBurst'))}</div>
-  <h3>FLASH</h3><div class="grp">
-  ${R('Flash brightness','White on a dark set can blow out the exposure',SLD('flash',10,100,1,settings.flash+'%'))}</div>
-  <h3>AFTER A MARK</h3><div class="grp">
+  ${R('Timecode burst (LTC)','Timecode as sound before the beep, for recorders without a TC device. Hold the boom mic next to the camera mic.',tg('ltcBurst'))}`)}
+  ${BLK('flash','bolt','Flash',`
+  ${R('Flash brightness','White on a dark set can blow out the exposure',SLD('flash',10,100,1,settings.flash+'%'))}`)}
+  ${BLK('after','flag','After a mark',`
   ${R('Next take after each mark','Otherwise you step the take',tg('autoTake'))}
   ${R('Take resets on new scene or shot','Not for a letter, like 12A to 12B',tg('takeReset'))}
   ${R('Freeze time','',SLD('freezeMs',500,2000,100,(settings.freezeMs/1000).toFixed(1)+' s'))}
-  ${R('Back to normal view after a mark','From Camera view',SEG('camRetS',[['0','Off'],['2','2s'],['4','4s'],['8','8s']]))}</div>
-  <h3>VOICE</h3><div class="grp">
+  ${R('Back to normal view after a mark','From Camera view',SEG('camRetS',[['0','Off'],['2','2s'],['4','4s'],['8','8s']]))}`)}
+  ${BLK('voice','mic','Voice',`
   ${R('Voice slate','Says scene, shot and take, then marks. Linked phones follow.',tg('voiceSlate'))}
   <div id="voiceKids">${R('Wording','Short: “12 B, 3, 7”',SEG('voiceWords',[['short','Short'],['full','Full']]))}
-  ${R('Test the voice','<span id="voiceTestRes">Turn the phone volume up</span>',PB('voiceTest','Test'))}</div></div>
-  <h3>TRIGGERS</h3><div class="grp">
+  ${R('Test the voice','<span id="voiceTestRes">Turn the phone volume up</span>',PB('voiceTest','Test'))}</div>`)}
+  ${BLK('trig','trg','Triggers',`
   ${R('Volume buttons mark','Volume down marks. Volume up still changes the volume.',tg('volKeys'))}
-  ${R('Hold to mark','A 0.3 s hold, so a bump does nothing',tg('holdMark'))}</div>`,
+  ${R('Hold to mark','A 0.3 s hold, so a bump does nothing',tg('holdMark'))}`)}`,
  delays:()=>`<div class="grp">
   ${R('Calibrate in Sync','Values set by calibration. Adjust only if needed',PB('goSync','Open Sync'))}</div>
   <h3>BY HAND</h3><div class="grp"><div id="advBox">
@@ -1736,7 +1738,7 @@ const stCats=[['screen','scr','Display',()=>settings.night?'Night mode':settings
  ['delays','clk','Delays (advanced)',()=>'Set by hand']];
 function stHome(){return `<div id="stRes" style="display:none"></div><div id="stCats" class="grp" style="margin-top:12px">${stCats.map(c=>`<div class="row go" data-go="${c[0]}"><span class="ic">${IC(c[1])}</span><div style="flex:1"><div class="n">${c[2]}</div>${c[3]()?`<div class="s">${c[3]()}</div>`:''}</div><span class="ic">${IC('fwd')}</span></div>`).join('')}</div>`;}
 function stFind(q){
-  if(!stIdx){stIdx=[];for(const c of stCats){const d=document.createElement('div');d.innerHTML=stPages[c[0]]();d.querySelectorAll('.row').forEach(r=>{const n=r.querySelector('.n');if(!n||['rowDate'].includes(r.id))return;stIdx.push({pg:c[0],pn:c[2],name:n.textContent.trim(),sub:((r.querySelector('.s')||{}).textContent||'')});});}}
+  if(!stIdx){stIdx=[];for(const c of stCats){const d=document.createElement('div');d.innerHTML=stPages[c[0]]();d.querySelectorAll('.row').forEach(r=>{const n=r.querySelector('.n');if(!n||r.classList.contains('bh')||['rowDate'].includes(r.id))return;stIdx.push({pg:c[0],pn:c[2],name:n.textContent.trim(),sub:((r.querySelector('.s')||{}).textContent||'')});});}}
   const w=q.toLowerCase().split(/\s+/).filter(Boolean);return stIdx.filter(x=>w.every(k=>(x.name+' '+x.sub+' '+x.pn).toLowerCase().includes(k)));
 }
 function stShow(pg){
@@ -1749,7 +1751,8 @@ function stShow(pg){
   const sb=$('#stSb');if(sb)sb.onclick=e=>{e.stopPropagation();t.innerHTML='<input id="stQ" placeholder="Search settings" autocomplete="off" style="width:0;transition:width .2s;background:transparent;border:0;border-bottom:1px solid var(--line);outline:0;color:#fff;font:inherit;font-size:20px;padding:2px 0">';const q=$('#stQ');q.onkeydown=e=>e.stopPropagation();requestAnimationFrame(()=>{q.style.width='min(260px,60vw)';q.focus();});
     q.oninput=()=>{const v=q.value.trim(),res=$('#stRes',shBody),h=v?stFind(v):[];res.style.display=v?'block':'none';$('#stCats',shBody).style.display=v?'none':'';
     res.innerHTML=v?`<div class="grp" style="margin-top:12px">${h.map((x,i)=>`<div class="row go" data-hit="${i}"><div style="flex:1"><div class="n">${x.name}</div><div class="s">${x.pn}</div></div><span class="ic">${IC('fwd')}</span></div>`).join('')||'<div class="row"><div class="s">No settings found</div></div>'}</div>`:'';
-    $$('[data-hit]',res).forEach(r=>r.onclick=()=>{const x=h[+r.dataset.hit];stShow(x.pg);const row=$$('.row',shBody).find(e=>{const n=e.querySelector('.n');return n&&n.textContent.trim()===x.name;});if(row){const ab=row.closest('#advBox');if(ab)ab.style.display='block';row.scrollIntoView({block:'center'});row.classList.add('hit');}});};};
+    $$('[data-hit]',res).forEach(r=>r.onclick=()=>{const x=h[+r.dataset.hit];stShow(x.pg);const row=$$('.row',shBody).find(e=>{const n=e.querySelector('.n');return n&&n.textContent.trim()===x.name;});if(row){const ab=row.closest('#advBox');if(ab)ab.style.display='block';const bb=row.closest('.bb');if(bb){bb.style.display='block';const ch=$('.chv',bb.parentNode);if(ch)ch.style.transform='rotate(90deg)';}row.scrollIntoView({block:'center'});row.classList.add('hit');}});};};
+  $$('.bh',shBody).forEach(h=>h.onclick=()=>{const g=h.parentNode,bb=$('.bb',g),o=bb.style.display==='none';bb.style.display=o?'block':'none';$('.chv',h).style.transform=o?'rotate(90deg)':'';if(!o)$('[data-sum]',g).textContent=stSum[g.dataset.blk]();});
   const vt=$('#verTap',shBody);if(vt){let n=0;vt.onclick=()=>{if(++n>=10&&!stDev){stDev=true;showToast('Testing tools on');stShow('more');}};}
 }
 function openSettings(pg){
