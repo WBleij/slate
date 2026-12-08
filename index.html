@@ -1712,7 +1712,7 @@ const stPages={
   ${R('Volume buttons mark','Volume down marks. Volume up still changes the volume.',tg('volKeys'))}
   ${R('Hold to mark','A 0.3 s hold, so a bump does nothing',tg('holdMark'))}</div>`,
  delays:()=>`<div class="grp">
-  ${R('Calibrate in Sync','It sets these for you. Change them here if you prefer.',PB('goSync','Open Sync'))}</div>
+  ${R('Calibrate in Sync','Values set by calibration. Adjust only if needed',PB('goSync','Open Sync'))}</div>
   <h3>BY HAND</h3><div class="grp"><div id="advBox">
   ${R('Screen to camera delay','Camera '+escH(slate.cam),stepper('advMs',' ms'))}
   ${R('Bluetooth latency','',stepper('btComp',' ms'))}
