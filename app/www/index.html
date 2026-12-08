@@ -85,15 +85,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .big .st{position:absolute;left:8px;right:8px;bottom:8px;height:34px;display:flex;gap:6px}
 .big .st button{flex:1;border:0;border-radius:11px;background:#1d1f25;font-size:22px;font-weight:700;color:#d6dae0}
 .big .st button:active{background:#2c2f37}
-.big.take .st button.plus{background:#fff;color:#000;font-weight:800;flex:1.5}
+.big.take .st button.plus{background:#d4d8de;color:#000;font-weight:800;flex:1.5}
 .big.take .st button.plus:active{background:#ddd}
 .sm{height:62px}
 .sm .v{position:absolute;left:12px;right:12px;bottom:8px;font-family:var(--mono);font-size:22px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .tx{height:50px}
 .tx .lb{top:7px}
 .tx .v{position:absolute;left:12px;right:12px;bottom:7px;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.markbtn{flex:none;height:84px;border-radius:26px;border:0;background:#fff;color:#000;position:relative;font-size:42px;font-weight:900;letter-spacing:.16em;transition:transform .06s,background .06s;padding-left:.16em}
-.markbtn:active,.markbtn.press{transform:scale(.975);background:#e2e2e2}
+.markbtn{flex:none;height:84px;border-radius:26px;border:0;background:#d4d8de;color:#000;position:relative;font-size:42px;font-weight:900;letter-spacing:.16em;transition:transform .06s,background .06s;padding-left:.16em}
+.markbtn:active,.markbtn.press{transform:scale(.975);background:#eceef1}
 .markbtn.locked{background:#26282e;color:#6d727b}
 .markbtn.locked .hint{color:#8b9099}
 .markbtn .hint{position:absolute;left:0;right:0;bottom:9px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#555;padding:0}
@@ -2773,7 +2773,7 @@ const TIPS=[
  ['[data-edit="scene"],#vScene','Scene','Tap the number to type it. − and + change the number. A steps the letter (hold = remove).'],
  ['[data-edit="shot"],#vShot','Shot','Tap to type. − and + change the number, A steps the letter (3A, 3B…), hold removes it.'],
  ['.fb','Slate boxes','INT/EXT and DAY/NIGHT cycle when you tap (INT, EXT, INT/EXT and DAY, NIGHT). PU = pick-up, MOS = filmed without sound, TAIL = slated at the end of the take. Set boxes turn white. The same row shows in Camera view, like the boxes on a paper slate.'],
- ['[data-edit="take"],#vTake','Take','Tap to type. The white + is the next take. Marks are logged as T07 etc.'],
+ ['[data-edit="take"],#vTake','Take','Tap to type. The light + is the next take. Marks are logged as T07 etc.'],
  ['[data-edit="roll"],#vRoll','Roll','The card or roll name. Tap it to type a new one.'],
  ['[data-edit="cam"],#vCam','Camera','The camera letter. Each camera keeps its own calibration.'],
  ['#vDate','Date','The shoot date. It follows the phone’s date, but a new day only starts at 06:00, so night shoots keep one date. Change it in Settings → Advanced.'],
