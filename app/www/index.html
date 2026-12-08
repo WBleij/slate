@@ -170,13 +170,6 @@ body.real .app .content{padding-top:max(14px,env(safe-area-inset-top));padding-b
 body.real #panel{width:100vw;max-width:none;top:0;bottom:0;right:0;left:0;border-radius:0}
 .bot{grid-template-columns:1fr 1fr 1fr 1fr!important}
 .bot button b{margin-left:5px}
-.peer{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;background:var(--s1)}
-.peer .top{display:flex;align-items:center;gap:8px}
-.peer .nm{font-weight:800;font-size:15px}.peer .md{font-size:12px;color:var(--dim)}
-.peer .st{font-size:12px;margin-top:6px;line-height:1.45;color:#cfd3da}
-.peer .st .w{color:var(--amb);font-weight:700}.peer .st .g{color:var(--grn);font-weight:700}.peer .st .r{color:var(--red);font-weight:700}
-.peer .go{margin-left:auto;border:0;border-radius:10px;padding:8px 14px;font-weight:800;background:#fff;color:#000}
-.peer .go.off{background:#262a32;color:#fff}
 .lkres{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.5}
 .lkres b.g{color:var(--grn)}.lkres b.w{color:var(--amb)}.lkres b.r{color:var(--red)}
 .pm{display:inline-block;width:54px;height:34px;border-radius:7px;background:#222;border:1px solid #333;margin-right:6px;vertical-align:middle;transition:none}
@@ -1496,7 +1489,7 @@ function flash(q){
   const l=$('#tcLbl');l.textContent='MARKED';l.style.color=QCOL[q];
   flashTimers.push(setTimeout(()=>{l.textContent='FRAMES';l.style.color='';},settings.freezeMs));
 }
-const ICP={share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12"/><path d="M9 7V4h6v3"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',more:'<path d="M6 9l6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',chev:'<path d="M9 6l6 6-6 6"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',note:'<path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5"/>',list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',sync:'<path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
+const ICP={link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12"/><path d="M9 7V4h6v3"/>',check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',more:'<path d="M6 9l6 6 6-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',chev:'<path d="M9 6l6 6-6 6"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',note:'<path d="M5 4h14v12l-5 4H5z"/><path d="M14 20v-4h5"/>',list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',sync:'<path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
 const IC=n=>`<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]}</svg>`;
 const ICLINK='<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>';
 function updateLastMark(){
@@ -1649,7 +1642,7 @@ function stepField(k,dl){
 const sheet=$('#sheet'),scrim=$('#scrim'),shBody=$('#shBody');
 let curSheet=null,sheetTimer=null;
 function openSheet(name,title,html,mount,live){
-  curSheet=name;sheet.classList.toggle('compact',name==='edit');sheet.classList.toggle('rep',name==='report'||name==='sync'||name==='cal');sheet.classList.toggle('sy',name==='sync'||name==='cal'||name==='mark');{const c=$('#selAll');if(c)c.remove();selExit=null;}$('#shTitle').textContent=title;shBody.innerHTML=html;
+  curSheet=name;sheet.classList.toggle('compact',name==='edit');sheet.classList.toggle('rep',name==='report'||name==='sync'||name==='cal'||name==='link');sheet.classList.toggle('sy',name==='sync'||name==='cal'||name==='mark'||name==='link');{const c=$('#selAll');if(c)c.remove();selExit=null;}$('#shTitle').textContent=title;shBody.innerHTML=html;
   sheet.classList.add('on');scrim.classList.add('on');
   if(mount)mount();
   clearInterval(sheetTimer);
@@ -2626,17 +2619,6 @@ function pingTick(){
     p.state=(t-p.seen>3000)?'lost':(est.locked&&Math.abs(p.tcDelta)>0.75)?'tc':'ok';
   });
 }
-function peerWarn(p){
-  const w=[];
-  if(p.state==='lost')w.push('<span class="r">No answer</span>');
-  else if(p.state==='tc')w.push(`<span class="r">Its timecode is ${p.tcDelta>0?'+':''}${Math.round(p.tcDelta)} frames different. Re-jam its TC device. It will not be triggered.</span>`);
-  else{
-    w.push(`<span class="g">Connected</span> · ${p.lat95===null?'…':Math.round(p.lat95)+' ms'} worst case`);
-    if(!p.cal)w.push('<span class="w">Not calibrated: its flash will be about '+p.dispLat+' ms late. Calibrate that phone.</span>');
-    if(p.lat95!==null&&p.lat95+45>500)w.push('<span class="w">Link too slow for the maximum lead. Its flash will be late.</span>');
-  }
-  return w.join('<br>');
-}
 function sendMark(pm,tp){
   const r=src.cfg.rate,P=dispPos(pm.tFlash);pm.P=P;pm.links=[];
   const myLight=pm.tFlash+truth.dispLat;
@@ -2686,26 +2668,52 @@ function slowPeer(){
   const top=pLat(a[0])+45,next=pLat(a[1])+45;
   return top>140&&top>1.8*next?{p:a[0],ms:Math.round(top),other:Math.round(next)}:null;
 }
+let lkPick=false,lkDet=false;
+// one coloured status line per linked phone
+function peerLine(p){
+  if(p.state==='lost')return ['r','No answer'];
+  if(p.state==='tc')return ['r','TC '+(p.tcDelta>0?'+':'')+Math.round(p.tcDelta)+' frames off. Re-jam its TC device.'];
+  if(!p.cal)return ['a','Not calibrated, flash about '+p.dispLat+' ms late'];
+  if(p.lat95!==null&&p.lat95+45>500)return ['a','Link too slow, its flash will be late'];
+  return ['g',p.lat95===null?'Connecting…':Math.round(p.lat95)+' ms worst case'];
+}
 function openLink(){
   const draw=()=>{
+    if(curSheet!=='link')return;
     if(document.activeElement&&document.activeElement.id==='lkCode')return;
-    const sendLead=groupLead(),sl=slowPeer();
-    shBody.innerHTML=`<div class="info">Phones on the same set share one clock already: the timecode. So a mark only sends “flash at timecode X” a little ahead of time. Every phone flashes when <b>its own</b> timecode reaches X. A slow message does not matter as long as it arrives first.</div>
-    <h3>GROUP CODE</h3>
-    <div class="grp"><div class="row"><div><div class="n">Code for this production</div><div class="s">Everyone on your set types the same code. Phones with another code cannot link or trigger yours.</div></div><input id="lkCode" inputmode="numeric" maxlength="4" value="${settings.groupCode}" style="width:78px;background:#0a0b0d;border:1px solid #3a3d45;color:#fff;border-radius:10px;padding:9px;font-size:18px;font-weight:800;text-align:center;font-family:var(--mono)"></div></div>
-    ${sl?`<div class="banner amb" style="margin-top:10px">${sl.p.name} is slowing everyone down: its link needs ${sl.ms} ms, the others about ${sl.other} ms. Every mark fires later because of it. Fix its connection or drop it.<div class="btns"><button class="btn g" id="lkDrop">Disconnect ${sl.p.name}</button></div></div>`:''}
-    <h3>NEARBY PHONES</h3>
-    ${peers.map(p=>{const ok=sameCode(p);return `<div class="peer"><div class="top"><div><div class="nm">${p.name}</div><div class="md">${p.model}${ok?'':' · code '+p.code}</div></div><button class="go ${p.on?'off':''}" data-p="${p.id}" ${ok?'':'disabled style="opacity:.35"'}>${ok?(p.on?'Disconnect':'Connect'):'Other code'}</button></div>${p.on?`<div class="st">${peerWarn(p)}</div>`:''}</div>`;}).join('')}
-    <h3>OPTIONS</h3>
-    <div class="grp"><div class="row"><div><div class="n">Any phone can mark</div><div class="s">A mark on a linked phone flashes this one too.</div></div><button class="sw ${settings.linkAny?'on':''}" id="lkAny"></button></div></div>
-    <div class="info" style="margin-top:10px">Network: ${net.n} (${Math.round(net.base)} ms typical). ${livePeers().length?`Your mark now fires <b>${Math.round(Math.max(sendLead,markLead()))} ms</b> after you tap so everyone catches up.`:'Connect a phone to see the lead time.'}<br><br>Rules: each camera needs its own TC device on the <b>same jam</b>, and each phone should be calibrated for its camera. Messages go out three times so a lost packet does not matter.</div>`;
-    $$('[data-p]',shBody).forEach(b=>b.onclick=()=>{const p=peers.find(x=>x.id===b.dataset.p);if(!sameCode(p))return;p.on=!p.on;if(p.on){p.rtt=[];p.lat95=null;p.state='ok';p.seen=now();p.tcDelta=0;}else p.state='off';draw();uiTick();});
-    $('#lkAny',shBody).onclick=()=>{settings.linkAny=!settings.linkAny;persist();draw();};
-    const lc=$('#lkCode',shBody);lc.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')lc.blur();};
-    lc.onchange=()=>{const v=lc.value.replace(/\D/g,'').slice(0,4).padEnd(4,'0');settings.groupCode=v;peers.forEach(p=>{if(p.on&&!sameCode(p)){p.on=false;p.state='off';}});persist();draw();uiTick();};
-    const ld=$('#lkDrop',shBody);if(ld)ld.onclick=()=>{setPeer(sl.p,false);draw();};
+    const sc=$('#syScroll',shBody),dk=$('#syDock',shBody);if(!sc)return;
+    $('#shTitle').textContent=lkPick?'Add a phone':'Link phones';
+    if(lkPick){
+      const free=peers.filter(p=>!p.on&&sameCode(p));
+      sc.style.paddingBottom='';
+      sc.innerHTML=`<div class="grp"><div class="row"><div><div class="n">Group code</div><div class="s">Same on every phone</div></div><input id="lkCode" inputmode="numeric" maxlength="4" value="${settings.groupCode}" style="width:78px;text-align:center;background:#0a0b0d;border:1px solid #2d3038;color:#fff;border-radius:10px;padding:9px;font-size:17px;font-weight:700"></div></div>
+      <h3>NEARBY</h3><div class="grp">${free.map(p=>`<div class="row"><div><div class="n">${escH(p.name)}</div><div class="s">${escH(p.model)}</div></div><button class="pill" data-p="${p.id}">Connect</button></div>`).join('')}${free.length?'':'<div class="row"><div class="s">Looking for phones…</div></div>'}</div>`;
+      dk.style.display='';dk.innerHTML='<div class="dk"><button class="dbtn dsh" id="lkDone">Done</button></div>';
+      $$('[data-p]',sc).forEach(b=>b.onclick=()=>{setPeer(peers.find(x=>x.id===b.dataset.p),true);draw();});
+      $('#lkDone',dk).onclick=()=>{lkPick=false;draw();};
+      const lc=$('#lkCode',sc);lc.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')lc.blur();};
+      lc.onchange=()=>{const v=lc.value.replace(/\D/g,'').slice(0,4).padEnd(4,'0');settings.groupCode=v;peers.forEach(p=>{if(p.on&&!sameCode(p))setPeer(p,false);});persist();draw();uiTick();};
+      return;
+    }
+    const on=peers.filter(p=>p.on),n=on.length,sl=slowPeer(),L=on.map(peerLine).map(x=>x[0]);
+    const col=!n?'var(--dim)':L.includes('r')?'var(--red)':L.includes('a')?'var(--amb)':'var(--grn)';
+    const lead=Math.round(Math.max(groupLead(),markLead()));
+    const sub=!n?'Add a phone to start':livePeers().length?`Marks fire ${lead} ms after you tap`:'Waiting for an answer';
+    sc.style.paddingBottom='28px';
+    sc.innerHTML=`<div class="sy-st" id="lkBlk"><div class="sy-hd"><span style="color:${col};display:inline-flex">${IC('link')}</span><div class="sy-t"><div class="sy-t1"><b>${n?n+' phone'+(n===1?'':'s')+' linked':'Not linked'}</b></div><div class="dim" style="margin-top:3px">${sub}</div></div><span class="sy-chv ${lkDet?'open':''}">${IC('more')}</span></div><div class="sy-det ${lkDet?'on':''}"><div class="sy-in dim" style="line-height:1.55">Every phone flashes at its own timecode, so a slow message does not matter.<br>Each camera needs its own TC device on the same jam, and each phone must be calibrated.<br>Network ${net.n}, ${Math.round(net.base)} ms typical.</div></div></div>
+    ${sl?`<div class="sy-st amb" style="cursor:default"><div class="n" style="font-weight:700">${escH(sl.p.name)} slows everyone down</div><div class="s dim" style="margin-top:3px">Its link needs ${sl.ms} ms, the others about ${sl.other} ms.</div><div class="dk" style="margin-top:10px"><button class="dbtn warn" id="lkDrop">Disconnect ${escH(sl.p.name)}</button></div></div>`:''}
+    <h3>PHONES</h3><div class="grp"><div class="row"><div><div class="n">Phones</div><div class="s">${n?n+' linked':'No phone linked'}</div></div><button class="pill" id="lkAdd">Add</button></div>
+    ${on.map(p=>{const [c,t]=peerLine(p);return `<div class="row subr"><div><div class="n">${escH(p.name)}</div><div class="s ${c==='g'?'':'w'}" style="${c==='g'?'color:var(--grn)':c==='r'?'color:var(--red)':''}">${escH(t)}</div></div><button class="xbtn" data-x="${p.id}" aria-label="Disconnect">${IC('x')}</button></div>`;}).join('')}</div>
+    ${n?`<div class="grp" style="margin-top:10px"><div class="row"><div><div class="n">Any phone can mark</div><div class="s">Its mark flashes this phone too</div></div><button class="tg ${settings.linkAny?'on':''}" id="lkAny"></button></div></div>`:''}`;
+    dk.innerHTML='';dk.style.display='none';
+    $('#lkBlk',sc).onclick=()=>{lkDet=!lkDet;$('.sy-det',sc).classList.toggle('on',lkDet);$('.sy-chv',sc).classList.toggle('open',lkDet);};
+    $('#lkAdd',sc).onclick=()=>{lkPick=true;draw();};
+    $$('[data-x]',sc).forEach(b=>b.onclick=()=>{setPeer(peers.find(x=>x.id===b.dataset.x),false);draw();});
+    const la=$('#lkAny',sc);if(la)la.onclick=()=>{settings.linkAny=!settings.linkAny;persist();draw();};
+    const ld=$('#lkDrop',sc);if(ld)ld.onclick=()=>{setPeer(sl.p,false);draw();};
   };
-  openSheet('link','Link phones','',draw,draw);
+  lkPick=false;
+  openSheet('link','Link phones','<div id="syScroll"></div><div id="syDock" class="dock"></div>',draw,draw);
 }
 let peerHtml='';
 function drawPeerCtl(){
