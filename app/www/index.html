@@ -690,7 +690,7 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 textarea.csv{width:100%;height:150px;background:#0a0b0d;color:#cfd3da;border:1px solid var(--line);border-radius:12px;font-family:var(--mono);font-size:10.5px;padding:8px;margin-top:10px;resize:none}
 .edit input{width:100%;background:#0a0b0d;border:1px solid #3a3d45;color:#fff;border-radius:12px;padding:14px;font-size:24px;font-weight:700;font-family:var(--ui)}
 .info{font-size:13px;line-height:1.5;color:#cfd3da;background:var(--s2);border-radius:14px;padding:12px 14px}
-.row.go{cursor:pointer}.blk{margin-top:10px}.blk:first-child{margin-top:0}.row.hit{animation:hit 1.8s}@keyframes hit{0%,70%{background:#1c3324}}.ic{display:inline-flex;color:var(--dim)}.ic .ico{width:20px;height:20px}.sheet .row .seg{flex:none}
+.row.go{cursor:pointer}.blk{margin-top:10px}.chv,#advChv{transition:transform .2s}.bb{animation:bbin .22s ease-out}#stRes{animation:bbin .18s ease-out}.pgF{animation:pgF .22s ease-out}.pgB{animation:pgB .22s ease-out}@keyframes bbin{from{opacity:0;transform:translateY(-6px)}}@keyframes pgF{from{opacity:0;transform:translateX(18px)}}@keyframes pgB{from{opacity:0;transform:translateX(-18px)}}@media (prefers-reduced-motion:reduce){.bb,#stRes,.pgF,.pgB{animation:none}}.blk:first-child{margin-top:0}.row.hit{animation:hit 1.8s}@keyframes hit{0%,70%{background:#1c3324}}.ic{display:inline-flex;color:var(--dim)}.ic .ico{width:20px;height:20px}.sheet .row .seg{flex:none}
 .pg{display:flex;gap:5px;margin:0 0 10px}.pg i{flex:1;height:4px;border-radius:2px;background:#2d3038}.pg i.on{background:var(--grn)}.cal-t{font-size:16px;font-weight:700;color:#fff}.cal-s{color:var(--dim);font-size:13px;line-height:1.45;margin-top:3px}.sy-st.msg .bigtxt{padding:8px 0 2px}.sy-st.msg .sy-lk{margin-top:8px}
 .bigtxt{font-family:var(--mono);font-size:30px;font-weight:800;text-align:center;padding:14px 0}
 
@@ -1714,7 +1714,7 @@ const stPages={
   ${R('Volume buttons mark','Volume down marks. Volume up still changes the volume.',tg('volKeys'))}
   ${R('Hold to mark','A 0.3 s hold, so a bump does nothing',tg('holdMark'))}`)}`,
  delays:()=>`<div class="grp">
-  ${R('Calibrate in Sync','Values set by calibration. Adjust only if needed',PB('goSync','Open Sync'))}</div>
+  ${R('Calibrate in Sync','Values set by calibration. Adjust below only when needed.',PB('goSync','Open Sync'))}</div>
   <h3>BY HAND</h3><div class="grp"><div id="advBox">
   ${R('Screen to camera delay','Camera '+escH(slate.cam),stepper('advMs',' ms'))}
   ${R('Bluetooth latency','',stepper('btComp',' ms'))}
@@ -1742,10 +1742,10 @@ function stFind(q){
   const w=q.toLowerCase().split(/\s+/).filter(Boolean);return stIdx.filter(x=>w.every(k=>(x.name+' '+x.sub+' '+x.pn).toLowerCase().includes(k)));
 }
 function stShow(pg){
-  stPg=pg;const t=$('#shTitle');
+  const dir=pg==='home'?'pgB':'pgF',was=stPg;stPg=pg;const t=$('#shTitle');
   t.innerHTML=pg==='home'?`Settings<span id="stSb" class="ic" style="margin-left:14px;vertical-align:middle;cursor:pointer">${IC('search')}</span>`:`<span class="bk" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">${IC('back')}${stCats.find(c=>c[0]===pg)[2]}</span>`;
   t.onclick=pg==='home'?null:()=>stShow('home');
-  shBody.innerHTML=pg==='home'?stHome():stPages[pg]();shBody.scrollTop=0;
+  shBody.innerHTML=pg==='home'?stHome():stPages[pg]();shBody.scrollTop=0;shBody.classList.remove('pgF','pgB');if(was!==pg){void shBody.offsetWidth;shBody.classList.add(dir);}
   $$('[data-go]',shBody).forEach(r=>r.onclick=()=>stShow(r.dataset.go));
   mountSettings();
   const sb=$('#stSb');if(sb)sb.onclick=e=>{e.stopPropagation();t.innerHTML='<input id="stQ" placeholder="Search settings" autocomplete="off" style="width:0;transition:width .2s;background:transparent;border:0;border-bottom:1px solid var(--line);outline:0;color:#fff;font:inherit;font-size:20px;padding:2px 0">';const q=$('#stQ');q.onkeydown=e=>e.stopPropagation();requestAnimationFrame(()=>{q.style.width='min(260px,60vw)';q.focus();});
