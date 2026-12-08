@@ -645,11 +645,11 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 #xp .xh button{background:none;border:0;color:var(--dim);padding:2px 4px}
 #xp .xs{display:flex;gap:4px;margin-top:8px;background:#0a0b0d;border-radius:10px;padding:2px}
 #xp .xs button{flex:1;border:1.5px solid transparent;background:transparent;color:var(--dim);border-radius:8px;padding:8px;font-weight:700;font-size:13px;transition:all .2s}
-#xp .xs button.on{background:#2a2d35;color:#fff;border-color:var(--grn)}
+#xp .xs button.on{background:#2d3038;color:#fff}
 #xp .xd{font-size:12px;color:var(--dim);line-height:1.4;margin-top:8px}
 .xs{display:flex;gap:4px;background:#0a0b0d;border-radius:10px;padding:2px}
 .xs button{flex:1;border:1.5px solid transparent;background:transparent;color:var(--dim);border-radius:8px;padding:8px;font-weight:700;font-size:13px;transition:all .2s}
-.xs button.on{background:#2a2d35;color:#fff;border-color:var(--grn)}
+.xs button.on{background:#2d3038;color:#fff}
 #sySeg{flex:none}
 #syScroll{flex:0 1 auto;min-height:0;overflow:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch}
 .dk>.dbtn:not(.dbin){flex:1}
@@ -690,7 +690,9 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 textarea.csv{width:100%;height:150px;background:#0a0b0d;color:#cfd3da;border:1px solid var(--line);border-radius:12px;font-family:var(--mono);font-size:10.5px;padding:8px;margin-top:10px;resize:none}
 .edit input{width:100%;background:#0a0b0d;border:1px solid #3a3d45;color:#fff;border-radius:12px;padding:14px;font-size:24px;font-weight:700;font-family:var(--ui)}
 .info{font-size:13px;line-height:1.5;color:#cfd3da;background:var(--s2);border-radius:14px;padding:12px 14px}
-.row.go{cursor:pointer}.blk{margin-top:10px}.chv,#advChv{transition:transform .2s}.bb{animation:bbin .22s ease-out}#stRes{animation:bbin .18s ease-out}.pgF{animation:pgF .22s ease-out}.pgB{animation:pgB .22s ease-out}@keyframes bbin{from{opacity:0;transform:translateY(-6px)}}@keyframes pgF{from{opacity:0;transform:translateX(18px)}}@keyframes pgB{from{opacity:0;transform:translateX(-18px)}}@media (prefers-reduced-motion:reduce){.bb,#stRes,.pgF,.pgB{animation:none}}.blk:first-child{margin-top:0}.row.hit{animation:hit 1.8s}@keyframes hit{0%,70%{background:#1c3324}}.ic{display:inline-flex;color:var(--dim)}.ic .ico{width:20px;height:20px}.sheet .row .seg{flex:none}
+.row.go{cursor:pointer}.blk{margin:0;border-radius:0;background:none}.blk+.blk{border-top:1px solid var(--line)}.app.sun .sheet{background:#f1f2f4;border-top-color:#c4c8cf}.app.sun .row{border-top-color:#dcdfe4}.app.sun .dock{background:#f1f2f4}.app.sun .dbtn{background:#fff}.app.sun .dbtn.warn{color:#b36200}.app.sun .dbtn:not(.warn):not(.dsh):not(.off){color:#111;border-color:#c4c8cf}.app.sun .dbtn.dsh{color:#0a8f35;border-color:#c4c8cf}
+.app.sun .sy-st{background:#fff;border-color:#c4c8cf}.app.sun .sy-t1 b,.app.sun .sy-st .un{color:#111}.app.sun .sy-st.msg{color:#333}.app.sun .sy-st .u+.u{border-color:#dcdfe4}
+.app.sun .seg,.app.sun .xs{background:#dcdfe4}.app.sun .seg button:not(.on),.app.sun .xs button:not(.on){color:#444}.app.sun .row .pill{color:#0a8f35;border-color:#0a8f35;background:transparent}.chv,#advChv{transition:transform .2s}.bb{animation:bbin .22s ease-out}#stRes{animation:bbin .18s ease-out}.pgF{animation:pgF .22s ease-out}.pgB{animation:pgB .22s ease-out}@keyframes bbin{from{opacity:0;transform:translateY(-6px)}}@keyframes pgF{from{opacity:0;transform:translateX(18px)}}@keyframes pgB{from{opacity:0;transform:translateX(-18px)}}@media (prefers-reduced-motion:reduce){.bb,#stRes,.pgF,.pgB{animation:none}}.row.hit{animation:hit 1.8s}@keyframes hit{0%,70%{background:#1c3324}}.ic{display:inline-flex;color:var(--dim)}.ic .ico{width:20px;height:20px}.sheet .row .seg{flex:none}
 .pg{display:flex;gap:5px;margin:0 0 10px}.pg i{flex:1;height:4px;border-radius:2px;background:#2d3038}.pg i.on{background:var(--grn)}.cal-t{font-size:16px;font-weight:700;color:#fff}.cal-s{color:var(--dim);font-size:13px;line-height:1.45;margin-top:3px}.sy-st.msg .bigtxt{padding:8px 0 2px}.sy-st.msg .sy-lk{margin-top:8px}
 .bigtxt{font-family:var(--mono);font-size:30px;font-weight:800;text-align:center;padding:14px 0}
 
@@ -1691,7 +1693,7 @@ const stPages={
   ${R('Flip screen 180°','Phone upside down',tg('flip'))}
   ${R('Camera view: big numbers','Hides roll, camera, date and production',tg('camBig'))}
   ${R('Camera view: mirror','For filming the phone in a mirror',tg('mirror'))}</div>`,
- marking:()=>`${BLK('sound','snd','Sound',`
+ marking:()=>`<div class="grp">${BLK('sound','snd','Sound',`
   ${R('Beep level','<span id="volWarn"></span>',SLD('beep',0,100,1,settings.beep+'%'))}
   <div class="row"><div><div class="n">Mark sound</div></div>${SEG('markSound',[['dbl','Double'],['hi','High'],['tone','Plain'],['pop','Pop']])}</div>
   ${R('Test sound','<span id="audStat"></span>',PB('tTest','Play'))}
@@ -1712,7 +1714,7 @@ const stPages={
   ${R('Test the voice','<span id="voiceTestRes">Turn the phone volume up</span>',PB('voiceTest','Test'))}</div>`)}
   ${BLK('trig','trg','Triggers',`
   ${R('Volume buttons mark','Volume down marks. Volume up still changes the volume.',tg('volKeys'))}
-  ${R('Hold to mark','A 0.3 s hold, so a bump does nothing',tg('holdMark'))}`)}`,
+  ${R('Hold to mark','A 0.3 s hold, so a bump does nothing',tg('holdMark'))}`)}</div>`,
  delays:()=>`<div class="grp">
   ${R('Calibrate in Sync','Values set by calibration. Adjust below only when needed.',PB('goSync','Open Sync'))}</div>
   <h3>BY HAND</h3><div class="grp"><div id="advBox">
