@@ -213,7 +213,7 @@ body.real #minis,body.real #explain{display:none!important}
 .camdot,#camHint{display:none}
 .app.camview .strip{justify-content:flex-start;gap:10px;padding-left:6px}
 .app.camview .strip>.leftgrp,.app.camview .strip>.pills{display:none}
-.app.camview .camdot{display:block;width:18px;height:16px;-webkit-mask:var(--panda) center/contain no-repeat;mask:var(--panda) center/contain no-repeat;background:#1f6b3a;opacity:.5;transition:transform .6s linear}
+.app.camview .camdot{display:block;width:12px;height:12px;border-radius:50%;background:#1f6b3a;opacity:.5;transition:transform .6s linear}
 .app.camview .camdot.w{background:var(--amb);opacity:1;box-shadow:0 0 10px var(--amb)}
 .app.camview .camdot.r{background:var(--red);opacity:1;box-shadow:0 0 10px var(--red)}
 .app.camview .strip.holding .camdot{transform:scale(2.4)}
@@ -587,7 +587,7 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 .tg::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
 .tg.on{background:var(--grn)}.tg.on::after{left:23px}
 .step{display:flex;align-items:center;gap:6px}
-.step button{width:34px;height:32px;border-radius:9px;border:0;background:var(--s3);font-weight:800;font-size:16px}
+.step button{min-width:34px;padding:0 8px;white-space:nowrap;height:32px;border-radius:9px;border:0;background:var(--s3);font-weight:800;font-size:16px}
 .btn{border:0;border-radius:12px;background:#fff;color:#000;font-weight:800;padding:12px 16px;font-size:14px}
 .btn.g{background:var(--s3);color:#fff}
 .btn.full{width:100%}
@@ -694,6 +694,7 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 textarea.csv{width:100%;height:150px;background:#0a0b0d;color:#cfd3da;border:1px solid var(--line);border-radius:12px;font-family:var(--mono);font-size:10.5px;padding:8px;margin-top:10px;resize:none}
 .edit input{width:100%;background:#0a0b0d;border:1px solid #3a3d45;color:#fff;border-radius:12px;padding:14px;font-size:24px;font-weight:700;font-family:var(--ui)}
 .info{font-size:13px;line-height:1.5;color:#cfd3da;background:var(--s2);border-radius:14px;padding:12px 14px}
+.pg{display:flex;gap:5px;margin:0 0 10px}.pg i{flex:1;height:4px;border-radius:2px;background:#2d3038}.pg i.on{background:var(--grn)}.cal-t{font-size:16px;font-weight:700;color:#fff}.cal-s{color:var(--dim);font-size:13px;line-height:1.45;margin-top:3px}.sy-st.msg .bigtxt{padding:8px 0 2px}.sy-st.msg .sy-lk{margin-top:8px}
 .bigtxt{font-family:var(--mono);font-size:30px;font-weight:800;text-align:center;padding:14px 0}
 
 /* demo panel */
@@ -766,7 +767,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
         <div class="content" id="content">
           <div class="strip">
             <div class="leftgrp">
-              <button class="chip" id="qChip" style="cursor:pointer"><span class="dot"></span><span id="qTxt">SEARCHING</span><small id="qErr"></small></button>
+              <button class="chip" id="qChip" style="cursor:pointer"><span class="dot"></span><span id="qTxt">NO LOCK</span><small id="qErr"></small></button>
             </div>
             <div class="pills" id="pills"></div>
             <span class="xtag" id="xTag"></span>
@@ -820,7 +821,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
         <div class="scrim" id="scrim"></div>
         <div class="sheet" id="sheet"><div class="hd"><h2 id="shTitle"></h2><button id="shClose">✕</button></div><div class="bd" id="shBody"></div></div>
         <div id="flk"><div class="pt">FLICKER TEST</div><div>Film this grey screen at your usual shutter speed and frame rate. Dark bands or pulsing mean the screen flickers on camera at this brightness. Raise the brightness and try again.</div><button class="btn" id="flkDone" style="margin-top:8px;background:#000;color:#fff">Done</button></div>
-        <div id="pat"><div class="pt">CALIBRATION PATTERN</div><div class="pn" id="patN">–</div><div class="pd" id="patDots"></div><div class="ps">Film this screen with the camera. The slate flashes once a second, a little later each time (8 steps).</div><button class="btn" id="patDone" style="margin-top:8px">Done</button><div id="patFlash"></div></div>
+        <div id="pat"><div class="pt">FLASHING</div><div class="pn" id="patN">–</div><div class="pd" id="patDots"></div><div class="ps">Keep filming until all 8 dots have lit.</div><button class="dbtn dsh" id="patDone" style="flex:none;width:200px;margin-top:8px">Done</button><div id="patFlash"></div></div>
       </div>
       <div id="dim"></div>
               <div class="statusbar">
@@ -1060,7 +1061,7 @@ const actU=u=>u.on&&(!noSim()||u.real);
 const units=['1','2','3','4','5'].map(id=>({id,tr:'BT',on:+id<=3,dis:0,next:0,bounds:[],lastAt:0,rx:0,o:null,n10:0,agree:true,pend:0}));
 let pend=[];
 const graphPts=[];
-const est={locked:false,acqStart:0,o:0,lastAccept:0,coast:false,eHeld:0,e:0,q:'red',txt:'SEARCHING',agreeN:0,activeN:0,best:null,lastUpd:0,anyDis:false,pkts:0};
+const est={locked:false,acqStart:0,o:0,lastAccept:0,coast:false,eHeld:0,e:0,q:'red',txt:'NO LOCK',agreeN:0,activeN:0,best:null,lastUpd:0,anyDis:false,pkts:0};
 
 /* ---------- packet simulation ---------- */
 function genPackets(t){
@@ -1196,7 +1197,7 @@ function estimate(t){
   }
 
   // quality
-  let q='red',txt='SEARCHING';
+  let q='red',txt='NO LOCK';
   if(!est.locked){
     if(est.acqStart){q='amber';txt='ACQUIRING';}
   }else if(est.coast){
@@ -1648,7 +1649,7 @@ function stepField(k,dl){
 const sheet=$('#sheet'),scrim=$('#scrim'),shBody=$('#shBody');
 let curSheet=null,sheetTimer=null;
 function openSheet(name,title,html,mount,live){
-  curSheet=name;sheet.classList.toggle('compact',name==='edit');sheet.classList.toggle('rep',name==='report'||name==='sync'||name==='cal');sheet.classList.toggle('sy',name==='sync'||name==='cal');{const c=$('#selAll');if(c)c.remove();selExit=null;}$('#shTitle').textContent=title;shBody.innerHTML=html;
+  curSheet=name;sheet.classList.toggle('compact',name==='edit');sheet.classList.toggle('rep',name==='report'||name==='sync'||name==='cal');sheet.classList.toggle('sy',name==='sync'||name==='cal'||name==='mark');{const c=$('#selAll');if(c)c.remove();selExit=null;}$('#shTitle').textContent=title;shBody.innerHTML=html;
   sheet.classList.add('on');scrim.classList.add('on');
   if(mount)mount();
   clearInterval(sheetTimer);
@@ -2153,24 +2154,27 @@ function calMs(){return calMode==='pattern'?Math.round(calD()*1000/src.cfg.rate)
 function openCal(){calStep=0;calVal=0;calF0=0;calM=0;calMode='pattern';drawCal();}
 function drawCal(){
   const fm=1000/src.cfg.rate;let body='',btns='';
+  const pg=n=>'<div class="pg">'+[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')+'</div>';
+  const hd=(n,t,sub)=>`${pg(n)}<div class="cal-t">${t}</div><div class="cal-s">${sub}</div>`;
   if(calStep===0){
-    body=`<div class="sy-st msg"><b>1 of 3 · Film the slate</b><br>Show the camera’s timecode on its screen. Point it at this phone and record 10 seconds.</div>`;
-    btns=`<button class="dbtn" id="cManual">Enter a value</button><button class="dbtn dsh" id="cPat">Start</button>`;
+    body=`<div class="sy-st msg">${hd(1,'Film the slate','Connect your TC device to your camera. Press Start and film this screen for at least 10 seconds.')}</div>`;
+    btns=`<button class="dbtn" id="cManual">Value only</button><button class="dbtn dsh" id="cPat">Start test</button>`;
   }else if(calStep===1&&calMode==='pattern'){
-    body=`<div class="sy-st msg"><b>2 of 3 · Read the clip</b><br>Find flash 1, the first lit dot.</div>
-     <div class="grp"><div class="row"><div><div class="n">Camera frame of flash 1</div><div class="s">Before a second ends counts as minus: ff ${src.cfg.nom-1} = −1.</div></div><div class="step"><button data-cf0="-1">−</button><span class="val2" id="cf0"></span><button data-cf0="1">+</button></div></div>
-     <div class="row"><div><div class="n">First flash one frame later</div><div class="s">none = all on the same frame</div></div><div class="step"><button data-cm="-1">−</button><span class="val2" id="cm"></span><button data-cm="1">+</button></div></div></div>
-     <div class="bigtxt" id="calV"></div><div class="s" id="calW" style="text-align:center;color:var(--dim);font-size:12px"></div>`;
+    body=`<div class="sy-st msg">${hd(2,'Read the clip','Place the clip on an editing timeline by its timecode, then step frame by frame.')}</div>
+     <div class="grp"><div class="row"><div><div class="n">On which frame (ff) does number 1 appear?</div><div class="s">Only the last digits (ff). 0 is the start of a second. One frame before that counts as −1 (ff ${src.cfg.nom-1} = −1 at ${src.cfg.txt.replace(' DF','')} fps).</div></div><div class="step"><button data-cf0="-1">−</button><span class="val2" id="cf0"></span><button data-cf0="1">+</button></div></div>
+     <div class="row"><div><div class="n">From which number does the frame (ff) start to differ?</div><div class="s">none if 1 to 8 share one frame.</div></div><div class="step"><button data-cm="-1">−</button><span class="val2" id="cm"></span><button data-cm="1">+</button></div></div></div>
+     <div class="sy-st msg"><div class="bigtxt" id="calV"></div><div class="cal-s" id="calW" style="text-align:center"></div></div>`;
     btns=`<button class="dbtn" id="cBack">Back</button><button class="dbtn dsh" id="cNext">Next</button>`;
   }else if(calStep===1){
-    body=`<div class="sy-st msg"><b>2 of 3 · Enter the delay</b><br>How far is the slate behind the camera? One frame is ${fm.toFixed(1)} ms.</div>
-     <div class="bigtxt" id="calV"></div>
+    body=`<div class="sy-st msg">${hd(2,'Enter the delay',`How far is the slate behind the camera? One frame is ${fm.toFixed(1)} ms.`)}<div class="bigtxt" id="calV"></div></div>
      <div class="grp"><div class="row"><div class="n">Milliseconds</div><div class="step"><button data-c="-10">−10</button><button data-c="-1">−1</button><button data-c="1">+1</button><button data-c="10">+10</button></div></div>
      <div class="row"><div class="n">Frames</div><div class="step"><button data-cf="-1">−1 f</button><button data-cf="1">+1 f</button></div></div></div>`;
     btns=`<button class="dbtn" id="cBack">Back</button><button class="dbtn dsh" id="cNext">Next</button>`;
   }else{
-    body=`<div class="sy-st msg"><b>3 of 3 · Apply</b><br>Delay: ${settings.advMs} ms → <b>${settings.advMs+calMs()} ms</b> (saved for camera ${slate.cam}).<br><span class="dim">Run the pattern again to check. It should read about 0.</span></div>
-     <button class="sy-lk" id="cReset" style="margin:12px 2px">Reset to 0 ms</button>`;
+    body=`<div class="sy-st msg">${pg(3)}<div class="cal-t">Apply</div><div class="bigtxt" id="calV"></div><div class="cal-s" id="calW" style="text-align:center"></div>
+     <div class="cal-s" style="text-align:center;margin-top:8px">Delay ${settings.advMs} ms → <b style="color:#fff">${settings.advMs+calMs()} ms</b> for camera ${escH(slate.cam)}</div>
+     <div class="cal-s" style="text-align:center;margin-top:8px">Film again to check. It should read about 0.</div>
+     <div style="text-align:center"><button class="sy-lk" id="cReset">Reset to 0 ms</button></div></div>`;
     btns=`<button class="dbtn" id="cBack">Back</button><button class="dbtn dsh" id="cApply">Apply</button>`;
   }
   openSheet('cal','Calibrate',`<div id="syScroll">${body}</div><div class="dock"><div class="dk">${btns}</div></div>`,()=>{
