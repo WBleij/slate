@@ -1595,7 +1595,7 @@ function uiTick(){
     return `<div class="pill ${c}${dotm?' dot':''}" title="Unit ${u.id}"><i></i>${u.kind==='ltc'?'<em>LTC</em>':u.id+(u.tr==='USB'?'<em>USB</em>':'')}</div>`;}).join('');
    const pc=q=>(q.state==='lost'||q.state==='tc')?'bad':(!q.cal||pLat(q)+45>500)?'warn':'ok';
    if(pr.length){h+='<div class="sep"></div>';
-     if(pr.length<=2)h+=pr.map(q=>`<div class="pill lk ${pc(q)}" data-lk="1" title="${q.name}"><i></i>⇄${q.id}</div>`).join('');
+     if(pr.length<=2)h+=pr.map(q=>`<div class="pill lk ${pc(q)}" data-lk="1" title="${q.name}"><i></i>⇄${q.short||q.id}</div>`).join('');
      else{const w=pr.some(q=>pc(q)==='bad')?'bad':pr.some(q=>pc(q)==='warn')?'warn':'ok';h+=`<div class="pill lk ${w}" data-lk="1" title="Linked phones"><i></i>⇄ ${pr.length}</div>`;}}
    $('#pills').innerHTML=h;}
   $$('#pills [data-lk]').forEach(el=>el.onclick=openLink);
@@ -1766,7 +1766,7 @@ const stPages={
   ${R('Feedback','Write us an email',PB('abFb','Write'))}</div>
   <div id="verTap" style="text-align:center;color:var(--dim);font-size:12px;line-height:1.7;padding:22px 0 4px"><b style="color:var(--fg,#fff);font-weight:700">PandaSlate</b> <span style="opacity:.6">© 2026 Bleijenberg Sound</span><br><span style="opacity:.5">Version ${APP_VER}, build ${APP_BUILD}</span></div>`
 };
-const APP_BUILD='2026-12-09 b2'; // bump on every release so the tester can see which build runs
+const APP_BUILD='2026-12-09 b1'; // bump on every release so the tester can see which build runs
 const APP_VER='1.0'; // keep equal to versionName in app/android/app/build.gradle
 const openUrl=u=>{try{if(window.SlateNative&&SlateNative.openUrl)return SlateNative.openUrl(u);}catch(e){}window.open(u,'_blank');};
 const stCats=[['screen','scr','Display',()=>settings.night?'Night mode':settings.sun?'Daylight mode':settings.brightMode==='custom'?'Custom '+settings.bright+'%':settings.brightMode==='system'?'System brightness':'Brightness max'],
@@ -2675,7 +2675,7 @@ function lkSend(hex,ms){LK.busy=Math.max(LK.busy,now()+(ms>2000?0:ms+100));try{S
 function lkOn(){if(!LN||LK.on)return;LK.on=true;try{SlateNative.linkStart();}catch(e){LK.err='fail';}}
 window.__linkErr=e=>{LK.err=e;};
 // hello flags: 1 master, 2 calibrated, 4 any phone can mark
-setInterval(()=>{if(LK.on&&now()>LK.busy)lkSend(lkEnc(1,hAsc(('Cam '+slate.cam).toUpperCase(),8)+hx((settings.linkRole==='master'?1:0)|(calState()==='ok'?2:0)|(settings.linkRole==='master'&&settings.linkAny?4:0),1)),2200);},2000);
+setInterval(()=>{if(LK.on&&now()>LK.busy)lkSend(lkEnc(1,hAsc(('Cam '+slate.cam.slice(0,1)+' '+hx(settings.linkId&255,1)).toUpperCase(),8)+hx((settings.linkRole==='master'?1:0)|(calState()==='ok'?2:0)|(settings.linkRole==='master'&&settings.linkAny?4:0),1)),2200);},2000);
 if(LN&&settings.linkRole)lkOn();
 setInterval(()=>{const b=$('#markBtn');if(b)b.style.opacity=markAllowed()?'':'.4';},1000);
 window.__linkRx=(hex,rssi,age)=>{
@@ -2685,7 +2685,7 @@ window.__linkRx=(hex,rssi,age)=>{
   if(m.code!==settings.groupCode)return;
   let p=peers.find(x=>x.rid===m.id);
   if(!p){if(m.type!==1)return;p={id:hx(m.id&255,1).toUpperCase(),rid:m.id,real:true,name:m.name||'Phone',model:'Phone',code:m.code,on:false,dispLat:60,cal:true,resid:3,clk:0,tcOff:0,extra:0,rtt:[],lat95:455,state:'off',seen:tr,sent:0,got:0};peers.push(p);}
-  p.seen=tr;p.rssi=rssi;
+  p.seen=tr;p.rssi=rssi;if(m.type===1&&m.name){p.name=m.name;p.short=m.name.slice(4)||p.id;}
   if(m.type===1){p.master=!!(m.fl&1);p.any=!!(m.fl&4);p.cal=!!(m.fl&2);if(!p.on&&!p.blocked&&settings.linkRole)setPeer(p,true);}
   if(m.type===1){if(m.name)p.name=m.name;return;}
   const key=m.id+'/'+m.seq;if(LK.seen.has(key))return; // the same message arrives many times
@@ -2703,7 +2703,7 @@ window.__linkRx=(hex,rssi,age)=>{
   if(Math.abs(tF-tn)>4000){p.state='tc';p.tcDelta=m.frame-dispPos(tn);return;}
   if(tF<tn+12){late=tn+12-tF;tF=tn+12;}
   const aud=audComp(),Tm=tF+Math.max(0,settings.advMs);
-  pendingMark={Tm,tFlash:tF,tAud:Tm-aud,q:est.q,source:'link '+p.id,late:Math.round(late),lead:tF-tn,links:[]};
+  pendingMark={Tm,tFlash:tF,tAud:Tm-aud,q:est.q,source:'link '+(p.short||p.id),late:Math.round(late),lead:tF-tn,links:[]};
   beep(pendingMark.q,pendingMark.tAud);
   if(late>3)showToast(p.name+'’s mark arrived '+Math.round(late)+' ms late. The mark is logged at the real flash time.');
   setTimeout(()=>lkSend(lkEnc(3,hx(m.id,2)+hx(m.seq,2)+hx(Math.min(255,Math.round(late)),1)),1200),60+Math.random()*400);
@@ -2712,7 +2712,7 @@ function lkSendMark(pm){
   const real=peers.filter(p=>p.on&&p.real);if(!real.length)return;
   const ok=est.locked&&!usePhone();
   real.forEach(p=>{
-    const res={id:p.id,rid:p.rid,name:p.name,status:ok?(p.state==='ok'?'SENT':'NO LINK'):'TC OFF',skew:null};
+    const res={id:p.short||p.id,rid:p.rid,name:p.name,status:ok?(p.state==='ok'?'SENT':'NO LINK'):'TC OFF',skew:null};
     pm.links.push(res);if(res.status==='SENT')p.sent++;
   });
   if(!ok)return;
@@ -2843,11 +2843,12 @@ function openLink(){
     const on=peers.filter(p=>p.on),n=on.length,sl=slowPeer(),L=on.map(peerLine).map(x=>x[0]);
     const col=!n?'var(--dim)':L.includes('r')?'var(--red)':L.includes('a')?'var(--amb)':'var(--grn)';
     const lead=Math.round(Math.max(groupLead(),markLead()));
-    const sub=!n?'Add a phone to start':livePeers().length?`Marks fire ${lead} ms after you tap`:'Waiting for an answer';
+    const sub=!n?(LN?(role==='master'?'Other phones join with the code below':role?'Searching':'Open or join a link'):'Add a phone to start'):livePeers().length?`Marks fire ${lead} ms after you tap`:'Waiting for an answer';
     sc.style.paddingBottom='28px';
-    sc.innerHTML=`<div class="sy-st" id="lkBlk"><div class="sy-hd"><span style="color:${col};display:inline-flex">${IC('link')}</span><div class="sy-t"><div class="sy-t1"><b>${n?n+' phone'+(n===1?'':'s')+' linked':'Not linked'}</b></div><div class="dim" style="margin-top:3px">${sub}</div></div><span class="sy-chv ${lkDet?'open':''}">${IC('more')}</span></div><div class="sy-det ${lkDet?'on':''}"><div class="sy-in dim" style="line-height:1.55">Every phone flashes at its own timecode, so a slow message does not matter.<br>Each camera needs its own TC device on the same jam, and each phone must be calibrated.<br>Network ${net.n}, ${Math.round(net.base)} ms typical.</div></div></div>
+    sc.innerHTML=`<div class="sy-st" id="lkBlk"><div class="sy-hd"><span style="color:${col};display:inline-flex">${IC('link')}</span><div class="sy-t"><div class="sy-t1"><b>${LN&&role?(n?(role==='master'?'Master, ':'Joined, ')+n+' phone'+(n===1?'':'s')+' linked':role==='master'?'Master, waiting for phones':'Joined, looking for the master'):n?n+' phone'+(n===1?'':'s')+' linked':'Not linked'}</b></div><div class="dim" style="margin-top:3px">${sub}</div></div><span class="sy-chv ${lkDet?'open':''}">${IC('more')}</span></div><div class="sy-det ${lkDet?'on':''}"><div class="sy-in dim" style="line-height:1.55">Every phone flashes at its own timecode, so a slow message does not matter.<br>Each camera needs its own TC device on the same jam, and each phone must be calibrated.${LN?'<br>Phones link over Bluetooth, no network needed.':`<br>Network ${net.n}, ${Math.round(net.base)} ms typical.`}</div></div></div>
     ${sl?`<div class="sy-st amb" style="cursor:default"><div class="n" style="font-weight:700">${escH(sl.p.name)} slows everyone down</div><div class="s dim" style="margin-top:3px">Its link needs ${sl.ms} ms, the others about ${sl.other} ms.</div><div class="dk" style="margin-top:10px"><button class="dbtn warn" id="lkDrop">Disconnect ${escH(sl.p.name)}</button></div></div>`:''}
-    <h3>PHONES</h3><div class="grp"><div class="row"><div><div class="n">${LN?(role==='master'?'Link code '+settings.groupCode:'Joined a link'):'Phones'}</div><div class="s">${LN?(role==='master'?'Other phones join with this code':'The master decides who can mark'):(n?n+' linked':'No phone linked')}</div></div><button class="pill" id="lkAdd">${LN?(role==='master'?'Close':'Leave'):'Add'}</button></div>
+    ${LN&&role==='master'?`<div class="grp"><div class="row" style="flex-direction:column;justify-content:center;padding:18px"><div class="s">Link code</div><div style="font-size:44px;font-weight:800;letter-spacing:.2em;margin-right:-.2em;font-family:var(--mono)">${settings.groupCode}</div></div></div>`:''}
+    <h3>PHONES</h3><div class="grp"><div class="row"><div><div class="n">${LN?(role==='master'?'Link open':'Joined a link'):'Phones'}</div><div class="s">${LN?(role==='master'?'Other phones join with this code':markAllowed()?'The master allows marking from this phone':'The master does not allow marking from this phone'):(n?n+' linked':'No phone linked')}</div></div><button class="pill" id="lkAdd">${LN?(role==='master'?'Close':'Leave'):'Add'}</button></div>
     ${on.map(p=>{const [c,t]=peerLine(p);return `<div class="row subr"><div><div class="n">${escH(p.name)}</div><div class="s ${c==='g'?'':'w'}" style="${c==='g'?'color:var(--grn)':c==='r'?'color:var(--red)':''}">${escH(t)}</div></div><button class="xbtn" data-x="${p.id}" aria-label="Disconnect">${IC('x')}</button></div>`;}).join('')}</div>
     ${(LN?role==='master':n)?`<div class="grp" style="margin-top:10px"><div class="row"><div><div class="n">Any phone can mark</div><div class="s">Its mark flashes this phone too</div></div><button class="tg ${settings.linkAny?'on':''}" id="lkAny"></button></div></div>`:''}`;
     dk.innerHTML='';dk.style.display='none';
