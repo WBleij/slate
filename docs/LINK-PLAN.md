@@ -38,3 +38,7 @@ Existing: `peers`, `setPeer`, rtt/latency, `groupLead`, Link menu, BLE scan code
 Built: Java link scan + advertise (manufacturer id 0xFFFF, a test id; get a real one before release), BLUETOOTH_ADVERTISE, JS messages (hello, mark with frame number, heard), group code filter, dedupe, mark at frame T, "heard X of Y", signal in the Link list. Browser keeps the simulation; the app (SlateNative.linkStart) uses real phones. Two-page simulated test with 30% loss passes.
 Skipped: scene/shot/take in the mark message (receiver uses its own slate), phone-clock marks (need same TC), encryption, Hello name editing, advertiser limits (some phones allow one advert at a time, so mark replaces hello for ~1.3 s).
 Unchecked: Java never compiled here, real range, real delay (lead is assumed 250 ms), phones that cannot advertise.
+
+
+## Phase 1b (built)
+Lead 500 ms for real links (setPeer no longer resets it to 195 ms). Per-phone OK/LATE ms in the marks list. Master opens a link (random code, kept), slaves join once (auto-reconnect). Any-phone-can-mark is master-only, slave MARK greyed + toast. Hello flags: 1 master, 2 calibrated, 4 any can mark. Not done: the code is visible in adverts (not a secret); calibration shows yes/no, not 'X ms late'; X-removal block resets on restart.

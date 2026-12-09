@@ -1437,6 +1437,7 @@ function markWithLtc(source){
 }
 const MANUAL=['button','key','volume','action','panel','hold'];
 function doMark(ev,source){
+  if(!markAllowed()){showToast('The master decides who can mark.');return;}
   if(voiceBusy){if(MANUAL.includes(source)){try{speechSynthesis.cancel();}catch(e){}try{window.SlateNative&&SlateNative.speakStop&&SlateNative.speakStop();}catch(e){}if(voiceDone)voiceDone();}return;}
   const blocked=markLocked||pat.on||pendingMark||(now()-lastMarkT<350);
   if(!MANUAL.includes(source)||blocked||slate.mos||(!voiceOn()&&!settings.ltcBurst))return doMarkNow(ev,source);
@@ -2265,6 +2266,7 @@ function rowHtml(m,i,anim){
   else if(m.e===null)x='<span class="r">no lock</span>';
   else if(m.q!=='green')x=`<span class="w">±${fmtE(m.e)} ms</span>`;
   else if(!m.cal)x='<span class="nc">not calibrated</span>';
+  if(m.links&&m.links.length)x+=m.links.map(l=>`<span class="lkc ${l.status==='OK'?'g':l.status==='LATE'||l.status==='OFF'?'w':'r'}">${escH(l.id)} ${l.status==='LATE'?'late '+l.late+' ms':l.status==='OK'?'OK':escH(l.status)}</span>`).join(' ');
   return `<div class="mr${anim&&i<9?' in':''}" data-mid="${m.n}" style="--qc:${qc};--i:${i}"><span class="mn">#${m.n}</span><div class="mb"><div class="m1">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="m2"><span class="tc">${mtc(m)}</span>${x}${tg?`<span class="mtg">${tg}</span>`:''}${m.note?`<span class="nt2">${IC('note')}${escH(m.note)}</span>`:''}</div></div></div>`;
 }
 /* bin: a short tap calls onTap, holding ~0.9 s (it fills up) deletes */
@@ -2646,7 +2648,11 @@ const sameCode=p=>p.code===settings.groupCode;
 /* ---------- real link over Bluetooth adverts (Android app only; the browser keeps the simulation) ---------- */
 const LN=!!(window.SlateNative&&SlateNative.linkStart);
 if(LN)peers.length=0;
-const LK={on:false,err:'',seq:0,busy:0,seen:new Map(),sent:null};
+const LK={on:false,err:'',seq:0,busy:0,seen:new Map(),sent:null,found:new Map()};
+const masterPeer=()=>peers.find(p=>p.master);
+/* may this phone's MARK start a mark? a slave only when the master allows it (or the master is gone) */
+const markAllowed=()=>{if(!LN||settings.linkRole!=='slave')return true;const m=masterPeer();return !m||m.state==='lost'||m.any;};
+const anyNow=()=>settings.linkRole==='master'?settings.linkAny:!!(masterPeer()||{}).any;
 if(!settings.linkId)settings.linkId=1+Math.floor(Math.random()*65533);
 const hx=(v,n)=>(v>>>0).toString(16).padStart(n*2,'0');
 const hAsc=(t,n)=>{let o='';for(let i=0;i<n;i++)o+=hx((t.charCodeAt(i)||32)&127,1);return o;};
@@ -2657,7 +2663,7 @@ function lkDec(h){
   const b=[];for(let i=0;i<h.length;i+=2)b.push(parseInt(h.substr(i,2),16));
   const u=(i,n)=>{let v=0;for(let k=0;k<n;k++)v=v*256+b[i+k];return v;};
   const m={type:b[0],code:String(u(1,2)).padStart(4,'0'),id:u(3,2),seq:u(5,2)};
-  if(m.type===1)m.name=String.fromCharCode(...b.slice(7,15)).trim();
+  if(m.type===1){m.name=String.fromCharCode(...b.slice(7,15)).trim();m.fl=b[15]||0;}
   else if(m.type===2){if(b.length<13)return null;m.frame=u(7,4);m.rate=u(11,2);}
   else if(m.type===3){if(b.length<12)return null;m.tid=u(7,2);m.tseq=u(9,2);m.late=b[11];}
   else return null;
@@ -2666,13 +2672,19 @@ function lkDec(h){
 function lkSend(hex,ms){LK.busy=Math.max(LK.busy,now()+(ms>2000?0:ms+100));try{SlateNative.linkSend(hex,ms);}catch(e){LK.err='fail';}}
 function lkOn(){if(!LN||LK.on)return;LK.on=true;try{SlateNative.linkStart();}catch(e){LK.err='fail';}}
 window.__linkErr=e=>{LK.err=e;};
-setInterval(()=>{if(LK.on&&now()>LK.busy)lkSend(lkEnc(1,hAsc(('Cam '+slate.cam).toUpperCase(),8)),2200);},2000);
+// hello flags: 1 master, 2 calibrated, 4 any phone can mark
+setInterval(()=>{if(LK.on&&now()>LK.busy)lkSend(lkEnc(1,hAsc(('Cam '+slate.cam).toUpperCase(),8)+hx((settings.linkRole==='master'?1:0)|(calState()==='ok'?2:0)|(settings.linkRole==='master'&&settings.linkAny?4:0),1)),2200);},2000);
+if(LN&&settings.linkRole)lkOn();
+setInterval(()=>{const b=$('#markBtn');if(b)b.style.opacity=markAllowed()?'':'.4';},1000);
 window.__linkRx=(hex,rssi,age)=>{
   const tr=now()-age,m=lkDec(hex);
-  if(!m||m.code!==settings.groupCode||m.id===settings.linkId)return;
+  if(!m||m.id===settings.linkId)return;
+  if(m.type===1&&(m.fl&1)&&settings.linkRole!=='master')LK.found.set(m.id,{name:m.name,code:m.code,seen:tr});
+  if(m.code!==settings.groupCode)return;
   let p=peers.find(x=>x.rid===m.id);
-  if(!p){if(m.type!==1)return;p={id:hx(m.id&255,1).toUpperCase(),rid:m.id,real:true,name:m.name||'Phone',model:'Phone',code:m.code,on:false,dispLat:60,cal:true,resid:3,clk:0,tcOff:0,extra:0,rtt:[],lat95:250,state:'off',seen:tr,sent:0,got:0};peers.push(p);}
+  if(!p){if(m.type!==1)return;p={id:hx(m.id&255,1).toUpperCase(),rid:m.id,real:true,name:m.name||'Phone',model:'Phone',code:m.code,on:false,dispLat:60,cal:true,resid:3,clk:0,tcOff:0,extra:0,rtt:[],lat95:455,state:'off',seen:tr,sent:0,got:0};peers.push(p);}
   p.seen=tr;p.rssi=rssi;
+  if(m.type===1){p.master=!!(m.fl&1);p.any=!!(m.fl&4);p.cal=!!(m.fl&2);if(!p.on&&!p.blocked&&settings.linkRole)setPeer(p,true);}
   if(m.type===1){if(m.name)p.name=m.name;return;}
   const key=m.id+'/'+m.seq;if(LK.seen.has(key))return; // the same message arrives many times
   LK.seen.set(key,tr);for(const [k,v] of LK.seen)if(tr-v>10000)LK.seen.delete(k);
@@ -2682,7 +2694,7 @@ window.__linkRx=(hex,rssi,age)=>{
     const res=sd.pm.links.find(x=>x.rid===p.rid);if(res&&res.status==='SENT'){res.status=m.late>3?'LATE':'OK';res.late=m.late;p.got++;try{updateLastMark();}catch(e){}}
     return;
   }
-  if(!settings.linkAny||markLocked||pat.on||pendingMark)return;
+  if(!(p.master||anyNow())||markLocked||pat.on||pendingMark)return;
   const r=src.cfg.rate;
   if(Math.abs(m.rate-r*100)>2||!est.locked||usePhone()){showToast(p.name+' pressed MARK, but its frame rate or clock differs. Ignored.');return;}
   const tn=now();let tF=tn+(m.frame-dispPos(tn))*1000/r,late=0;
@@ -2783,6 +2795,7 @@ let lkPick=false,lkDet=false;
 function peerLine(p){
   if(p.state==='lost')return ['r','No answer'];
   if(p.state==='tc')return ['r','TC '+(p.tcDelta>0?'+':'')+Math.round(p.tcDelta)+' frames off. Re-jam its TC device.'];
+  if(p.real&&!p.cal)return ['a','Not calibrated, its flash may be late'];
   if(p.real)return [p.rssi<-85?'a':'g',(p.rssi>-70?'Strong':p.rssi>-85?'Good':'Weak')+' signal, heard '+p.got+' of '+p.sent+' marks'];
   if(!p.cal)return ['a','Not calibrated, flash about '+p.dispLat+' ms late'];
   if(p.lat95!==null&&p.lat95+45>500)return ['a','Link too slow, its flash will be late'];
@@ -2793,7 +2806,26 @@ function openLink(){
     if(curSheet!=='link')return;
     if(document.activeElement&&document.activeElement.id==='lkCode')return;
     const sc=$('#syScroll',shBody),dk=$('#syDock',shBody);if(!sc)return;guardH(sc);guardH(dk);
-    $('#shTitle').textContent=lkPick?'Add a phone':'Link phones';
+    $('#shTitle').textContent=lkPick?(LN?'Join a link':'Add a phone'):'Link phones';
+    const role=settings.linkRole;
+    if(LN&&(lkPick||!role)){
+      sc.style.paddingBottom='';
+      if(!lkPick){
+        sc.innerHTML=`<div class="grp"><div class="row"><div><div class="n">Open a link</div><div class="s">This phone becomes the master</div></div><button class="pill" id="lkOpen">Open</button></div><div class="row"><div><div class="n">Join a link</div><div class="s">Enter the code of the master</div></div><button class="pill" id="lkJoin">Join</button></div></div>`;
+        dk.innerHTML='';dk.style.display='none';
+        $('#lkOpen',sc).onclick=()=>{settings.groupCode=String(1000+Math.floor(Math.random()*9000));settings.linkRole='master';peers.length=0;persist();lkOn();draw();uiTick();};
+        $('#lkJoin',sc).onclick=()=>{lkPick=true;draw();};
+        return;
+      }
+      const ms=[...LK.found].filter(([,f])=>now()-f.seen<6000);
+      sc.innerHTML=`<div class="grp"><div class="row"><div><div class="n">Link code</div><div class="s">Shown on the master</div></div><input id="lkCode" inputmode="numeric" maxlength="4" value="" style="width:78px;text-align:center;background:#0a0b0d;border:1px solid #2d3038;color:#fff;border-radius:10px;padding:9px;font-size:17px;font-weight:700"></div></div>
+      <h3>MASTERS NEARBY</h3><div class="grp">${ms.map(([id,f])=>`<div class="row"><div><div class="n">${escH(f.name)}</div></div><button class="pill" data-m="${id}">Join</button></div>`).join('')}${ms.length?'':'<div class="row"><div class="s">'+(LK.err==='ask'?'Allow Bluetooth in the pop-up':LK.err==='off'?'Bluetooth is off':LK.err==='perm'?'Bluetooth permission was denied':LK.err?'Bluetooth problem':'Looking for a master')+'</div></div>'}</div>`;
+      dk.style.display='';dk.innerHTML='<div class="dk"><button class="dbtn dsh" id="lkDone">Done</button></div>';
+      $('#lkDone',dk).onclick=()=>{lkPick=false;draw();};
+      const lc=$('#lkCode',sc);lc.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')lc.blur();};
+      $$('[data-m]',sc).forEach(b=>b.onclick=()=>{const f=LK.found.get(+b.dataset.m);if(lc.value.trim()!==f.code){showToast('Wrong code. Look at the master.');return;}settings.groupCode=f.code;settings.linkRole='slave';settings.linkMaster=+b.dataset.m;peers.length=0;lkPick=false;persist();lkOn();draw();uiTick();});
+      return;
+    }
     if(lkPick){
       const free=peers.filter(p=>!p.on&&sameCode(p)&&(!p.real||now()-p.seen<6000));
       sc.style.paddingBottom='';
@@ -2813,13 +2845,13 @@ function openLink(){
     sc.style.paddingBottom='28px';
     sc.innerHTML=`<div class="sy-st" id="lkBlk"><div class="sy-hd"><span style="color:${col};display:inline-flex">${IC('link')}</span><div class="sy-t"><div class="sy-t1"><b>${n?n+' phone'+(n===1?'':'s')+' linked':'Not linked'}</b></div><div class="dim" style="margin-top:3px">${sub}</div></div><span class="sy-chv ${lkDet?'open':''}">${IC('more')}</span></div><div class="sy-det ${lkDet?'on':''}"><div class="sy-in dim" style="line-height:1.55">Every phone flashes at its own timecode, so a slow message does not matter.<br>Each camera needs its own TC device on the same jam, and each phone must be calibrated.<br>Network ${net.n}, ${Math.round(net.base)} ms typical.</div></div></div>
     ${sl?`<div class="sy-st amb" style="cursor:default"><div class="n" style="font-weight:700">${escH(sl.p.name)} slows everyone down</div><div class="s dim" style="margin-top:3px">Its link needs ${sl.ms} ms, the others about ${sl.other} ms.</div><div class="dk" style="margin-top:10px"><button class="dbtn warn" id="lkDrop">Disconnect ${escH(sl.p.name)}</button></div></div>`:''}
-    <h3>PHONES</h3><div class="grp"><div class="row"><div><div class="n">Phones</div><div class="s">${n?n+' linked':'No phone linked'}</div></div><button class="pill" id="lkAdd">Add</button></div>
+    <h3>PHONES</h3><div class="grp"><div class="row"><div><div class="n">${LN?(role==='master'?'Link code '+settings.groupCode:'Joined a link'):'Phones'}</div><div class="s">${LN?(role==='master'?'Other phones join with this code':'The master decides who can mark'):(n?n+' linked':'No phone linked')}</div></div><button class="pill" id="lkAdd">${LN?(role==='master'?'Close':'Leave'):'Add'}</button></div>
     ${on.map(p=>{const [c,t]=peerLine(p);return `<div class="row subr"><div><div class="n">${escH(p.name)}</div><div class="s ${c==='g'?'':'w'}" style="${c==='g'?'color:var(--grn)':c==='r'?'color:var(--red)':''}">${escH(t)}</div></div><button class="xbtn" data-x="${p.id}" aria-label="Disconnect">${IC('x')}</button></div>`;}).join('')}</div>
-    ${n?`<div class="grp" style="margin-top:10px"><div class="row"><div><div class="n">Any phone can mark</div><div class="s">Its mark flashes this phone too</div></div><button class="tg ${settings.linkAny?'on':''}" id="lkAny"></button></div></div>`:''}`;
+    ${(LN?role==='master':n)?`<div class="grp" style="margin-top:10px"><div class="row"><div><div class="n">Any phone can mark</div><div class="s">Its mark flashes this phone too</div></div><button class="tg ${settings.linkAny?'on':''}" id="lkAny"></button></div></div>`:''}`;
     dk.innerHTML='';dk.style.display='none';
     $('#lkBlk',sc).onclick=()=>{lkDet=!lkDet;$('.sy-det',sc).classList.toggle('on',lkDet);$('.sy-chv',sc).classList.toggle('open',lkDet);};
-    $('#lkAdd',sc).onclick=()=>{lkPick=true;draw();};
-    $$('[data-x]',sc).forEach(b=>b.onclick=()=>{setPeer(peers.find(x=>x.id===b.dataset.x),false);draw();});
+    $('#lkAdd',sc).onclick=()=>{if(LN){settings.linkRole='';settings.linkMaster=0;peers.forEach(p=>setPeer(p,false));peers.length=0;LK.found.clear();persist();draw();uiTick();return;}lkPick=true;draw();};
+    $$('[data-x]',sc).forEach(b=>b.onclick=()=>{const p=peers.find(x=>x.id===b.dataset.x);if(LN)p.blocked=true;setPeer(p,false);draw();});
     const la=$('#lkAny',sc);if(la)la.onclick=()=>{settings.linkAny=!settings.linkAny;persist();draw();};
     const ld=$('#lkDrop',sc);if(ld)ld.onclick=()=>{setPeer(sl.p,false);draw();};
   };
@@ -2850,7 +2882,7 @@ drawPeerCtl();
 $('#bLink').onclick=openLink;
 
 function voiceSync(){let n=0;peers.forEach(p=>{p.voice=!!(p.on&&settings.voiceSlate&&!p.voiceOff);if(p.voice)n++;});if(peers.some(p=>p.on))showToast('Voice slate '+(settings.voiceSlate?'on':'off')+(settings.voiceSlate?', '+n+' linked phone'+(n===1?'':'s')+' follow':' on all linked phones'));}
-function setPeer(p,on){p.on=on;p.voice=!!(on&&settings.voiceSlate&&!p.voiceOff);if(on){p.rtt=[];p.lat95=null;p.state='ok';p.seen=now();p.tcDelta=0;}else p.state='off';uiTick();}
+function setPeer(p,on){p.on=on;p.voice=!!(on&&settings.voiceSlate&&!p.voiceOff);if(on){p.rtt=[];p.lat95=p.real?455:null;p.state='ok';p.seen=now();p.tcDelta=0;}else p.state='off';uiTick();}
 const minis=$('#minis');
 minis.innerHTML=peers.map(p=>`<div class="mp off" data-peer="${p.id}"><div class="mpc">⇄ ${p.name}, tap to link</div><div class="mpb"><div class="mpf"><div class="mpfl"></div><div class="mph"><span>${p.name.toUpperCase()}</span><span class="mpq"></span></div><div class="mptc">--:--:--:--</div><div class="mpst"></div><div class="mplm">LAST MARK<b>--:--:--:--</b><span></span></div><div class="mpbtn">MARK</div></div><div class="mpn">${p.model}</div></div></div>`).join('');
 $$('.mp',minis).forEach(el=>el.onclick=()=>{const p=peers.find(x=>x.id===el.dataset.peer);if(!sameCode(p)){showToast(p.name+' uses another group code ('+p.code+').');return;}setPeer(p,!p.on);});
