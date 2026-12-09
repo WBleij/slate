@@ -61,7 +61,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill.ok i{background:var(--grn)}.pill.warn i{background:var(--amb)}.pill.bad i{background:var(--red)}
 .pill.off{opacity:.45}.pill em{font-style:normal;color:var(--dim);font-weight:700}
 
-.tcbar{position:relative;z-index:30;flex:none;background:#000;border:1px solid #23252b;border-radius:22px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;overflow:hidden}
+.tcbar{position:relative;z-index:30;flex:none;background:#000;border:1px solid transparent;border-radius:22px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;overflow:hidden}
 .rowA{display:flex;align-items:center;justify-content:center;gap:4px;height:87px}
 .rowB{display:flex;align-items:center;width:100%;padding:0 10px;height:136px}
 .rowB .l,.rowB .r{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -333,6 +333,7 @@ body.phoneclk #units{opacity:.3}
 .tcbar.phoneclk{border-color:rgba(255,159,10,.5)}
 .tcbar.phoneclk .pcnote{display:flex}
 .tcbar.hid .pcnote{top:0;bottom:0}
+.app.camview .tcbar.hid{display:none}
 .tcbar.hid .rowA{visibility:hidden}
 .tcbar.phoneclk .fz{z-index:6}
 .pctag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.08em;color:var(--amb);background:rgba(255,159,10,.16);border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
