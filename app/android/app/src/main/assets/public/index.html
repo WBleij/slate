@@ -1054,11 +1054,14 @@ const flashMs=()=>Math.ceil(3000/src.cfg.nom);// 3 frames so the camera catches 
 const holdOn=()=>settings.holdMark;const events=[];let lastAct=0;let repFmt='csv';let pendingMark=null,holdT=0,chk=null;
 const profiles={};
 const LS='slate.proto.v2';
-function persist(force){try{profiles[slate.cam]={advMs:settings.advMs,calibrated:settings.calibrated,calSig:settings.calSig};const st={...settings};delete st.night;delete st.sun;delete st.idleS;localStorage.setItem(LS,JSON.stringify({settings:st,slate,profiles}));}catch(e){}try{const mk=marks.length+'|'+marks.map(m=>m.n+m.flag+m.note).join('');if(force||mk!==persist.mk){persist.mk=mk;localStorage.setItem(LS+'.marks',JSON.stringify(marks.slice(-300)));}}catch(e){}}
+function persist(force){try{profiles[slate.cam]={advMs:settings.advMs,calibrated:settings.calibrated,calSig:settings.calSig};const st={...settings};delete st.night;delete st.sun;delete st.idleS;localStorage.setItem(LS,JSON.stringify({settings:st,slate,profiles}));}catch(e){}try{const mk=marks.length+'|'+marks.map(m=>m.n+m.flag+m.note+(m.links||[]).map(l=>l.status).join('')).join('');if(force||mk!==persist.mk){persist.mk=mk;
+    try{localStorage.setItem(LS+'.marks',JSON.stringify(marks));}catch(e){ // storage full: keep the newest 300 and tell the user once
+      try{localStorage.setItem(LS+'.marks',JSON.stringify(marks.slice(-300)));}catch(e2){}
+      if(!persist.warned){persist.warned=1;try{showToast('⚠ Phone storage is full. Export the marks now.');}catch(e3){}}}}}catch(e){}}
 function restore(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(!j)return;Object.assign(settings,j.settings||{});settings.night=false;settings.sun=false;settings.idleS=0;if(!['dbl','hi','tone','pop'].includes(settings.markSound))settings.markSound='dbl';Object.assign(slate,j.slate||{});Object.assign(profiles,j.profiles||{});}catch(e){}}
 restore();
 let restoredMarks=0;
-try{const mj=JSON.parse(localStorage.getItem(LS+'.marks')||'[]');if(Array.isArray(mj))mj.forEach(m=>{if(m&&typeof m==='object'){m.wall=new Date(m.wall);marks.push(m);markSeq=Math.max(markSeq,m.n||0);}});restoredMarks=marks.length;}catch(e){}
+try{const mj=JSON.parse(localStorage.getItem(LS+'.marks')||'[]');if(Array.isArray(mj))mj.forEach(m=>{if(m&&typeof m==='object'){m.wall=new Date(m.wall);(m.links||[]).forEach(l=>{if(l.status==='SENT')l.status='LOST';});marks.push(m);markSeq=Math.max(markSeq,m.n||0);}});restoredMarks=marks.length;}catch(e){}
 {const _p=marks.push;marks.push=function(...a){const r=_p.apply(this,a);clearTimeout(persist.t);persist.t=setTimeout(()=>{try{persist();}catch(e){}},800);return r;};}
 setTimeout(()=>{try{if(restoredMarks){showToast(restoredMarks+' mark'+(restoredMarks===1?'':'s')+' restored from before');updateLastMark();}}catch(e){}},900);
 let toastT=0;
@@ -2666,7 +2669,7 @@ const LN=!!(window.SlateNative&&SlateNative.linkStart);
 if(LN)peers.length=0;
 const LK={on:false,err:'',seq:0,busy:0,seen:new Map(),sent:null,found:new Map()};
 const myName=()=>(settings.linkName||('Slate '+slate.cam)).slice(0,8);
-const masterPeer=()=>peers.find(p=>p.master);
+const masterPeer=()=>peers.find(p=>p.master&&p.on);
 /* may this phone's MARK start a mark? a slave only when the master allows it (or the master is gone) */
 const markAllowed=()=>{if(!LN||settings.linkRole!=='slave')return true;const m=masterPeer();return !m||m.state==='lost'||m.any;};
 const anyNow=()=>settings.linkRole==='master'?settings.linkAny:!!(masterPeer()||{}).any;
@@ -2718,7 +2721,7 @@ window.__linkRx=(hex,rssi,age,via)=>{ // via 1 = Wi-Fi, else Bluetooth
   let p=peers.find(x=>x.rid===m.id);
   if(!p){if(m.type!==1)return;p={id:hx(m.id&255,1).toUpperCase(),rid:m.id,real:true,name:m.name||'Phone',model:'Phone',code:m.code,on:false,dispLat:60,cal:true,resid:3,clk:0,tcOff:0,extra:0,rtt:[],lat95:455,state:'off',seen:tr,sent:0,got:0};peers.push(p);}
   p.seen=tr;if(via)p.wifiAt=tr;else{p.rssi=rssi;p.btAt=tr;}if(m.type===1&&m.name){p.name=m.name;const dup=q=>q.name===myName()||peers.some(o=>o!==q&&o.name===q.name);peers.forEach(q=>{if(q.real)q.short=dup(q)?q.name+' '+hx(q.rid&255,1).toUpperCase():q.name;});}
-  if(m.type===1){p.master=!!(m.fl&1);p.any=!!(m.fl&4);p.cal=!!(m.fl&2);if(!p.on&&!p.blocked&&settings.linkRole)setPeer(p,true);}
+  if(m.type===1){p.master=!!(m.fl&1);p.any=!!(m.fl&4);p.cal=!!(m.fl&2);if(!p.on&&!p.blocked&&settings.linkRole&&!((m.fl&1)&&!(settings.linkRole==='slave'&&m.id===settings.linkMaster)))setPeer(p,true);} // a slave follows only the master it joined, a master never links another master
   if(m.type===1){if(m.name)p.name=m.name;return;}
   const key=m.id+'/'+m.seq;if(LK.seen.has(key))return; // the same message arrives many times
   LK.seen.set(key,tr);for(const [k,v] of LK.seen)if(tr-v>10000)LK.seen.delete(k);

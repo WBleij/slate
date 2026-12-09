@@ -1,0 +1,14 @@
+const pup=require('puppeteer-core');const sl=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await pup.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage();await p.setViewport({width:412,height:880,isMobile:true,hasTouch:true});
+const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.evaluateOnNewDocument(()=>{window.__v=40;window.SlateNative={mediaVol(){return window.__v;},setMediaVol(v){window.__v=v;},setVol(){},speak(){}};});
+await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'?fake');await sl(2500);
+console.log('start beep',await p.evaluate(()=>__slate.settings.beep));
+await p.evaluate(()=>document.querySelector('#bSet').click());await sl(500);
+await p.evaluate(()=>{const r=[...document.querySelectorAll('.row')].find(x=>/Marking/.test(x.textContent));r&&r.click();});await sl(500);
+console.log('slider',await p.evaluate(()=>{const r=document.querySelector('[data-sl="beep"]');return r?r.value:'none';}),await p.evaluate(()=>document.querySelector('#volWarn')&&document.querySelector('#volWarn').textContent));
+await p.evaluate(()=>{const r=document.querySelector('[data-sl="beep"]');r.value=100;r.dispatchEvent(new Event('input'));});
+const pv=await p.evaluate(()=>window.__v);console.log(pv===100?'ok slider sets phone volume':'FAIL phone volume '+pv);if(pv!==100)process.exitCode=1;
+await p.evaluate(()=>{window.__v=15;});await sl(3000);
+const sb=await p.evaluate(()=>document.querySelector('[data-sl="beep"]').value);console.log(sb==='15'?'ok slider follows side buttons':'FAIL slider '+sb);if(sb!=='15')process.exitCode=1;
+console.log('errors',err);await b.close();})();
