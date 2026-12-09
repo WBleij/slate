@@ -1375,6 +1375,12 @@ function speakSlate(txt,done,onres){
   let fin=false,started=false,t1=0;
   const go=()=>{if(fin)return;fin=true;clearTimeout(t1);voiceDone=null;done();};
   voiceDone=go;
+  if(window.SlateNative&&SlateNative.speak){ // Android app: the phone's own speech engine
+    window.__ttsEv=ev=>{if(ev==='start'){started=true;if(onres)onres(true,'Speaking');}else if(ev==='done')go();else{if(!started){voiceFail();if(onres)onres(false,ev==='noengine'?'No speech engine on this phone':'The voice reported an error');}go();}};
+    t1=setTimeout(()=>{if(!started){voiceFail();if(onres)onres(false,'The voice did not start');go();}},2500);
+    try{SlateNative.speak(txt,({normal:1,fast:1.35,faster:1.7})[settings.voiceRate||'fast']||1.35);}catch(e){go();}
+    setTimeout(go,7000);return;
+  }
   if(!('speechSynthesis' in window)||(view!=='real'&&!demo.sound)){if(onres)onres(false,'No speech on this browser');setTimeout(go,view==='real'?0:450);return;}
   t1=setTimeout(()=>{if(!started){voiceFail();if(onres)onres(false,'The voice did not start');go();}},1500);
   try{
@@ -1422,7 +1428,7 @@ function markWithLtc(source){
 }
 const MANUAL=['button','key','volume','action','panel','hold'];
 function doMark(ev,source){
-  if(voiceBusy){if(MANUAL.includes(source)){try{speechSynthesis.cancel();}catch(e){}if(voiceDone)voiceDone();}return;}
+  if(voiceBusy){if(MANUAL.includes(source)){try{speechSynthesis.cancel();}catch(e){}try{window.SlateNative&&SlateNative.speakStop&&SlateNative.speakStop();}catch(e){}if(voiceDone)voiceDone();}return;}
   const blocked=markLocked||pat.on||pendingMark||(now()-lastMarkT<350);
   if(!MANUAL.includes(source)||blocked||slate.mos||(!voiceOn()&&!settings.ltcBurst))return doMarkNow(ev,source);
   const go=()=>{voiceBusy=false;if(settings.ltcBurst)markWithLtc(source);else doMarkNow({timeStamp:now()},source);};
@@ -1782,7 +1788,7 @@ function mountSettings(){
     const F=$('#flkWarn',shBody);if(F){const low=settings.night||(settings.brightMode==='custom'&&settings.bright<70)||(settings.brightMode==='system'&&demo.sysBri<70)||settings.idleS>0;slideTo(F,low,'flex',an);}
   };
   {const go=$('#flGo',shBody),sv=$('#flSave',shBody),r=$('#flRes',shBody);if(go){const ui=()=>{go.textContent=FL.on?'Stop':'Start';r.textContent=FL.on?'Recording… '+FL.rows.length+' lines. Close Settings and go film.':FL.rows.length?FL.rows.length+' lines kept. Tap Save to download the file.':'Records what the screen shows, so we can find the wrong frames.';};ui();go.onclick=()=>{if(FL.on)flStop();else flStart();ui();};sv.onclick=()=>{if(!FL.rows.length){r.textContent='Nothing recorded yet.';return;}r.textContent=flSave()?'Saved to Downloads ('+FL.rows.length+' lines).':'Could not save the file.';};}}
-  {const vt=$('#voiceTest',shBody);if(vt)vt.onclick=()=>{const r=$('#voiceTestRes',shBody);let n=0;try{n=(speechSynthesis.getVoices()||[]).length;}catch(e){}r.textContent='Voices found: '+n+'. Trying…';speakSlate('12 B, 3, 7',()=>{},(ok,msg)=>{r.textContent=(ok?'Heard it? Then it works. ':'No sound: ')+msg+', voices found: '+n+'.';});};}
+  {const vt=$('#voiceTest',shBody);if(vt)vt.onclick=()=>{const r=$('#voiceTestRes',shBody);let n=0;try{n=window.SlateNative&&SlateNative.ttsVoices?SlateNative.ttsVoices():(speechSynthesis.getVoices()||[]).length;}catch(e){}r.textContent='Voices found: '+n+'. Trying…';speakSlate('12 B, 3, 7',()=>{},(ok,msg)=>{r.textContent=(ok?'Heard it? Then it works. ':'No sound: ')+msg+', voices found: '+n+'.';});};}
   $$('[data-seg]',shBody).forEach(sg=>{
     const k=sg.dataset.seg;
     const sync=()=>$$('button',sg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(settings[k])));

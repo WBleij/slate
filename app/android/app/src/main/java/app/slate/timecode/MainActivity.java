@@ -34,9 +34,15 @@ import com.getcapacitor.BridgeActivity;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.util.Locale;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 
 public class MainActivity extends BridgeActivity {
     // the page tells us whether the volume buttons should mark (Settings > Volume buttons mark)
+    // Voice slate: a WebView has no speech voices of its own, so the phone's own text-to-speech speaks
+    private TextToSpeech tts;
+    private volatile boolean ttsReady = false;
     private volatile boolean volOn = true;
     private long lastVolPass = 0; // last time a volume button changed the real volume (its slider is then on screen)
 
@@ -155,7 +161,30 @@ public class MainActivity extends BridgeActivity {
             p.preferredDisplayModeId = best.getModeId();
             getWindow().setAttributes(p);
         } catch (Exception ignored) { }
+        try {
+            tts = new TextToSpeech(this, st -> {
+                ttsReady = st == TextToSpeech.SUCCESS;
+                if (!ttsReady) return;
+                try { tts.setLanguage(Locale.US); } catch (Exception ignored) { }
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String id) { js("window.__ttsEv&&window.__ttsEv('start')"); }
+                    @Override public void onDone(String id) { js("window.__ttsEv&&window.__ttsEv('done')"); }
+                    @Override public void onError(String id) { js("window.__ttsEv&&window.__ttsEv('error')"); }
+                });
+            });
+        } catch (Exception ignored) { }
         getBridge().getWebView().addJavascriptInterface(new Object() {
+            @JavascriptInterface public void speak(String text, float rate) {
+                runOnUiThread(() -> {
+                    if (tts == null || !ttsReady) { js("window.__ttsEv&&window.__ttsEv('noengine')"); return; }
+                    try {
+                        tts.setSpeechRate(rate);
+                        if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "slate") != TextToSpeech.SUCCESS) js("window.__ttsEv&&window.__ttsEv('error')");
+                    } catch (Exception e) { js("window.__ttsEv&&window.__ttsEv('error')"); }
+                });
+            }
+            @JavascriptInterface public void speakStop() { runOnUiThread(() -> { try { if (tts != null) tts.stop(); } catch (Exception ignored) { } }); }
+            @JavascriptInterface public int ttsVoices() { try { return ttsReady ? tts.getVoices().size() : -1; } catch (Exception e) { return -1; } }
             @JavascriptInterface public void bleStart() { runOnUiThread(() -> bleBegin()); }
             @JavascriptInterface public void bleStop() { runOnUiThread(() -> bleEnd()); }
             @JavascriptInterface public String audioInputs() { // which microphones Android sees (for the cable)
