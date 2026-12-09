@@ -1,6 +1,6 @@
 # Link plan (phones talking to each other)
 
-Status: Phase 1 built (see bottom), not tested on real phones yet.
+Status: Phase 1 works on real phones (tested by the owner). Phase 2 is next.
 
 ## Decisions
 - Transport: Bluetooth Low Energy broadcast ("adverts"), no pairing, no internet. Messages repeated about 10 times, receivers de-duplicate.
@@ -18,7 +18,7 @@ Status: Phase 1 built (see bottom), not tested on real phones yet.
 4. Heard: slave confirms mark number. Master shows "11 of 12".
 
 ## Phases
-1. **Phase 1 (A), BUILT, not yet tested on real phones:** Java send + listen with precise receive timestamps; BLE_ADVERTISE permission; group code pairing; mark at timecode T; "heard by"; Link list with signal and heard/missed.
+1. **Phase 1 (A), DONE, works on real phones:** Java send + listen with precise receive timestamps; BLE_ADVERTISE permission; group code pairing; mark at timecode T; "heard by"; Link list with signal and heard/missed.
 2. **Phase 2 (B):** timecode beacons, virtual clock, error shown on home and in marks, hold-over with "derived, X s ago", amber after 1-2 min.
 3. **Phase 3:** LE Coded PHY long range where both phones support it (show "Long range on/Standard range"); only if tests need it, a second transport (hotspot Wi-Fi or LoRa).
 
