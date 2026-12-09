@@ -1,8 +1,7 @@
 # Release prep (draft, to check by the owner)
 
 ## Before every build
-1. Bump `APP_BUILD` in index.html (visible at the bottom of More) and `versionName` / `versionCode` in `app/android/app/build.gradle` (APP_VER must equal versionName).
-2. Copy index.html to `app/www/index.html` and `app/android/app/src/main/assets/public/index.html` (or `npm run sync` in `app/`).
+1. Run `./sync.sh`: it stamps APP_BUILD (bottom of More) and copies index.html to both app folders. Bump `versionName` / `versionCode` in `app/android/app/build.gradle` by hand (APP_VER must equal versionName).
 3. `git pull`, Run on two phones: Link (Bluetooth and Wi-Fi), derived clock (one phone without a lock), mark list, volume slider.
 4. Check the About page: version, build, privacy link, feedback mail.
 
