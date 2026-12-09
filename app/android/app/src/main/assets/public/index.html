@@ -1495,6 +1495,8 @@ function fireMark(t){
   const n=++markSeq;
   marks.push({n,clk:ph?'phone':'tc',flag:'',note:'',tc,frame,cfgKey:fpsKey(),fps:cfg.txt,scene:slate.scene,shot:slate.shot,take:slate.take,pu:slate.pu,mos:slate.mos,tail:slate.tail,wt:slate.wt,ins:slate.ins,plate:slate.plate,u2:slate.u2,ie:slate.ie,dn:slate.dn,date:dateStr(),roll:slate.roll,cam:slate.cam,q,e:est.locked?effE():null,units:est.agreeN+'/'+units.filter(actU).length,adv:settings.advMs,cal:settings.calibrated,src:pm.source,sd:!!pm.sd,der:!!est.derived,late:pm.late||0,links:pm.links||[],wall:new Date()});
   marquee();
+  if(pm.rep&&frame0!==null){const R=pm.rep,dm=Math.max(-3000,Math.min(3000,(dispPos(tU)-R.frame)*1000/R.r)),fr=Math.max(-100,Math.min(100,frame0-R.frame)),er=Math.min(255,Math.round(effE()*2)),fd=Math.min(255,Math.round(tU-pm.tFlash));
+    setTimeout(()=>{LK.hi=now()+700;lkSend(lkEnc(3,hx(R.id,2)+hx(R.seq,2)+hx(Math.min(255,pm.late||0),1)+hx((Math.round(dm*10)+65536)&65535,2)+hx(er,1)+hx(fd,1)+hx((fr+256)&255,1),1),600);},60+Math.random()*400);}
   const flashCam=t+truth.dispLat,audCam=pm.tAud+audTrue();
   const cf=Math.floor(truePos(flashCam)+truth.camOff);
   chk={phone:ph,flashTc:tcStr(fToTC(cf,cfg),cfg),skew:audCam-flashCam,logged:frame===null?null:frame-cf,loggedMs:est.locked?(dispPos(tU)-truePos(flashCam)-truth.camOff)*1000/cfg.rate:null,lead:pm.lead};
@@ -1782,7 +1784,7 @@ const stPages={
   ${R('Feedback','Write us an email',PB('abFb','Write'))}</div>
   <div id="verTap" style="text-align:center;color:var(--dim);font-size:12px;line-height:1.7;padding:22px 0 4px"><b style="color:var(--fg,#fff);font-weight:700">PandaSlate</b> <span style="opacity:.6">© 2026 Bleijenberg Sound</span><br><span style="opacity:.5">Version ${APP_VER}, build ${APP_BUILD}</span></div>`
 };
-const APP_BUILD='2026-12-09 15:04 UTC'; // bump on every release so the tester can see which build runs
+const APP_BUILD='2026-12-09 15:57 UTC'; // bump on every release so the tester can see which build runs
 const APP_VER='1.0'; // keep equal to versionName in app/android/app/build.gradle
 const openUrl=u=>{try{if(window.SlateNative&&SlateNative.openUrl)return SlateNative.openUrl(u);}catch(e){}window.open(u,'_blank');};
 const stCats=[['screen','scr','Display',()=>settings.night?'Night mode':settings.sun?'Daylight mode':settings.brightMode==='custom'?'Custom '+settings.bright+'%':settings.brightMode==='system'?'System brightness':'Brightness max'],
@@ -2251,7 +2253,7 @@ function drawCal(){
 function csvText(list=marks){
   const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const head='n,timecode,time_source,phone_time,fps,scene,shot,take,pickup,mos,tail_slate,extra_tags,int_ext,day_night,roll,camera,flag,note,sync,error_ms,units_agreeing,display_offset_ms,calibrated,linked_phones,shoot_date,wallclock';
-  return [head,...list.map(m=>[m.n,m.clk==='phone'?'':m.tc,m.clk==='phone'?'PHONE CLOCK (not timecode)':m.der?'DERIVED timecode (not frame-exact)':'timecode',m.clk==='phone'?m.tc:'',m.fps,m.scene,m.shot,m.take,m.pu?'yes':'',m.mos?'yes':'',m.tail?'TAIL':'HEAD',[m.wt&&'WT',m.ins&&'INS',m.plate&&'PLATE',m.u2&&'2U'].filter(Boolean).join(' '),m.ie||'',m.dn||'',m.roll,m.cam,m.flag||'',q(m.note||''),m.q,m.e===null?'':m.e.toFixed(1),m.units,m.adv,m.cal?'yes':'no',q((m.links||[]).map(x=>x.id+':'+x.status+(x.skew===null?'':' '+(x.skew>=0?'+':'')+Math.round(x.skew)+'ms')).join('; ')),m.date||'',m.wall.toISOString()].join(','))].join('\n');
+  return [head,...list.map(m=>[m.n,m.clk==='phone'?'':m.tc,m.clk==='phone'?'PHONE CLOCK (not timecode)':m.der?'DERIVED timecode (not frame-exact)':'timecode',m.clk==='phone'?m.tc:'',m.fps,m.scene,m.shot,m.take,m.pu?'yes':'',m.mos?'yes':'',m.tail?'TAIL':'HEAD',[m.wt&&'WT',m.ins&&'INS',m.plate&&'PLATE',m.u2&&'2U'].filter(Boolean).join(' '),m.ie||'',m.dn||'',m.roll,m.cam,m.flag||'',q(m.note||''),m.q,m.e===null?'':m.e.toFixed(1),m.units,m.adv,m.cal?'yes':'no',q((m.links||[]).map(x=>x.id+':'+x.status+(x.skew===null||x.skew===undefined?'':' '+(x.skew>=0?'+':'')+Math.round(x.skew)+'ms')+(x.dm===undefined?'':' diff '+sgr(x.dm)+'ms '+sgr(x.fr)+'fr clock_err '+x.er+'ms fire_delay '+x.fd+'ms')).join('; ')),m.date||'',m.wall.toISOString()].join(','))].join('\n');
 }
 function edlText(list=marks){
   const ms=list.filter(m=>m.frame!==null&&m.frame!==undefined);
@@ -2276,6 +2278,7 @@ let repSel=new Set(),repXp=false,repDel=false,selExit=null;
 const mtc=m=>m.clk==='phone'?m.tc.slice(0,8):m.tc;
 const mq=m=>m.q!=='green'?m.q:((m.clk==='phone'||!m.cal)?'amber':'green');
 const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const sgr=v=>(v>=0?'+':'')+(Math.round(v*10)/10);
 function rowHtml(m,i,anim){
   const qc={green:'var(--grn)',amber:'var(--amb)',red:'var(--red)'}[mq(m)],tg=tagTxt(m).trim();
   let x='';
@@ -2285,7 +2288,7 @@ function rowHtml(m,i,anim){
   else if(!m.cal)x='<span class="nc">not calibrated</span>';
   if(m.sd)x+='<span class="w">slate differs</span> ';
   if(m.src&&m.src.startsWith('link '))x+=`<span class="lkc ${m.late>3?'w':'g'}">from ${escH(m.src.slice(5))}${m.late>3?', late '+m.late+' ms':''}</span> `;
-  if(m.links&&m.links.length)x+=m.links.map(l=>`<span class="lkc ${l.status==='OK'?'g':l.status==='LATE'||l.status==='OFF'?'w':'r'}">${escH(l.id)} ${l.status==='LATE'?'late '+l.late+' ms':l.status==='OK'?'OK':escH(l.status)}</span>`).join(' ');
+  if(m.links&&m.links.length)x+=m.links.map(l=>`<span class="lkc ${l.status==='OK'&&!l.fr?'g':l.status==='LATE'||l.status==='OFF'||l.status==='OK'?'w':'r'}">${escH(l.id)} ${l.status==='LATE'?'late '+l.late+' ms':l.status==='OK'?'OK':escH(l.status)}${l.dm===undefined?'':' '+sgr(l.dm)+' ms'+(l.fr?', '+sgr(l.fr)+' fr':'')}</span>`).join(' ');
   return `<div class="mr${anim&&i<9?' in':''}" data-mid="${m.n}" style="--qc:${qc};--i:${i}"><span class="mn">#${m.n}</span><div class="mb"><div class="m1">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="m2"><span class="tc">${mtc(m)}</span>${x}${tg?`<span class="mtg">${tg}</span>`:''}${m.note?`<span class="nt2">${IC('note')}${escH(m.note)}</span>`:''}</div></div></div>`;
 }
 /* bin: a short tap calls onTap, holding ~0.9 s (it fills up) deletes */
@@ -2688,7 +2691,7 @@ function lkDec(h){
   else if(m.type===2){if(b.length<13)return null;m.frame=u(7,4);m.rate=u(11,2);}
   else if(m.type===5){if(b.length<17)return null;m.sc=String.fromCharCode(...b.slice(7,11)).trim();m.sh=String.fromCharCode(...b.slice(11,15)).trim();m.tk=u(15,2);}
   else if(m.type===4){if(b.length<15)return null;m.pos=u(7,4)+u(11,2)/65536;m.rate=u(13,2);}
-  else if(m.type===3){if(b.length<12)return null;m.tid=u(7,2);m.tseq=u(9,2);m.late=b[11];}
+  else if(m.type===3){if(b.length<12)return null;m.tid=u(7,2);m.tseq=u(9,2);m.late=b[11];if(b.length>=17){const d=u(12,2);m.dm=(d>32767?d-65536:d)/10;m.er=b[14]/2;m.fd=b[15];m.fr=b[16]>127?b[16]-256:b[16];}}
   else return null;
   return m;
 }
@@ -2744,7 +2747,7 @@ window.__linkRx=(hex,rssi,age,via)=>{ // via 1 = Wi-Fi, else Bluetooth
   if(m.type===5){if(p.master)LK.slate={sc:m.sc,sh:m.sh,tk:m.tk,at:tr};return;}
   if(m.type===3){
     const sd=LK.sent;if(m.tid!==settings.linkId||!sd||m.tseq!==sd.seq)return;
-    const res=sd.pm.links.find(x=>x.rid===p.rid);if(res&&res.status==='SENT'){res.status=m.late>3?'LATE':'OK';res.late=m.late;p.got++;try{updateLastMark();}catch(e){}}
+    const res=sd.pm.links.find(x=>x.rid===p.rid);if(res&&res.status==='SENT'){res.status=m.late>3?'LATE':'OK';res.late=m.late;if(m.dm!==undefined){res.dm=m.dm;res.fr=m.fr;res.er=m.er;res.fd=m.fd;}p.got++;try{updateLastMark();}catch(e){}}
     return;
   }
   if(!(p.master||anyNow())||markLocked||pat.on||pendingMark)return;
@@ -2758,7 +2761,7 @@ window.__linkRx=(hex,rssi,age,via)=>{ // via 1 = Wi-Fi, else Bluetooth
   {const ms=LK.slate;if(settings.linkRole==='slave'&&ms&&tn-ms.at<30000&&(String(slate.scene)!==ms.sc||String(slate.shot)!==ms.sh||+slate.take!==ms.tk)){pendingMark.sd=true;showToast('Slate differs. The master has '+ms.sc+' / '+ms.sh+' / T'+pad(ms.tk)+'.');}}
   beep(pendingMark.q,pendingMark.tAud);
   if(late>3)showToast(p.name+'’s mark arrived '+Math.round(late)+' ms late. The mark is logged at the real flash time.');
-  setTimeout(()=>{LK.hi=now()+700;lkSend(lkEnc(3,hx(m.id,2)+hx(m.seq,2)+hx(Math.min(255,Math.round(late)),1),1),600);},60+Math.random()*400);
+  pendingMark.rep={id:m.id,seq:m.seq,frame:m.frame,r}; // the answer goes out after our flash, so it can say what our screen showed
 };
 function lkSendMark(pm){
   const real=peers.filter(p=>p.on&&p.real);if(!real.length)return;
@@ -2770,7 +2773,7 @@ function lkSendMark(pm){
   if(!ok)return;
   const hex=lkEnc(2,hx(Math.floor(pm.P),4)+hx(Math.round(src.cfg.rate*100),2),1);
   LK.sent={seq:LK.seq&65535,pm};LK.hi=now()+1300;lkSend(hex,1200);
-  setTimeout(()=>pm.links.forEach(x=>{if(x.status==='SENT')x.status='LOST';}),2500);
+  setTimeout(()=>pm.links.forEach(x=>{if(x.status==='SENT')x.status='LOST';}),3500);
 }
 const peerAdv=p=>p.cal?p.dispLat+p.resid:0;
 const oneWay=p=>(net.base+p.extra+(p.slow||0))*(0.7+net.jit*(-Math.log(1-rnd())));

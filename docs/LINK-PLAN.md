@@ -55,3 +55,8 @@ A phone with a lock sends a timecode beacon (message type 4: frame u32, fraction
 - Slate message (type 5: scene 4 chars, shot 4 chars, take u16): the master sends it when its slate changes and every ~6.6 s. A slave compares at every incoming mark; if it differs a toast and a "slate differs" tag in the mark row appear, and the Link page offers "Use" to copy the master's slate. No silent overwrite.
 - Slave toast when the master is out of range / back.
 - Tests: tests/relay.js (chain A-B-C), tests/multi.js (6 phones). Simulated only: no collisions and no one-advert-at-a-time limit, so real Bluetooth can be worse. Each hop adds about 100-300 ms of the 500 ms lead, so a second hop usually shows LATE.
+
+## Frame diff report (built)
+- The slave's answer (type 3) now goes out after its own flash and carries: diff in 0.1 ms (signed, slave screen vs the master's mark frame), clock error (0.5 ms steps), fire delay (ms), frame diff (signed). Body 10 bytes, 17 in total.
+- Master mark row: chip "OK +12.3 ms, +1 fr" (amber when the frame differs). CSV column linked_phones: "diff +12.3ms +1fr clock_err 1.5ms fire_delay 3ms" per phone.
+- The master waits 3.5 s (was 2.5 s) before calling an unanswered mark LOST, because the answer now comes after the flash.

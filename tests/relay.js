@@ -30,4 +30,5 @@ console.log('marks per phone',got.join(','));
 const okC=got[2]>=2;console.log(okC?'ok the far phone got marks through the relay':'FAIL relay');if(!okC)process.exitCode=1;
 const sdB=await pages[1].evaluate(()=>__slate.marks.map(m=>m.sd?1:0).join('')),sdC=await pages[2].evaluate(()=>__slate.marks.map(m=>m.sd?1:0).join(''));console.log('slate differs flags B,C',sdB,sdC);const okS=/1/.test(sdB)&&/1/.test(sdC);console.log(okS?'ok slate warning on both slaves':'FAIL slate warning');if(!okS)process.exitCode=1;
 const st=await pages[0].evaluate(()=>__slate.marks.map(m=>(m.links||[]).map(l=>l.name+':'+l.status+(l.late?'('+l.late+')':'')).join(' ')));console.log(JSON.stringify(st));
+const dd=await pages[0].evaluate(()=>__slate.marks.flatMap(m=>(m.links||[]).filter(l=>l.dm!==undefined).map(l=>l.dm+'ms/'+l.fr+'fr/err'+l.er+'/fd'+l.fd)));console.log('frame diff reports',JSON.stringify(dd));const okD=dd.length>=2;console.log(okD?'ok master got frame diff reports':'FAIL no frame diff reports');if(!okD)process.exitCode=1;
 console.log('errors',err);await b.close();})();
