@@ -219,10 +219,10 @@ body.real #minis,body.real #explain{display:none!important}
 .app.camview .markbtn:active,.app.camview .markbtn.press{background:#1d2025}
 .app.sun.camview .markbtn{background:#dfe2e7;color:#555;border-color:#c9ccd2}
 /* v9 */
-.app.camview .camdot.pulse{opacity:1;transition:none;transform:scale(2.2)}
-.app.camview .camdot.pulse.g{background:var(--grn);box-shadow:0 0 14px var(--grn)}
-.app.camview .camdot.pulse.w{background:var(--amb);box-shadow:0 0 14px var(--amb)}
-.app.camview .camdot.pulse.r{background:var(--red);box-shadow:0 0 14px var(--red)}
+.app.camview .camdot.pulse{opacity:1;transition:none;transform:scale(1.5)}
+.app.camview .camdot.pulse.g{background:var(--grn);box-shadow:0 0 9px var(--grn)}
+.app.camview .camdot.pulse.w{background:var(--amb);box-shadow:0 0 9px var(--amb)}
+.app.camview .camdot.pulse.r{background:var(--red);box-shadow:0 0 9px var(--red)}
 /* v10 */
 .mp .mpc{display:none;font-size:11px;font-weight:700;color:#8a8f99;background:#14161b;border:1px solid #23262e;border-radius:12px;padding:7px 10px;white-space:nowrap}
 .mp.off .mpb{display:none}.mp.off .mpc{display:block}
@@ -325,12 +325,12 @@ body.phoneclk #units{opacity:.3}
 .pcnote{display:none;position:absolute;left:8px;right:8px;bottom:12px;top:96px;z-index:5;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:var(--amb);background:#000}
 .pcnote b{font-size:34px;font-weight:900;letter-spacing:.08em}
 .pcnote span{font-size:12px;font-weight:800;letter-spacing:.14em}
-.tcbar.phoneclk{border:2px dashed var(--amb)}
+.tcbar.phoneclk{border-color:rgba(255,159,10,.5)}
 .tcbar.phoneclk .pcnote{display:flex}
 .tcbar.hid .pcnote{top:0;bottom:0}
 .tcbar.hid .rowA{visibility:hidden}
 .tcbar.phoneclk .fz{z-index:6}
-.pctag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.08em;color:#000;background:var(--amb);border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.pctag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.08em;color:var(--amb);background:rgba(255,159,10,.16);border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
 .app.camview .pcnote b{font-size:42px}
 /* v18 voice */
 .mp{position:relative}
@@ -396,8 +396,8 @@ body:not(.real) #caption{color:#8b857b}
 .exitpill.holding i{width:100%;transition:width .3s linear}
 .app.sun.camview .exitpill{background:#eceef1;border-color:#d4d7dc;color:#a4a9b1}
 /* v20 clock respace */
-.pcnote{top:auto!important;bottom:0;left:0;right:0;height:26px;background:var(--amb);flex-direction:row;gap:0;padding:0;align-items:center;justify-content:center}
-.pcnote span{font-size:11px;font-weight:900;letter-spacing:.14em;color:#000}
+.pcnote{top:auto!important;bottom:0;left:0;right:0;height:26px;background:rgba(255,159,10,.14);border-top:1px solid rgba(255,159,10,.4);flex-direction:row;gap:0;padding:0;align-items:center;justify-content:center}
+.pcnote span{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--amb)}
 .tcbar.phoneclk{padding:20px 6px 38px;justify-content:center}
 .tcbar.phoneclk .rowB{display:none}
 .tcbar.phoneclk .rowA{height:96px}.tcbar.phoneclk .rowA svg.dg{width:47px;height:84.6px}
@@ -559,7 +559,7 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 /* sheets */
 .scrim{position:absolute;inset:0;z-index:58;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;top:96px;z-index:60;background:#111216;border-radius:28px 28px 0 0;border-top:1px solid #30333b;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:96px;z-index:60;background:#111216;border-radius:28px 28px 0 0;border:1px solid #30333b;border-bottom:0;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 .sheet.on{transform:none}
 .sheet .hd{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
 .sheet .hd h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
@@ -600,8 +600,9 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 #mCount .wn{color:var(--amb);display:inline-flex;align-items:center;gap:5px;font-weight:600}
 #mCount .wn .ico,#mCount .chv .ico{margin:0;width:14px;height:14px}
 #mCount .chv{margin-left:auto;display:inline-flex;transition:transform .25s}#mCount.open .chv{transform:rotate(180deg)}
-#wBox{flex:none;overflow:hidden;max-height:0;opacity:0;transition:max-height .28s ease,opacity .22s;font-size:12px;color:var(--amb);line-height:1.5}
-#wBox.on{max-height:320px;opacity:1}#wBox .wi{padding:8px 4px 0}
+#mCount{position:relative;z-index:6}#wBox{flex:none;position:relative;height:0;z-index:5;font-size:12px;color:var(--amb);line-height:1.5}
+#wBox .wi{position:absolute;left:0;right:0;top:6px;max-height:50vh;overflow:auto;background:#16181d;border:1px solid #4a3f26;border-radius:12px;padding:10px 12px;box-shadow:0 10px 26px rgba(0,0,0,.55);opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .22s,transform .25s ease}
+#wBox.on .wi{opacity:1;transform:none;pointer-events:auto}.app.sun #wBox .wi{background:#fff;border-color:#e0c68a;box-shadow:0 10px 26px rgba(0,0,0,.18)}
 #mList{flex:1;min-height:0;overflow:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
 .mr{position:relative;display:flex;align-items:center;gap:6px;background:var(--s1);border:1.5px solid var(--line);border-left:3px solid var(--qc,var(--grn));border-radius:12px;padding:8px 10px 8px 8px;margin-top:6px;cursor:pointer;overflow:hidden;max-height:80px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:border-color .18s,transform .12s,background .18s,max-height .26s ease,opacity .22s,margin .26s,padding .26s}
 .mr:active{transform:scale(.985)}
@@ -649,13 +650,13 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 #xp .xd{font-size:12px;color:var(--dim);line-height:1.4;margin-top:8px}
 .xs{display:flex;gap:4px;background:#0a0b0d;border-radius:10px;padding:2px}
 .xs button{flex:1;border:1.5px solid transparent;background:transparent;color:var(--dim);border-radius:8px;padding:8px;font-weight:700;font-size:13px;transition:all .2s}
-.xs button.on{background:#2d3038;color:#fff}
+.xs button.on{background:#2a2d35;color:#fff;border-color:var(--grn)}
 #sySeg{flex:none}
 #syScroll{flex:0 1 auto;min-height:0;overflow:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch}
 .dk>.dbtn:not(.dbin){flex:1}
 .dbtn.warn{border-color:var(--amb)}
 .sy-st{background:#16181d;border:1px solid #2d3038;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:12px;cursor:pointer;transition:border-color .2s}
-.sy-st.amb{border-color:#8a5a12;cursor:default}
+.sy-st.amb{border-color:rgba(255,159,10,.3);background:#17140f;cursor:default;animation:bbin .22s ease-out}.dbtn.amb2{color:var(--amb);border-color:rgba(255,159,10,.4)}.app.sun .sy-st.amb{background:#fff7e8;border-color:#e0c68a}.app.sun .dbtn.amb2{color:#b36200;border-color:#e0c68a}
 .sy-hd{display:flex;align-items:center;gap:8px}
 .pnd{width:20px;height:17px;flex:none;background:currentColor;-webkit-mask:var(--panda) center/contain no-repeat;mask:var(--panda) center/contain no-repeat;transition:color .3s}
 .sy-t{flex:1;min-width:0}.sy-t1{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.sy-t1 b{font-size:15px;font-weight:500;color:#fff}
@@ -690,7 +691,7 @@ body.real.mos #app::after{content:'';position:absolute;inset:0;box-shadow:inset 
 textarea.csv{width:100%;height:150px;background:#0a0b0d;color:#cfd3da;border:1px solid var(--line);border-radius:12px;font-family:var(--mono);font-size:10.5px;padding:8px;margin-top:10px;resize:none}
 .edit input{width:100%;background:#0a0b0d;border:1px solid #3a3d45;color:#fff;border-radius:12px;padding:14px;font-size:24px;font-weight:700;font-family:var(--ui)}
 .info{font-size:13px;line-height:1.5;color:#cfd3da;background:var(--s2);border-radius:14px;padding:12px 14px}
-.row.go{cursor:pointer}.blk{margin:0;border-radius:0;background:none}.blk+.blk{border-top:1px solid var(--line)}.app.sun .sheet{background:#f1f2f4;border-top-color:#c4c8cf}.app.sun .row{border-top-color:#dcdfe4}.app.sun .dock{background:#f1f2f4}.app.sun .dbtn{background:#fff}.app.sun .dbtn.warn{color:#b36200}.app.sun .dbtn:not(.warn):not(.dsh):not(.off){color:#111;border-color:#c4c8cf}.app.sun .dbtn.dsh{color:#0a8f35;border-color:#c4c8cf}
+.row.go{cursor:pointer}.adv{opacity:.45;font-weight:400}.blk{margin:0;border-radius:0;background:none}.blk+.blk{border-top:1px solid var(--line)}.app.sun .sheet{background:#f1f2f4;border-color:#c4c8cf}.app.sun .row{border-top-color:#dcdfe4}.app.sun .dock{background:#f1f2f4}.app.sun .dbtn{background:#fff}.app.sun .dbtn.warn{color:#b36200}.app.sun .dbtn:not(.warn):not(.dsh):not(.off){color:#111;border-color:#c4c8cf}.app.sun .dbtn.dsh{color:#0a8f35;border-color:#c4c8cf}
 .app.sun .sy-st{background:#fff;border-color:#c4c8cf}.app.sun .sy-t1 b,.app.sun .sy-st .un{color:#111}.app.sun .sy-st.msg{color:#333}.app.sun .sy-st .u+.u{border-color:#dcdfe4}
 .app.sun .seg,.app.sun .xs{background:#dcdfe4}.app.sun .seg button:not(.on),.app.sun .xs button:not(.on){color:#444}.app.sun .row .pill{color:#0a8f35;border-color:#0a8f35;background:transparent}.chv,#advChv{transition:transform .2s}.bb{animation:bbin .22s ease-out}#stRes{animation:bbin .18s ease-out}.pgF{animation:pgF .22s ease-out}.pgB{animation:pgB .22s ease-out}@keyframes bbin{from{opacity:0;transform:translateY(-6px)}}@keyframes pgF{from{opacity:0;transform:translateX(18px)}}@keyframes pgB{from{opacity:0;transform:translateX(-18px)}}@media (prefers-reduced-motion:reduce){.bb,#stRes,.pgF,.pgB{animation:none}}.row.hit{animation:hit 1.8s}@keyframes hit{0%,70%{background:#1c3324}}.ic{display:inline-flex;color:var(--dim)}.ic .ico{width:20px;height:20px}.sheet .row .seg{flex:none}
 .pg{display:flex;gap:5px;margin:0 0 10px}.pg i{flex:1;height:4px;border-radius:2px;background:#2d3038}.pg i.on{background:var(--grn)}.cal-t{font-size:16px;font-weight:700;color:#fff}.cal-s{color:var(--dim);font-size:13px;line-height:1.45;margin-top:3px}.sy-st.msg .bigtxt{padding:8px 0 2px}.sy-st.msg .sy-lk{margin-top:8px}
@@ -754,7 +755,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     <div class="phone"></div>
     <div class="bezel"></div>
     <!-- side buttons -->
-    <div class="sbtn l" id="actBtn" style="top:132px;height:34px"><span class="tip">ACTION = MARK (if on)</span></div>
+    <div class="sbtn l" id="actBtn" style="top:132px;height:34px"><span class="tip">ACTION = MARK</span></div>
     <div class="sbtn l" id="volUp" style="top:200px;height:58px"><span class="tip">VOL ▲ = MARK</span></div>
     <div class="sbtn l" id="volDn" style="top:272px;height:58px"><span class="tip">VOL ▼ = MARK</span></div>
     <div class="sbtn r" id="pwrBtn" style="top:236px;height:96px"></div>
@@ -887,7 +888,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
       <div class="big2">Average over 10 s: <b id="camAvg">–</b><br>Real error at camera: <b id="camErr">–</b></div>
     </div>
     <div class="brow"><button class="pbtn" id="camFreeze">Freeze frame</button></div>
-    <div class="cam" id="patCap" style="margin-top:8px"><div class="cr"><span>PATTERN CAPTURE (what the camera records)</span></div><div id="patTbl" style="font-size:11px;color:#6f7580">Start the calibration pattern in Settings → Calibrate.</div></div>
+    <div class="cam" id="patCap" style="margin-top:8px"><div class="cr"><span>PATTERN CAPTURE (what the camera records)</span></div><div id="patTbl" style="font-size:11px;color:#6f7580">Start the calibration pattern in Sync → Calibrate.</div></div>
     <div class="pr"><label>Screen→camera delay (hidden)</label><input type="range" id="dispLat" min="0" max="120" value="55"><span class="v" id="dispLatV">55 ms</span></div>
     <div class="pr"><label>Real Bluetooth latency (hidden)</label><input type="range" id="btBase" min="15" max="90" value="38"><span class="v" id="btBaseV">38 ms</span></div>
     <div class="pr"><label>Speaker→mic delay (hidden)</label><input type="range" id="audLat" min="10" max="120" value="38"><span class="v" id="audLatV">38 ms</span></div>
@@ -947,7 +948,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
       <li>Everything except the timecode bar flashes <b>white</b> with a hard on and a hard off, always the same so it is easy to find in footage. The first sound is always the same 1 kHz sync beep. If the mark is not fully reliable, two soft blips follow 0.4 s later (one low tone if there is no lock). The freeze line and the last-mark dot also show the quality. Status tones can be turned off.</li>
       <li>The timecode freezes for 1 s on the marked frame. A line under it counts down.</li>
       <li>Tap the last mark to add a note or delete it. In the Marks list, press and hold a mark to select it for sharing or deleting. <b>VIEW</b> switches to Camera view (see below).</li>
-      <li>Hold-to-mark (Settings → Triggers) is optional and stays in sync, because everything follows the delayed mark moment.</li>
+      <li>Hold-to-mark (Settings → Marking) is optional and stays in sync, because everything follows the delayed mark moment.</li>
       <li>If the device’s frame rate changes mid-session, a warning appears and the report flags it.</li>
     </ul>
 
@@ -1051,7 +1052,7 @@ try{const mj=JSON.parse(localStorage.getItem(LS+'.marks')||'[]');if(Array.isArra
 {const _p=marks.push;marks.push=function(...a){const r=_p.apply(this,a);clearTimeout(persist.t);persist.t=setTimeout(()=>{try{persist();}catch(e){}},800);return r;};}
 setTimeout(()=>{try{if(restoredMarks){showToast(restoredMarks+' mark'+(restoredMarks===1?'':'s')+' restored from before');updateLastMark();}}catch(e){}},900);
 let toastT=0;
-function showToast(m){const t=$('#toast'),w=m.startsWith('⚠');t.innerHTML=w?IC('alert'):'';const sp=document.createElement('span');sp.textContent=w?m.slice(1).trim():m;t.appendChild(sp);t.style.display='flex';try{const a=$('#app').getBoundingClientRect(),b=mb.getBoundingClientRect();if(!$('#app').classList.contains('land')&&b.height)t.style.bottom=Math.max(10,a.bottom-b.top+10)+'px';else t.style.bottom='';}catch(e){}clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',w?12000:5000);}
+function showToast(m){const t=$('#toast'),w=m.startsWith('⚠');t.innerHTML=w?IC('alert'):'';const sp=document.createElement('span');sp.textContent=w?m.slice(1).trim():m;t.appendChild(sp);t.style.display='flex';try{const a=$('#app').getBoundingClientRect(),b=mb.getBoundingClientRect();if(!$('#app').classList.contains('land')&&b.height)t.style.bottom=Math.max(10,a.bottom-b.top+28)+'px';else t.style.bottom='';}catch(e){}clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',w?12000:5000);}
 const pat={on:false,target:null,i:0,cnt:0,caps:[]};
 
 const FAKE=/[?&]fake/.test(location.search);
@@ -1679,6 +1680,15 @@ const R=(n,sub,ctl,id)=>`<div class="row"${id?` id="${id}"`:''}><div><div class=
 const SEG=(k,o)=>`<div class="seg" data-seg="${k}">${o.map(x=>`<button data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
 const SLD=(k,min,max,st,txt)=>`<div style="display:flex;align-items:center;gap:8px">${sld(k,min,max,st)}<span class="val2" data-sv="${k}">${txt}</span></div>`;
 const PB=(id,t)=>`<button class="pill" id="${id}">${t}</button>`;
+function slideTo(el,on,disp,anim){
+  if(!el)return;const cur=getComputedStyle(el).display!=='none';
+  if(!anim){el.style.display=on?disp:'none';return;}
+  if(on===cur)return;if(el._a)el._a.cancel();
+  const pad=['paddingTop','paddingBottom'],z={height:'0px',opacity:0,minHeight:'0px',paddingTop:'0px',paddingBottom:'0px'};
+  el.style.overflow='hidden';
+  if(on){el.style.display=disp;const cs=getComputedStyle(el),f={height:el.scrollHeight+'px',opacity:1,minHeight:cs.minHeight,paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom};el._a=el.animate([z,f],{duration:230,easing:'ease-out'});el._a.onfinish=()=>{el.style.overflow='';el._a=null;};}
+  else{const cs=getComputedStyle(el),f={height:el.offsetHeight+'px',opacity:1,minHeight:cs.minHeight,paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom};el._a=el.animate([f,z],{duration:200,easing:'ease-in'});el._a.onfinish=()=>{el.style.display='none';el.style.overflow='';el._a=null;};}
+}
 const stSum={sound:()=>`Beep ${settings.beep}%, ${({dbl:'double',hi:'high',tone:'plain',pop:'pop'})[settings.markSound]||''}`,flash:()=>settings.flash+'%',after:()=>(settings.autoTake?'Next take after a mark':'Take stays')+', freeze '+(settings.freezeMs/1000).toFixed(1)+' s',voice:()=>settings.voiceSlate?'On':'Off',trig:()=>`Volume buttons ${settings.volKeys?'on':'off'}, hold ${settings.holdMark?'on':'off'}`};
 const BLK=(id,ic,t,body)=>`<div class="grp blk" data-blk="${id}"><div class="row go bh"><span class="ic">${IC(ic)}</span><div style="flex:1"><div class="n">${t}</div><div class="s" data-sum="${id}">${stSum[id]()}</div></div><span class="ic chv">${IC('fwd')}</span></div><div class="bb" style="display:none">${body}</div></div>`;
 const stPages={
@@ -1736,37 +1746,40 @@ const stPages={
 };
 const stCats=[['screen','scr','Display',()=>settings.night?'Night mode':settings.sun?'Daylight mode':settings.brightMode==='custom'?'Custom '+settings.bright+'%':settings.brightMode==='system'?'System brightness':'Brightness max'],
  ['marking','snd','Marking',()=>`Beep ${settings.beep}%, flash ${settings.flash}%`],
- ['more','dots','More',()=>''],
- ['delays','clk','Delays (advanced)',()=>'Set by hand']];
-function stHome(){return `<div id="stRes" style="display:none"></div><div id="stCats" class="grp" style="margin-top:12px">${stCats.map(c=>`<div class="row go" data-go="${c[0]}"><span class="ic">${IC(c[1])}</span><div style="flex:1"><div class="n">${c[2]}</div>${c[3]()?`<div class="s">${c[3]()}</div>`:''}</div><span class="ic">${IC('fwd')}</span></div>`).join('')}</div>`;}
+ ['delays','clk','Delays (advanced)',()=>'Set by hand'],
+ ['more','dots','More',()=>'']];
+const stT=t=>t.replace(/\((\w+)\)/,'<span class="adv">($1)</span>');
+function stHome(){return `<div id="stRes" style="display:none"></div><div id="stCats" class="grp" style="margin-top:12px">${stCats.map(c=>`<div class="row go" data-go="${c[0]}"><span class="ic">${IC(c[1])}</span><div style="flex:1"><div class="n">${stT(c[2])}</div>${c[3]()?`<div class="s">${c[3]()}</div>`:''}</div><span class="ic">${IC('fwd')}</span></div>`).join('')}</div>`;}
 function stFind(q){
   if(!stIdx){stIdx=[];for(const c of stCats){const d=document.createElement('div');d.innerHTML=stPages[c[0]]();d.querySelectorAll('.row').forEach(r=>{const n=r.querySelector('.n');if(!n||r.classList.contains('bh')||['rowDate'].includes(r.id))return;stIdx.push({pg:c[0],pn:c[2],name:n.textContent.trim(),sub:((r.querySelector('.s')||{}).textContent||'')});});}}
   const w=q.toLowerCase().split(/\s+/).filter(Boolean);return stIdx.filter(x=>w.every(k=>(x.name+' '+x.sub+' '+x.pn).toLowerCase().includes(k)));
 }
 function stShow(pg){
   const dir=pg==='home'?'pgB':'pgF',was=stPg;stPg=pg;const t=$('#shTitle');
-  t.innerHTML=pg==='home'?`Settings<span id="stSb" class="ic" style="margin-left:14px;vertical-align:middle;cursor:pointer">${IC('search')}</span>`:`<span class="bk" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">${IC('back')}${stCats.find(c=>c[0]===pg)[2]}</span>`;
+  t.innerHTML=pg==='home'?`Settings<span id="stSb" class="ic" style="margin-left:14px;vertical-align:middle;cursor:pointer">${IC('search')}</span>`:`<span class="bk" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">${IC('back')}${stT(stCats.find(c=>c[0]===pg)[2])}</span>`;
   t.onclick=pg==='home'?null:()=>stShow('home');
   shBody.innerHTML=pg==='home'?stHome():stPages[pg]();shBody.scrollTop=0;shBody.classList.remove('pgF','pgB');if(was!==pg){void shBody.offsetWidth;shBody.classList.add(dir);}
   $$('[data-go]',shBody).forEach(r=>r.onclick=()=>stShow(r.dataset.go));
   mountSettings();
   const sb=$('#stSb');if(sb)sb.onclick=e=>{e.stopPropagation();t.innerHTML='<input id="stQ" placeholder="Search settings" autocomplete="off" style="width:0;transition:width .2s;background:transparent;border:0;border-bottom:1px solid var(--line);outline:0;color:#fff;font:inherit;font-size:20px;padding:2px 0">';const q=$('#stQ');q.onkeydown=e=>e.stopPropagation();requestAnimationFrame(()=>{q.style.width='min(260px,60vw)';q.focus();});
     q.oninput=()=>{const v=q.value.trim(),res=$('#stRes',shBody),h=v?stFind(v):[];res.style.display=v?'block':'none';$('#stCats',shBody).style.display=v?'none':'';
-    res.innerHTML=v?`<div class="grp" style="margin-top:12px">${h.map((x,i)=>`<div class="row go" data-hit="${i}"><div style="flex:1"><div class="n">${x.name}</div><div class="s">${x.pn}</div></div><span class="ic">${IC('fwd')}</span></div>`).join('')||'<div class="row"><div class="s">No settings found</div></div>'}</div>`:'';
+    res.innerHTML=v?`<div class="grp" style="margin-top:12px">${h.map((x,i)=>`<div class="row go" data-hit="${i}"><div style="flex:1"><div class="n">${x.name}</div><div class="s">${stT(x.pn)}</div></div><span class="ic">${IC('fwd')}</span></div>`).join('')||'<div class="row"><div class="s">No settings found</div></div>'}</div>`:'';
     $$('[data-hit]',res).forEach(r=>r.onclick=()=>{const x=h[+r.dataset.hit];stShow(x.pg);const row=$$('.row',shBody).find(e=>{const n=e.querySelector('.n');return n&&n.textContent.trim()===x.name;});if(row){const ab=row.closest('#advBox');if(ab)ab.style.display='block';const bb=row.closest('.bb');if(bb){bb.style.display='block';const ch=$('.chv',bb.parentNode);if(ch)ch.style.transform='rotate(90deg)';}row.scrollIntoView({block:'center'});row.classList.add('hit');}});};};
-  $$('.bh',shBody).forEach(h=>h.onclick=()=>{const g=h.parentNode,bb=$('.bb',g),o=bb.style.display==='none';bb.style.display=o?'block':'none';$('.chv',h).style.transform=o?'rotate(90deg)':'';if(!o)$('[data-sum]',g).textContent=stSum[g.dataset.blk]();});
+  $$('.bh',shBody).forEach(h=>h.onclick=()=>{const g=h.parentNode,bb=$('.bb',g),o=getComputedStyle(bb).display==='none';slideTo(bb,o,'block',true);$('.chv',h).style.transform=o?'rotate(90deg)':'';if(!o)$('[data-sum]',g).textContent=stSum[g.dataset.blk]();});
   const vt=$('#verTap',shBody);if(vt){let n=0;vt.onclick=()=>{if(++n>=10&&!stDev){stDev=true;showToast('Testing tools on');stShow('more');}};}
 }
 function openSettings(pg){
   openSheet('settings','Settings','',()=>stShow(typeof pg==='string'?pg:'home'));
 }
 function mountSettings(){
+  let upd1=true;
   const upd=()=>{
-    const r=$('#rowBright',shBody);if(r)r.style.display=settings.brightMode==='custom'?'flex':'none';
-    const dt=$('#rowDate',shBody);if(dt)dt.style.display=settings.dateMode==='manual'?'flex':'none';
-    const vk=$('#voiceKids',shBody);if(vk)vk.style.display=settings.voiceSlate?'block':'none';
+    const an=!upd1;upd1=false;
+    slideTo($('#rowBright',shBody),settings.brightMode==='custom','flex',an);
+    slideTo($('#rowDate',shBody),settings.dateMode==='manual','flex',an);
+    slideTo($('#voiceKids',shBody),!!settings.voiceSlate,'block',an);
     const A=$('#audNote',shBody);if(A)A.textContent=`Phone reports ${audReported()} ms${demo.btSpk?' (Bluetooth speaker: less exact)':''}`;
-    const F=$('#flkWarn',shBody);if(F){const low=settings.night||(settings.brightMode==='custom'&&settings.bright<70)||(settings.brightMode==='system'&&demo.sysBri<70)||settings.idleS>0;F.style.display=low?'flex':'none';}
+    const F=$('#flkWarn',shBody);if(F){const low=settings.night||(settings.brightMode==='custom'&&settings.bright<70)||(settings.brightMode==='system'&&demo.sysBri<70)||settings.idleS>0;slideTo(F,low,'flex',an);}
   };
   {const go=$('#flGo',shBody),sv=$('#flSave',shBody),r=$('#flRes',shBody);if(go){const ui=()=>{go.textContent=FL.on?'Stop':'Start';r.textContent=FL.on?'Recording… '+FL.rows.length+' lines. Close Settings and go film.':FL.rows.length?FL.rows.length+' lines kept. Tap Save to download the file.':'Records what the screen shows, so we can find the wrong frames.';};ui();go.onclick=()=>{if(FL.on)flStop();else flStart();ui();};sv.onclick=()=>{if(!FL.rows.length){r.textContent='Nothing recorded yet.';return;}r.textContent=flSave()?'Saved to Downloads ('+FL.rows.length+' lines).':'Could not save the file.';};}}
   {const vt=$('#voiceTest',shBody);if(vt)vt.onclick=()=>{const r=$('#voiceTestRes',shBody);let n=0;try{n=(speechSynthesis.getVoices()||[]).length;}catch(e){}r.textContent='Voices found: '+n+'. Trying…';speakSlate('12 B, 3, 7',()=>{},(ok,msg)=>{r.textContent=(ok?'Heard it? Then it works. ':'No sound: ')+msg+', voices found: '+n+'.';});};}
@@ -2054,7 +2067,7 @@ function bleStop(){
   ble.on=false;ble.saved=null;resetEst();drawUnits(true);
 }
 
-let clkAsk=null,syDet=false,syPick=false;
+let syKeep=0,clkAsk=null,syDet=false,syPick=false;
 function setClockMode(m){settings.clockMode=m;if(m==='tc')settings.hideClock=false;clkAsk=null;resetEst();persist();uiTick();showToast(m==='phone'?'Phone clock on. This is NOT timecode.':'Back on TC device timecode.');}
 const bleNative=()=>!!(window.SlateNative&&SlateNative.bleStart);
 function bleAttach(addr){
@@ -2076,11 +2089,11 @@ function openSync(){
   const draw=()=>{
     if(curSheet!=='sync')return;
     const sg=$('#sySeg',shBody),sc=$('#syScroll',shBody),dk=$('#syDock',shBody);if(!sc)return;
-    const ph=usePhone();
+    const ph=usePhone();if(clkAsk!=='phone')sc.style.minHeight='';
     sg.innerHTML=syPick?'':`<div class="xs"><button data-m="tc" class="${ph?'':'on'}">TC device</button><button data-m="phone" class="${ph?'on':''}">Phone clock</button></div>`;
     $$('[data-m]',sg).forEach(b=>b.onclick=()=>{
       if(b.dataset.m==='tc'){if(ph){setClockMode('tc');draw();}}
-      else if(!ph){clkAsk='phone';draw();}
+      else if(!ph){syKeep=sc.offsetHeight+(dk.style.display==='none'?0:dk.offsetHeight);clkAsk='phone';draw();}
     });
     if(ph){
       sc.innerHTML=`<div class="grp"><div class="row"><div><div class="n">Hide time bar</div></div><button class="tg ${settings.hideClock?'on':''}" id="hideTg"></button></div></div>`;
@@ -2089,7 +2102,7 @@ function openSync(){
       return;
     }
     if(clkAsk==='phone'){
-      sc.innerHTML=`<div class="sy-st amb"><div class="n" style="font-weight:700">Use the phone clock?</div><div class="s" style="margin-top:3px">It is not timecode. Marks get the time of day only.</div><div class="dk" style="margin-top:10px"><button class="dbtn" id="mNo">Cancel</button><button class="dbtn dsh" id="mYes">Use phone clock</button></div></div>`;
+      sc.style.minHeight=syKeep+'px';sc.innerHTML=`<div class="sy-st amb"><div class="sy-hd"><span class="ic" style="color:var(--amb);display:inline-flex">${IC('alert')}</span><div class="n" style="font-weight:700">Use the phone clock?</div></div><div class="s" style="margin:4px 0 0 26px">It is not timecode. Marks get the time of day only.</div><div class="dk" style="margin-top:12px"><button class="dbtn" id="mNo">Cancel</button><button class="dbtn amb2" id="mYes">Use phone clock</button></div></div>`;
       dk.innerHTML='';dk.style.display='none';
       $('#mNo',shBody).onclick=()=>{clkAsk=null;draw();};
       $('#mYes',shBody).onclick=()=>{setClockMode('phone');draw();};
@@ -2294,6 +2307,7 @@ function openReport(){
       $$('.mr',$L).filter(r=>!ids||ids.has(+r.dataset.mid)).forEach(r=>r.classList.add('gone'));
       setTimeout(()=>{if(ids){for(let i=marks.length-1;i>=0;i--)if(ids.has(marks[i].n))marks.splice(i,1);}else marks.length=0;
         repSel.clear();repXp=false;repDel=false;updateLastMark();persist();drawXp();drawTop();drawList(false);drawSel();},300);});
+    $L.addEventListener('pointerdown',()=>{if(wOpen){wOpen=false;$C.classList.remove('open');$W.classList.remove('on');}});
     $C.onclick=()=>{if(!$C.classList.contains('tap'))return;wOpen=!wOpen;$C.classList.toggle('open',wOpen);$W.classList.toggle('on',wOpen);};
     const showCsv=t=>{const b=$('#csvBox',shBody);if(!b)return;b.innerHTML='<textarea class="csv" readonly></textarea>';const ta=$('textarea',b);ta.value=t;ta.focus();ta.select();};
     $sh.onclick=()=>{
@@ -2776,14 +2790,14 @@ const TIPS=[
  ['[data-edit="take"],#vTake','Take','Tap to type. The light + is the next take. Marks are logged as T07 etc.'],
  ['[data-edit="roll"],#vRoll','Roll','The card or roll name. Tap it to type a new one.'],
  ['[data-edit="cam"],#vCam','Camera','The camera letter. Each camera keeps its own calibration.'],
- ['#vDate','Date','The shoot date. It follows the phone’s date, but a new day only starts at 06:00, so night shoots keep one date. Change it in Settings → Advanced.'],
+ ['#vDate','Date','The shoot date. It follows the phone’s date, but a new day only starts at 06:00, so night shoots keep one date. Change it in Settings → More.'],
  ['[data-edit="prod"],#vProd','Production','Tap to type the production name.'],
  ['[data-edit="dir"],#vDir','Director','Tap to type the director’s name.'],
  ['#markBtn','MARK','Flash, beep, and the timecode freezes for 1 second. It fires a moment after the tap so the flash and beep line up with the logged time. Volume buttons also mark.'],
  ['#bReport','Marks','Every mark of the day. Flag good/NG, add notes, and copy as CSV or markers for Resolve.'],
  ['#bSync','Sync','The measuring graph, the units, and calibration status.'],
  ['#bLink','Link','Connect other phones. One mark then flashes all of them.'],
- ['#bSet','Settings','Brightness, beep level, flash, triggers and the timing delays.'],
+ ['#bSet','Settings','Display, marking (sound, flash, voice, triggers), the delays and more.'],
  ['#bView','Cam view','Switches to Camera view: only the slate and timecode, so the editor sees nothing else. MARK stays. Hold the top-left corner to come back.'],
  ['.app.camview .strip','Leave Camera view','Hold the small EXIT pill (or this bar) to leave. Tap here to see why the dot is amber or red. The dot pulses after every mark: green = all good, amber = something late or off, red = a mark failed.'],
  ['.statusbar,.island,.punch','Phone status bar','This is the phone itself, not the app.'],
