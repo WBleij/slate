@@ -2272,15 +2272,16 @@ function rowHtml(m,i,anim){
   return `<div class="mr${anim&&i<9?' in':''}" data-mid="${m.n}" style="--qc:${qc};--i:${i}"><span class="mn">#${m.n}</span><div class="mb"><div class="m1">${escH(m.scene)}<i>/</i>${escH(m.shot)}<i>/</i>T${pad(m.take)}</div><div class="m2"><span class="tc">${mtc(m)}</span>${x}${tg?`<span class="mtg">${tg}</span>`:''}${m.note?`<span class="nt2">${IC('note')}${escH(m.note)}</span>`:''}</div></div></div>`;
 }
 /* bin: a short tap calls onTap, holding ~0.9 s (it fills up) deletes */
-function holdDel(btn,onTap,onDone){
+function holdDel(btn,onTap,onDone,idle){
+  idle=idle||IC('trash');
   let t0=0,ft=0,ht=0,hintT=0,fired=false;
-  btn.innerHTML='<span class="fl"></span><span class="lb">'+IC('trash')+'</span>';
+  btn.innerHTML='<span class="fl"></span><span class="lb">'+idle+'</span>';
   const lb=btn.querySelector('.lb');
-  const hint=()=>{lb.textContent='Hold';btn.classList.add('armed');clearTimeout(hintT);hintT=setTimeout(()=>{lb.innerHTML=IC('trash');btn.classList.remove('armed');},1500);};
+  const hint=()=>{lb.textContent='Hold';btn.classList.add('armed');clearTimeout(hintT);hintT=setTimeout(()=>{lb.innerHTML=idle;btn.classList.remove('armed');},1500);};
   btn.addEventListener('pointerdown',()=>{if(btn.classList.contains('off'))return;fired=false;t0=Date.now();
     ft=setTimeout(()=>btn.classList.add('hold'),150);
     ht=setTimeout(()=>{fired=true;btn.classList.remove('hold','armed');btn.classList.add('ok');lb.innerHTML=IC('check');try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}onDone();
-      setTimeout(()=>{btn.classList.remove('ok');lb.innerHTML=IC('trash');},900);},900);});
+      setTimeout(()=>{btn.classList.remove('ok');lb.innerHTML=idle;},900);},900);});
   const up=()=>{clearTimeout(ft);clearTimeout(ht);if(!fired)btn.classList.remove('hold');};
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,up));
   btn.addEventListener('click',()=>{if(btn.classList.contains('off')||fired)return;if(Date.now()-t0<350)onTap(hint);});
@@ -2651,6 +2652,7 @@ const sameCode=p=>p.code===settings.groupCode;
 const LN=!!(window.SlateNative&&SlateNative.linkStart);
 if(LN)peers.length=0;
 const LK={on:false,err:'',seq:0,busy:0,seen:new Map(),sent:null,found:new Map()};
+const myName=()=>(settings.linkName||('Slate '+slate.cam)).slice(0,8);
 const masterPeer=()=>peers.find(p=>p.master);
 /* may this phone's MARK start a mark? a slave only when the master allows it (or the master is gone) */
 const markAllowed=()=>{if(!LN||settings.linkRole!=='slave')return true;const m=masterPeer();return !m||m.state==='lost'||m.any;};
@@ -2675,7 +2677,7 @@ function lkSend(hex,ms){LK.busy=Math.max(LK.busy,now()+(ms>2000?0:ms+100));try{S
 function lkOn(){if(!LN||LK.on)return;LK.on=true;try{SlateNative.linkStart();}catch(e){LK.err='fail';}}
 window.__linkErr=e=>{LK.err=e;};
 // hello flags: 1 master, 2 calibrated, 4 any phone can mark
-setInterval(()=>{if(LK.on&&now()>LK.busy)lkSend(lkEnc(1,hAsc(('Cam '+slate.cam.slice(0,1)+' '+hx(settings.linkId&255,1)).toUpperCase(),8)+hx((settings.linkRole==='master'?1:0)|(calState()==='ok'?2:0)|(settings.linkRole==='master'&&settings.linkAny?4:0),1)),2200);},2000);
+setInterval(()=>{if(LK.on&&now()>LK.busy)lkSend(lkEnc(1,hAsc(myName(),8)+hx((settings.linkRole==='master'?1:0)|(calState()==='ok'?2:0)|(settings.linkRole==='master'&&settings.linkAny?4:0),1)),2200);},2000);
 if(LN&&settings.linkRole)lkOn();
 setInterval(()=>{const b=$('#markBtn');if(b)b.style.opacity=markAllowed()?'':'.4';},1000);
 window.__linkRx=(hex,rssi,age)=>{
@@ -2685,7 +2687,7 @@ window.__linkRx=(hex,rssi,age)=>{
   if(m.code!==settings.groupCode)return;
   let p=peers.find(x=>x.rid===m.id);
   if(!p){if(m.type!==1)return;p={id:hx(m.id&255,1).toUpperCase(),rid:m.id,real:true,name:m.name||'Phone',model:'Phone',code:m.code,on:false,dispLat:60,cal:true,resid:3,clk:0,tcOff:0,extra:0,rtt:[],lat95:455,state:'off',seen:tr,sent:0,got:0};peers.push(p);}
-  p.seen=tr;p.rssi=rssi;if(m.type===1&&m.name){p.name=m.name;p.short=m.name.slice(4)||p.id;}
+  p.seen=tr;p.rssi=rssi;if(m.type===1&&m.name){p.name=m.name;const dup=q=>q.name===myName()||peers.some(o=>o!==q&&o.name===q.name);peers.forEach(q=>{if(q.real)q.short=dup(q)?q.name+' '+hx(q.rid&255,1).toUpperCase():q.name;});}
   if(m.type===1){p.master=!!(m.fl&1);p.any=!!(m.fl&4);p.cal=!!(m.fl&2);if(!p.on&&!p.blocked&&settings.linkRole)setPeer(p,true);}
   if(m.type===1){if(m.name)p.name=m.name;return;}
   const key=m.id+'/'+m.seq;if(LK.seen.has(key))return; // the same message arrives many times
@@ -2806,7 +2808,7 @@ function peerLine(p){
 function openLink(){
   const draw=()=>{
     if(curSheet!=='link')return;
-    if(document.activeElement&&document.activeElement.id==='lkCode')return;
+    if(document.activeElement&&/^lk(Code|Name)$/.test(document.activeElement.id))return;
     const sc=$('#syScroll',shBody),dk=$('#syDock',shBody);if(!sc)return;guardH(sc);guardH(dk);
     $('#shTitle').textContent=lkPick?(LN?'Join a link':'Add a phone'):'Link phones';
     const role=settings.linkRole;
@@ -2848,15 +2850,20 @@ function openLink(){
     sc.innerHTML=`<div class="sy-st" id="lkBlk"><div class="sy-hd"><span style="color:${col};display:inline-flex">${IC('link')}</span><div class="sy-t"><div class="sy-t1"><b>${LN&&role?(n?(role==='master'?'Master, ':'Joined, ')+n+' phone'+(n===1?'':'s')+' linked':role==='master'?'Master, waiting for phones':'Joined, looking for the master'):n?n+' phone'+(n===1?'':'s')+' linked':'Not linked'}</b></div><div class="dim" style="margin-top:3px">${sub}</div></div><span class="sy-chv ${lkDet?'open':''}">${IC('more')}</span></div><div class="sy-det ${lkDet?'on':''}"><div class="sy-in dim" style="line-height:1.55">Every phone flashes at its own timecode, so a slow message does not matter.<br>Each camera needs its own TC device on the same jam, and each phone must be calibrated.${LN?'<br>Phones link over Bluetooth, no network needed.':`<br>Network ${net.n}, ${Math.round(net.base)} ms typical.`}</div></div></div>
     ${sl?`<div class="sy-st amb" style="cursor:default"><div class="n" style="font-weight:700">${escH(sl.p.name)} slows everyone down</div><div class="s dim" style="margin-top:3px">Its link needs ${sl.ms} ms, the others about ${sl.other} ms.</div><div class="dk" style="margin-top:10px"><button class="dbtn warn" id="lkDrop">Disconnect ${escH(sl.p.name)}</button></div></div>`:''}
     ${LN&&role==='master'?`<div class="grp" style="margin-top:10px"><div class="row" style="flex-direction:column;justify-content:center;padding:18px"><div class="s">Link code</div><div style="font-size:44px;font-weight:800;letter-spacing:.2em;margin-right:-.2em;font-family:var(--mono)">${settings.groupCode}</div></div></div>`:''}
+    ${LN&&role?`<div class="grp" style="margin-top:10px"><div class="row"><div><div class="n">This phone</div><div class="s">Tap the name to change it</div></div><input id="lkName" maxlength="8" value="${escH(myName())}" style="width:112px;text-align:center;background:#0a0b0d;border:1px solid #2d3038;color:#fff;border-radius:10px;padding:9px;font-size:15px;font-weight:700"></div></div>`:''}
     <h3>PHONES</h3><div class="grp">${LN?'':`<div class="row"><div><div class="n">Phones</div><div class="s">${n?n+' linked':'No phone linked'}</div></div><button class="pill" id="lkAdd">Add</button></div>`}
     ${LN&&!on.length?`<div class="row"><div class="s">${role==='master'?'No phone yet':'Looking for the master'}</div></div>`:''}
     ${on.map(p=>{const [c,t]=peerLine(p);return `<div class="row${LN?'':' subr'}"><div><div class="n">${escH(p.name)}${LN&&p.master?' (master)':''}</div><div class="s ${c==='g'?'':'w'}" style="${c==='g'?'color:var(--grn)':c==='r'?'color:var(--red)':''}">${escH(t)}</div></div>${LN&&role==='slave'?'':`<button class="xbtn" data-x="${p.id}" aria-label="Disconnect">${IC('x')}</button>`}</div>`;}).join('')}</div>
     ${(LN?role==='master':n)?`<div class="grp" style="margin-top:10px"><div class="row"><div><div class="n">Any phone can mark</div><div class="s">Its mark flashes this phone too</div></div><button class="tg ${settings.linkAny?'on':''}" id="lkAny"></button></div></div>`:''}
     ${LN&&role==='slave'?`<div class="grp" style="margin-top:10px"><div class="row"><div><div class="n">Marking from this phone</div><div class="s">${markAllowed()?'The master allows it':'The master does not allow it'}</div></div></div></div>`:''}
-    ${LN?`<div class="grp" style="margin-top:10px"><div class="row"><div><div class="n">${role==='master'?'Close this link':'Leave this link'}</div><div class="s">${role==='master'?'The other phones will need a new code':'You can join again with the code'}</div></div><button class="pill" id="lkAdd">${role==='master'?'Close':'Leave'}</button></div></div>`:''}`;
+    ${LN?`<div class="grp" style="margin-top:10px"><div class="row"><div><div class="n">${role==='master'?'Close this link':'Leave this link'}</div><div class="s">${role==='master'?'Hold the button. Others need a new code':'Hold the button. You can join again'}</div></div><button class="dbtn dbin" id="lkAdd" style="width:96px;height:36px"></button></div></div>`:''}`;
     dk.innerHTML='';dk.style.display='none';
     $('#lkBlk',sc).onclick=()=>{lkDet=!lkDet;$('.sy-det',sc).classList.toggle('on',lkDet);$('.sy-chv',sc).classList.toggle('open',lkDet);};
-    $('#lkAdd',sc).onclick=()=>{if(LN){settings.linkRole='';settings.linkMaster=0;peers.forEach(p=>setPeer(p,false));peers.length=0;LK.found.clear();persist();draw();uiTick();return;}lkPick=true;draw();};
+    const closeLink=()=>{settings.linkRole='';settings.linkMaster=0;peers.forEach(p=>setPeer(p,false));peers.length=0;LK.found.clear();persist();draw();uiTick();};
+    const la2=$('#lkAdd',sc);
+    if(LN){if(!la2.dataset.b){la2.dataset.b=1;holdDel(la2,hint=>hint(),()=>setTimeout(closeLink,500),role==='master'?'Close':'Leave');}}
+    else la2.onclick=()=>{lkPick=true;draw();};
+    const ln=$('#lkName',sc);if(ln){ln.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')ln.blur();};ln.onchange=()=>{const v=ln.value.replace(/[^\x20-\x7e]/g,'').trim().slice(0,8);settings.linkName=v;persist();draw();};}
     $$('[data-x]',sc).forEach(b=>b.onclick=()=>{const p=peers.find(x=>x.id===b.dataset.x);if(LN)p.blocked=true;setPeer(p,false);draw();});
     const la=$('#lkAny',sc);if(la)la.onclick=()=>{settings.linkAny=!settings.linkAny;persist();draw();};
     const ld=$('#lkDrop',sc);if(ld)ld.onclick=()=>{setPeer(sl.p,false);draw();};
