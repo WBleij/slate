@@ -18,7 +18,7 @@ Status: plan approved on direction (Bluetooth first, option A first). Nothing bu
 4. Heard: slave confirms mark number. Master shows "11 of 12".
 
 ## Phases
-1. **Phase 1 (A):** Java send + listen with precise receive timestamps; BLE_ADVERTISE permission; group code pairing; mark at timecode T; "heard by"; Link list with signal and heard/missed.
+1. **Phase 1 (A), BUILT, not yet tested on real phones:** Java send + listen with precise receive timestamps; BLE_ADVERTISE permission; group code pairing; mark at timecode T; "heard by"; Link list with signal and heard/missed.
 2. **Phase 2 (B):** timecode beacons, virtual clock, error shown on home and in marks, hold-over with "derived, X s ago", amber after 1-2 min.
 3. **Phase 3:** LE Coded PHY long range where both phones support it (show "Long range on/Standard range"); only if tests need it, a second transport (hotspot Wi-Fi or LoRa).
 
@@ -33,3 +33,8 @@ Existing: `peers`, `setPeer`, rtt/latency, `groupLead`, Link menu, BLE scan code
 - Samsung A52s: BLE advertising and Coded PHY support unknown until tested.
 - Many phones at once on a busy set: lost messages, slower B settling.
 - Beyond about 100 m needs another transport.
+
+## Phase 1 status
+Built: Java link scan + advertise (manufacturer id 0xFFFF, a test id; get a real one before release), BLUETOOTH_ADVERTISE, JS messages (hello, mark with frame number, heard), group code filter, dedupe, mark at frame T, "heard X of Y", signal in the Link list. Browser keeps the simulation; the app (SlateNative.linkStart) uses real phones. Two-page simulated test with 30% loss passes.
+Skipped: scene/shot/take in the mark message (receiver uses its own slate), phone-clock marks (need same TC), encryption, Hello name editing, advertiser limits (some phones allow one advert at a time, so mark replaces hello for ~1.3 s).
+Unchecked: Java never compiled here, real range, real delay (lead is assumed 250 ms), phones that cannot advertise.

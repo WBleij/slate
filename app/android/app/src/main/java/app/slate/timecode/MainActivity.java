@@ -3,6 +3,10 @@ package app.slate.timecode;
 import android.Manifest;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothManager;
+import android.bluetooth.le.AdvertiseCallback;
+import android.bluetooth.le.AdvertiseData;
+import android.bluetooth.le.AdvertiseSettings;
+import android.bluetooth.le.BluetoothLeAdvertiser;
 import android.bluetooth.le.ScanCallback;
 import android.bluetooth.le.ScanFilter;
 import android.bluetooth.le.ScanResult;
@@ -76,7 +80,7 @@ public class MainActivity extends BridgeActivity {
 
     private String[] blePerms() {
         return Build.VERSION.SDK_INT >= 31
-            ? new String[]{Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.ACCESS_FINE_LOCATION}
+            ? new String[]{Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.ACCESS_FINE_LOCATION}
             : new String[]{Manifest.permission.ACCESS_FINE_LOCATION};
     }
 
@@ -141,9 +145,76 @@ public class MainActivity extends BridgeActivity {
         scanCb = null;
     }
 
+    // ---- Link: phone to phone over Bluetooth adverts (manufacturer id 0xFFFF = test id, 20 bytes max) ----
+    private ScanCallback linkScan;
+    private AdvertiseCallback linkAdv;
+
+    private void linkBegin() {
+        for (String p : blePerms())
+            if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, blePerms(), 79);
+                js("window.__linkErr&&window.__linkErr('ask')");
+                return;
+            }
+        try {
+            BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
+            BluetoothAdapter ad = bm == null ? null : bm.getAdapter();
+            if (ad == null) { js("window.__linkErr&&window.__linkErr('off')"); return; }
+            if (!ad.isEnabled()) {
+                try { startActivityForResult(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), 80); js("window.__linkErr&&window.__linkErr('ask')"); }
+                catch (Exception e) { js("window.__linkErr&&window.__linkErr('off')"); }
+                return;
+            }
+            if (linkScan != null) { js("window.__linkErr&&window.__linkErr('')"); return; }
+            linkScan = new ScanCallback() {
+                @Override public void onScanResult(int type, ScanResult r) {
+                    if (r.getScanRecord() == null) return;
+                    byte[] d = r.getScanRecord().getManufacturerSpecificData(0xFFFF);
+                    if (d == null) return;
+                    StringBuilder h = new StringBuilder();
+                    for (byte x : d) h.append(String.format("%02x", x));
+                    long age = (SystemClock.elapsedRealtimeNanos() - r.getTimestampNanos()) / 1000000L; // how long ago it really arrived
+                    js("window.__linkRx&&window.__linkRx('" + h + "'," + r.getRssi() + "," + age + ")");
+                }
+                @Override public void onScanFailed(int code) { linkScan = null; js("window.__linkErr&&window.__linkErr('fail" + code + "')"); }
+            };
+            ScanFilter f = new ScanFilter.Builder().setManufacturerData(0xFFFF, new byte[0], new byte[0]).build();
+            ArrayList<ScanFilter> fl = new ArrayList<>(); fl.add(f);
+            ad.getBluetoothLeScanner().startScan(fl, new ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), linkScan);
+            js("window.__linkErr&&window.__linkErr('')");
+        } catch (Exception e) { linkScan = null; js("window.__linkErr&&window.__linkErr('fail')"); }
+    }
+
+    private void linkSend(String hex, int ms) {
+        try {
+            BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
+            BluetoothLeAdvertiser adv = bm.getAdapter().getBluetoothLeAdvertiser();
+            if (adv == null) { js("window.__linkErr&&window.__linkErr('noadv')"); return; }
+            if (linkAdv != null) adv.stopAdvertising(linkAdv);
+            byte[] b = new byte[hex.length() / 2];
+            for (int i = 0; i < b.length; i++) b[i] = (byte) Integer.parseInt(hex.substring(2 * i, 2 * i + 2), 16);
+            linkAdv = new AdvertiseCallback() {
+                @Override public void onStartFailure(int code) { js("window.__linkErr&&window.__linkErr('adv" + code + "')"); }
+            };
+            adv.startAdvertising(
+                new AdvertiseSettings.Builder().setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY).setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_HIGH).setConnectable(false).setTimeout(ms).build(),
+                new AdvertiseData.Builder().setIncludeDeviceName(false).addManufacturerData(0xFFFF, b).build(), linkAdv);
+        } catch (Exception e) { js("window.__linkErr&&window.__linkErr('advfail')"); }
+    }
+
+    private void linkEnd() {
+        try {
+            BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
+            if (linkScan != null) bm.getAdapter().getBluetoothLeScanner().stopScan(linkScan);
+            if (linkAdv != null && bm.getAdapter().getBluetoothLeAdvertiser() != null) bm.getAdapter().getBluetoothLeAdvertiser().stopAdvertising(linkAdv);
+        } catch (Exception ignored) { }
+        linkScan = null; linkAdv = null;
+    }
+
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
+        if (code == 79) { boolean g = res.length > 0; for (int r : res) if (r != PackageManager.PERMISSION_GRANTED) g = false; if (g) linkBegin(); else js("window.__linkErr&&window.__linkErr('perm')"); return; }
         if (code != 77) return;
         boolean ok = res.length > 0;
         for (int r : res) if (r != PackageManager.PERMISSION_GRANTED) ok = false;
@@ -153,6 +224,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == 80) { if (res == RESULT_OK) linkBegin(); else js("window.__linkErr&&window.__linkErr('off')"); return; }
         if (req != 78) return;
         if (res == RESULT_OK && scanWanted) bleBegin(); else js("window.__bleErr&&window.__bleErr('off')");
     }
@@ -199,6 +271,9 @@ public class MainActivity extends BridgeActivity {
             @JavascriptInterface public int ttsVoices() { try { return ttsReady ? tts.getVoices().size() : -1; } catch (Exception e) { return -1; } }
             @JavascriptInterface public void bleStart() { runOnUiThread(() -> bleBegin()); }
             @JavascriptInterface public void bleStop() { runOnUiThread(() -> bleEnd()); }
+            @JavascriptInterface public void linkStart() { runOnUiThread(() -> linkBegin()); }
+            @JavascriptInterface public void linkStop() { runOnUiThread(() -> linkEnd()); }
+            @JavascriptInterface public void linkSend(String hex, int ms) { runOnUiThread(() -> MainActivity.this.linkSend(hex, ms)); }
             @JavascriptInterface public String audioInputs() { // which microphones Android sees (for the cable)
                 try {
                     AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
