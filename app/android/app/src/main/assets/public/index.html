@@ -2031,7 +2031,7 @@ function bleParse(hex){
     else if(t===0xFF&&!o.tc&&d[0]===0x3F&&d[1]===0x04&&d[2]===1&&d[3]===1&&d[4]===0x13&&d.length>=10)o.tc=d.slice(5,10);}
   return o;
 }
-window.__bleErr=c=>{bn.ask=c==='ask'?1:0;bn.err=c==='off'?'Bluetooth is off. Turn it on and tap Add again.':c==='ask'?'':c==='perm'?'Slate needs the Bluetooth permission. Allow it in the phone settings (Apps → Slate → Permissions).':c?'Bluetooth scan failed ('+c+').':'';};
+window.__bleErr=c=>{bn.ask=c==='ask'?1:0;bn.err=c==='off'?'Bluetooth is off. Tap Add and choose Allow to turn it on.':c==='ask'?'':c==='perm'?'Slate needs the Bluetooth permission. Allow it in the phone settings (Apps → Slate → Permissions).':c?'Bluetooth scan failed ('+c+').':'';};
 window.__bleCnt=n=>{bn.heard=n;};
 window.__bleRaw=(hex,rssi,addr,age)=>{
   const ta=now()-age,o=bleParse(hex),e=bn.ents.get(addr);

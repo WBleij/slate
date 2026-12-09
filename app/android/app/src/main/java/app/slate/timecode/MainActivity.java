@@ -94,7 +94,12 @@ public class MainActivity extends BridgeActivity {
         try {
             BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
             BluetoothAdapter ad = bm == null ? null : bm.getAdapter();
-            if (ad == null || !ad.isEnabled()) { js("window.__bleErr&&window.__bleErr('off')"); return; }
+            if (ad == null) { js("window.__bleErr&&window.__bleErr('off')"); return; }
+            if (!ad.isEnabled()) { // Android shows its own "turn on Bluetooth?" box; we carry on when the person says yes
+                try { startActivityForResult(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), 78); js("window.__bleErr&&window.__bleErr('ask')"); }
+                catch (Exception e) { js("window.__bleErr&&window.__bleErr('off')"); }
+                return;
+            }
             StringBuilder dbg = new StringBuilder();
             for (String p : blePerms()) dbg.append(p.substring(p.lastIndexOf('.') + 1)).append('=').append(ContextCompat.checkSelfPermission(this, p) == PackageManager.PERMISSION_GRANTED ? 'y' : 'n').append(' ');
             try { android.location.LocationManager lm = (android.location.LocationManager) getSystemService(LOCATION_SERVICE); dbg.append("locationOn=").append(Build.VERSION.SDK_INT >= 28 ? lm.isLocationEnabled() : true).append(' '); } catch (Exception ignored) { }
@@ -143,6 +148,13 @@ public class MainActivity extends BridgeActivity {
         boolean ok = res.length > 0;
         for (int r : res) if (r != PackageManager.PERMISSION_GRANTED) ok = false;
         if (ok && scanWanted) bleBegin(); else js("window.__bleErr&&window.__bleErr('perm')");
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != 78) return;
+        if (res == RESULT_OK && scanWanted) bleBegin(); else js("window.__bleErr&&window.__bleErr('off')");
     }
 
     @Override
