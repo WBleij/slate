@@ -42,3 +42,6 @@ Unchecked: Java never compiled here, real range, real delay (lead is assumed 250
 
 ## Phase 1b (built)
 Lead 500 ms for real links (setPeer no longer resets it to 195 ms). Per-phone OK/LATE ms in the marks list. Master opens a link (random code, kept), slaves join once (auto-reconnect). Any-phone-can-mark is master-only, slave MARK greyed + toast. Hello flags: 1 master, 2 calibrated, 4 any can mark. Not done: the code is visible in adverts (not a secret); calibration shows yes/no, not 'X ms late'; X-removal block resets on restart.
+
+## Wi-Fi route (built, Android only)
+Why: iOS apps cannot advertise custom Bluetooth data and have no Coded PHY, so Bluetooth alone is not cross-platform. Same messages now also go as UDP broadcast on port 47474 (sent 3 times, to every interface's broadcast address, so a phone hotspot works too). Both routes run at once; the existing dedupe (sender/counter) keeps the first copy. Link list shows "Wi-Fi and Bluetooth ...". Next: Phase 2 over both routes (round-trip time requests over Wi-Fi). Skipped: manual IP entry, iOS app, Wi-Fi status row in the Link page. Risks: client isolation on shared Wi-Fi, a hotspot phone cannot also join another Wi-Fi, Android 17 (target 37) needs ACCESS_LOCAL_NETWORK. Java UDP core was compiled and run on a PC, the Android part was not.

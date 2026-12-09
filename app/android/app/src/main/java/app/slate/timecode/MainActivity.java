@@ -149,7 +149,56 @@ public class MainActivity extends BridgeActivity {
     private ScanCallback linkScan;
     private AdvertiseCallback linkAdv;
 
+    // ---- Link over Wi-Fi: UDP broadcast on port 47474, the same bytes as the Bluetooth adverts ----
+    private java.net.DatagramSocket udp;
+    private android.net.wifi.WifiManager.MulticastLock udpLock;
+
+    private void udpBegin() {
+        if (udp != null) return;
+        try {
+            android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
+            if (wm != null) { udpLock = wm.createMulticastLock("slate"); udpLock.setReferenceCounted(false); udpLock.acquire(); }
+            final java.net.DatagramSocket s = new java.net.DatagramSocket(null);
+            s.setReuseAddress(true); s.setBroadcast(true); s.bind(new java.net.InetSocketAddress(47474));
+            udp = s;
+            new Thread(() -> {
+                byte[] buf = new byte[64];
+                while (!s.isClosed()) {
+                    try {
+                        java.net.DatagramPacket p = new java.net.DatagramPacket(buf, buf.length);
+                        s.receive(p);
+                        StringBuilder h = new StringBuilder();
+                        for (int i = 0; i < p.getLength(); i++) h.append(String.format("%02x", buf[i]));
+                        js("window.__linkRx&&window.__linkRx('" + h + "',0,0,1)");
+                    } catch (Exception e) { if (s.isClosed()) break; }
+                }
+            }, "slate-udp").start();
+        } catch (Exception e) { udp = null; }
+    }
+
+    private void udpSend(String hex) {
+        final java.net.DatagramSocket s = udp;
+        if (s == null) return;
+        final byte[] b = new byte[hex.length() / 2];
+        for (int i = 0; i < b.length; i++) b[i] = (byte) Integer.parseInt(hex.substring(2 * i, 2 * i + 2), 16);
+        new Thread(() -> {
+            try {
+                ArrayList<java.net.InetAddress> to = new ArrayList<>();
+                for (java.util.Enumeration<java.net.NetworkInterface> e = java.net.NetworkInterface.getNetworkInterfaces(); e != null && e.hasMoreElements();) {
+                    java.net.NetworkInterface ni = e.nextElement();
+                    if (!ni.isUp() || ni.isLoopback()) continue;
+                    for (java.net.InterfaceAddress ia : ni.getInterfaceAddresses()) if (ia.getBroadcast() != null) to.add(ia.getBroadcast());
+                }
+                for (int k = 0; k < 3; k++) { // sent 3 times: UDP can lose one
+                    for (java.net.InetAddress a : to) s.send(new java.net.DatagramPacket(b, b.length, a, 47474));
+                    Thread.sleep(15);
+                }
+            } catch (Exception ignored) { }
+        }).start();
+    }
+
     private void linkBegin() {
+        udpBegin(); // Wi-Fi works even when Bluetooth is off or not allowed
         for (String p : blePerms())
             if (ContextCompat.checkSelfPermission(this, p) != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this, blePerms(), 79);
@@ -186,6 +235,7 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void linkSend(String hex, int ms) {
+        udpSend(hex);
         try {
             BluetoothManager bm = (BluetoothManager) getSystemService(BLUETOOTH_SERVICE);
             BluetoothLeAdvertiser adv = bm.getAdapter().getBluetoothLeAdvertiser();
@@ -209,6 +259,8 @@ public class MainActivity extends BridgeActivity {
             if (linkAdv != null && bm.getAdapter().getBluetoothLeAdvertiser() != null) bm.getAdapter().getBluetoothLeAdvertiser().stopAdvertising(linkAdv);
         } catch (Exception ignored) { }
         linkScan = null; linkAdv = null;
+        try { if (udp != null) udp.close(); if (udpLock != null && udpLock.isHeld()) udpLock.release(); } catch (Exception ignored) { }
+        udp = null;
     }
 
     @Override

@@ -2680,14 +2680,14 @@ window.__linkErr=e=>{LK.err=e;};
 setInterval(()=>{if(LK.on&&now()>LK.busy)lkSend(lkEnc(1,hAsc(myName(),8)+hx((settings.linkRole==='master'?1:0)|(calState()==='ok'?2:0)|(settings.linkRole==='master'&&settings.linkAny?4:0),1)),2200);},2000);
 if(LN&&settings.linkRole)lkOn();
 setInterval(()=>{const b=$('#markBtn');if(b)b.style.opacity=markAllowed()?'':'.4';},1000);
-window.__linkRx=(hex,rssi,age)=>{
+window.__linkRx=(hex,rssi,age,via)=>{ // via 1 = Wi-Fi, else Bluetooth
   const tr=now()-age,m=lkDec(hex);
   if(!m||m.id===settings.linkId)return;
   if(m.type===1&&(m.fl&1)&&settings.linkRole!=='master')LK.found.set(m.id,{name:m.name,code:m.code,seen:tr});
   if(m.code!==settings.groupCode)return;
   let p=peers.find(x=>x.rid===m.id);
   if(!p){if(m.type!==1)return;p={id:hx(m.id&255,1).toUpperCase(),rid:m.id,real:true,name:m.name||'Phone',model:'Phone',code:m.code,on:false,dispLat:60,cal:true,resid:3,clk:0,tcOff:0,extra:0,rtt:[],lat95:455,state:'off',seen:tr,sent:0,got:0};peers.push(p);}
-  p.seen=tr;p.rssi=rssi;if(m.type===1&&m.name){p.name=m.name;const dup=q=>q.name===myName()||peers.some(o=>o!==q&&o.name===q.name);peers.forEach(q=>{if(q.real)q.short=dup(q)?q.name+' '+hx(q.rid&255,1).toUpperCase():q.name;});}
+  p.seen=tr;if(via)p.wifiAt=tr;else{p.rssi=rssi;p.btAt=tr;}if(m.type===1&&m.name){p.name=m.name;const dup=q=>q.name===myName()||peers.some(o=>o!==q&&o.name===q.name);peers.forEach(q=>{if(q.real)q.short=dup(q)?q.name+' '+hx(q.rid&255,1).toUpperCase():q.name;});}
   if(m.type===1){p.master=!!(m.fl&1);p.any=!!(m.fl&4);p.cal=!!(m.fl&2);if(!p.on&&!p.blocked&&settings.linkRole)setPeer(p,true);}
   if(m.type===1){if(m.name)p.name=m.name;return;}
   const key=m.id+'/'+m.seq;if(LK.seen.has(key))return; // the same message arrives many times
@@ -2800,7 +2800,8 @@ function peerLine(p){
   if(p.state==='lost')return ['r','No answer'];
   if(p.state==='tc')return ['r','TC '+(p.tcDelta>0?'+':'')+Math.round(p.tcDelta)+' frames off. Re-jam its TC device.'];
   if(p.real&&!p.cal)return ['a','Not calibrated, its flash may be late'];
-  if(p.real)return [p.rssi<-85?'a':'g',(p.rssi>-70?'Strong':p.rssi>-85?'Good':'Weak')+' signal, heard '+p.got+' of '+p.sent+' marks'];
+  if(p.real){const w=now()-(p.wifiAt||-1e9)<6000,b=now()-(p.btAt||-1e9)<6000,q=p.rssi>-70?'strong':p.rssi>-85?'good':'weak';
+    return [!w&&p.rssi<-85?'a':'g',[w&&'Wi-Fi',b&&'Bluetooth '+q].filter(Boolean).join(' and ')+', heard '+p.got+' of '+p.sent+' marks'];}
   if(!p.cal)return ['a','Not calibrated, flash about '+p.dispLat+' ms late'];
   if(p.lat95!==null&&p.lat95+45>500)return ['a','Link too slow, its flash will be late'];
   return ['g',p.lat95===null?'Connecting…':Math.round(p.lat95)+' ms worst case'];
@@ -2847,7 +2848,7 @@ function openLink(){
     const lead=Math.round(Math.max(groupLead(),markLead()));
     const sub=!n?(LN?(role==='master'?'Other phones join with the code below':role?'Searching':'Open or join a link'):'Add a phone to start'):livePeers().length?`Marks fire ${lead} ms after you tap`:'Waiting for an answer';
     sc.style.paddingBottom='28px';
-    sc.innerHTML=`<div class="sy-st" id="lkBlk"><div class="sy-hd"><span style="color:${col};display:inline-flex">${IC('link')}</span><div class="sy-t"><div class="sy-t1"><b>${LN&&role?(n?(role==='master'?'Master, ':'Joined, ')+n+' phone'+(n===1?'':'s')+' linked':role==='master'?'Master, waiting for phones':'Joined, looking for the master'):n?n+' phone'+(n===1?'':'s')+' linked':'Not linked'}</b></div><div class="dim" style="margin-top:3px">${sub}</div></div><span class="sy-chv ${lkDet?'open':''}">${IC('more')}</span></div><div class="sy-det ${lkDet?'on':''}"><div class="sy-in dim" style="line-height:1.55">Every phone flashes at its own timecode, so a slow message does not matter.<br>Each camera needs its own TC device on the same jam, and each phone must be calibrated.${LN?'<br>Phones link over Bluetooth, no network needed.':`<br>Network ${net.n}, ${Math.round(net.base)} ms typical.`}</div></div></div>
+    sc.innerHTML=`<div class="sy-st" id="lkBlk"><div class="sy-hd"><span style="color:${col};display:inline-flex">${IC('link')}</span><div class="sy-t"><div class="sy-t1"><b>${LN&&role?(n?(role==='master'?'Master, ':'Joined, ')+n+' phone'+(n===1?'':'s')+' linked':role==='master'?'Master, waiting for phones':'Joined, looking for the master'):n?n+' phone'+(n===1?'':'s')+' linked':'Not linked'}</b></div><div class="dim" style="margin-top:3px">${sub}</div></div><span class="sy-chv ${lkDet?'open':''}">${IC('more')}</span></div><div class="sy-det ${lkDet?'on':''}"><div class="sy-in dim" style="line-height:1.55">Every phone flashes at its own timecode, so a slow message does not matter.<br>Each camera needs its own TC device on the same jam, and each phone must be calibrated.${LN?'<br>Phones link over Bluetooth, and over Wi-Fi when they share a network or a hotspot.':`<br>Network ${net.n}, ${Math.round(net.base)} ms typical.`}</div></div></div>
     ${sl?`<div class="sy-st amb" style="cursor:default"><div class="n" style="font-weight:700">${escH(sl.p.name)} slows everyone down</div><div class="s dim" style="margin-top:3px">Its link needs ${sl.ms} ms, the others about ${sl.other} ms.</div><div class="dk" style="margin-top:10px"><button class="dbtn warn" id="lkDrop">Disconnect ${escH(sl.p.name)}</button></div></div>`:''}
     ${LN&&role==='master'?`<div class="grp" style="margin-top:10px"><div class="row" style="flex-direction:column;justify-content:center;padding:18px"><div class="s">Link code</div><div style="font-size:44px;font-weight:800;letter-spacing:.2em;margin-right:-.2em;font-family:var(--mono)">${settings.groupCode}</div></div></div>`:''}
     ${LN&&role?`<div class="grp" style="margin-top:10px"><div class="row"><div><div class="n">This phone</div><div class="s">Tap the name to change it</div></div><input id="lkName" maxlength="8" value="${escH(myName())}" style="width:112px;text-align:center;background:#0a0b0d;border:1px solid #2d3038;color:#fff;border-radius:10px;padding:9px;font-size:15px;font-weight:700"></div></div>`:''}
@@ -3041,7 +3042,7 @@ estimate(now());uiTick();
 $('#toast').onclick=()=>{$('#toast').style.display='none';};
 setInterval(persist,2000);
 // debug hook
-window.__slate={speakSlate,voiceOn,slate,renderSlate,ltcBits,ltcBuffer,csvText,edlText,voiceText,pat,events,est,units,src,settings,doMark,marks,link,oTrue,now,truth,dispPos,resetEst,ltc,startLtc,stopLtc,ble,bleAdd,bleStop,FL,flStart,flStop,flText};
+window.__slate={peers,peerLine,speakSlate,voiceOn,slate,renderSlate,ltcBits,ltcBuffer,csvText,edlText,voiceText,pat,events,est,units,src,settings,doMark,marks,link,oTrue,now,truth,dispPos,resetEst,ltc,startLtc,stopLtc,ble,bleAdd,bleStop,FL,flStart,flStop,flText};
 })();
 </script>
 </body>
