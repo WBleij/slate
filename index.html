@@ -1782,7 +1782,7 @@ const stPages={
   ${R('Feedback','Write us an email',PB('abFb','Write'))}</div>
   <div id="verTap" style="text-align:center;color:var(--dim);font-size:12px;line-height:1.7;padding:22px 0 4px"><b style="color:var(--fg,#fff);font-weight:700">PandaSlate</b> <span style="opacity:.6">© 2026 Bleijenberg Sound</span><br><span style="opacity:.5">Version ${APP_VER}, build ${APP_BUILD}</span></div>`
 };
-const APP_BUILD='2026-12-09 14:49 UTC'; // bump on every release so the tester can see which build runs
+const APP_BUILD='2026-12-09 14:56 UTC'; // bump on every release so the tester can see which build runs
 const APP_VER='1.0'; // keep equal to versionName in app/android/app/build.gradle
 const openUrl=u=>{try{if(window.SlateNative&&SlateNative.openUrl)return SlateNative.openUrl(u);}catch(e){}window.open(u,'_blank');};
 const stCats=[['screen','scr','Display',()=>settings.night?'Night mode':settings.sun?'Daylight mode':settings.brightMode==='custom'?'Custom '+settings.bright+'%':settings.brightMode==='system'?'System brightness':'Brightness max'],
@@ -2701,6 +2701,8 @@ setInterval(()=>{if(!LK.on||now()<=LK.busy)return;lkTick++;
   else if(est.locked&&!est.derived&&!usePhone()&&peers.some(p=>p.on)){const r=src.cfg.rate,pos=r*now()/1000+est.o,f=Math.floor(pos);lkSend(lkEnc(4,hx(f,4)+hx(Math.min(65535,Math.round((pos-f)*65536)),2)+hx(Math.round(r*100),2)),900);}
 },1100);
 if(LN&&settings.linkRole)lkOn();
+setInterval(()=>{if(settings.linkRole!=='slave')return;const m=peers.find(p=>p.rid===settings.linkMaster&&p.on),lost=!!m&&m.state==='lost';
+  if(lost!==!!LK.mLost){LK.mLost=lost;showToast(lost?'The master is out of range. You can still mark on this phone.':'The master is back.');}},2000);
 setInterval(()=>{const b=$('#markBtn');if(b)b.style.opacity=markAllowed()?'':'.4';},1000);
 function dvAdd(m,p,tr,via){
   if(est.locked&&!est.derived)return; // an own TC device is better
