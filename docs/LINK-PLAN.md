@@ -1,6 +1,6 @@
 # Link plan (phones talking to each other)
 
-Status: plan approved on direction (Bluetooth first, option A first). Nothing built yet except the "turn Bluetooth on" prompt.
+Status: Phase 1 built (see bottom), not tested on real phones yet.
 
 ## Decisions
 - Transport: Bluetooth Low Energy broadcast ("adverts"), no pairing, no internet. Messages repeated about 10 times, receivers de-duplicate.
