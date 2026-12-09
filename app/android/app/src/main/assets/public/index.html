@@ -754,8 +754,18 @@ canvas#graph{width:100%;height:132px;background:#0b0c10;border:1px solid #23262e
 kbd{background:#1b1e26;border:1px solid #2c303a;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-family:var(--mono);font-size:11px;color:#cfd3da}
 body.hc{--dim:#d3d7de;--line:#4b4e57}
 </style>
+<style>
+@font-face{font-family:"PSplash";src:url(data:font/woff2;base64,d09GMgABAAAAAAWEABAAAAAACjgAAAUoAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgXocMAZgP1NUQVREAGQRCAqHQIYkATYCJAMkCxQABCAFhDwHIAwHG3QIUZRQTirAVwW2MXOoB4OCShbDhc02vDX7tdO4hY0MBoP+qfBmkPKjz/Hwtd/rubsbQFCZKBQqKilJQJ2Or+s8XQBSdZ26KllWOJ7c36u53DyypHugIioA0CHcn8umYDwqVKp1poN4Zbq5fbHrucmZT2OgTIS3+ydnqZgpSuhaofRhdv8DwBaeOJb6kWD//C3cWmAv0pULDMEBddB0IPO0ne9mw+lAaOZef0PKm5SGSy5fkW6CzyjQC0hC6BQC3dasCO+u42uo7CfuQOWJ5EFFBJ4cLRcO9yDBjVYk0tApaT4pl32J66Q4r3911Z9Qf7/hH8ED4DvKpwj4zTv0X22khrPtsjSnuo0RWMCO8pAV7dszr5sC12H1Xrm6pJXMREmX03FgH+8mzqqmRTEGwb9Yvh5+HUPjc+sFKNsxIe6k+N4/LAqb1MkoAqw2XbwGCYAf9yiEGHcxmJvszIvgbE2x1BeYlLmOgBfg5ohjwKACd/0xV0Qqh4c+vDDlG9d33nrtpcceuZvAfpioDPxkFxgGuomjIG4BUL5tQiQ4jzyTY3+DnmUjIWlpwqh9WO+B+wli9FXQXMFx0OxJs1GXsYGX9s4Zde2aaNm6+au3w51XCcB5277AxGPDBl5X/JyHGJfOnbNiC9p1DR91Yo3uvQEJV+vwlCFhVKDs8qUjAI08siJOjN69HivBdzVolmxbNXA9f/cduwo0e/yl+zDMec6BE6nC8jEGjg3cj917Qa+YRsaCK4mjd2/GBjYEbNh0NSdB0PmcFbgVRjgN3LQLH3VmA+Fxjcf5y7eunLuG3jGTCetZU9FjHv90YvrMNBs9ZQkL27cdzH8s4cTBC0DTTYbZslXiXk0Qs8kAUKzsrMQXtC93ne75x+fQU7ZM6YdakJg/HH1u7GosLe1qaly+HZWgzrGWpxrNY8tY4EuUaBXp+jDNJWhccduwbGdFyB0uY2NZtWuWY3p2lEoYE2YuZnkZysiR5if+o5PWgJDxRUufk4zJpmrXHKes9HAVPzrMWMIE9+kShPIgqa6zgyzWRmrUr1ZOUHmQcWrefJ2kXjHgTWYKSfEURY9irXkRuRJlesg9qOdygyAsiMneBX7wzvbQ1kVFaWvwE3mbkvV/iLcoEdKNyAiLaLoI+i+7kGqyrub836cMMfsr2dbr8EsLBAZJ7Z6+tZHhXrW13iHaBK6HNyvd6Fjraor881fYeJoDlful/cIDgwLdbq850Bk5dqEO8Q7glZSk3NzDqBDShWivEDH6Xez38ViL2TlkwiQwtB8sgnmwkEcnQuOC7FSNyRwmgamBj6kPTRfBO+pwpBitOhcBRALSpZIkvz0i6i1JvaFE4aiRhokoPIu6Q5F3qaxtohKx7dQFFxzYbp/1R44JBATy47m5u4/pc3nL386cf8Pnia7Ct420rT8Vlo1JAe0SCJ4WsvMRiNafHQjUX9QVf2z03V4HmuikTiWtdrVyYq1X1vJc/wt0OS3qQKSOyHddj8vConThNbBxYccPLun3AZft+Z8tcbg205nBttvKYVnQG5dsYEAv4zoN5/WtLUnFG1vQyBPOpDMQZs6MWQuYawYVcyrgMRHEnOOQRSUjzIYAMSDOxwwYCBnxrZk2TWe+DgtIpsiQy3w1QjqHSoM8xDfN67ho2P+kHY8IJzqeul9+0ybkUFxS6QIOETdvypIZc9adOnNqx3r14YfcJPBWsKnSnHmGyeQrAu6kMbEDRBS+LJd3EnxuMlGcwhS3uqGqwvepe7kGAAA=) format("woff2");font-weight:800}
+#sp{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}
+#sp.out{opacity:0;pointer-events:none}
+#sp .spc{display:flex;flex-direction:column;align-items:center;transform:translateY(-5vh)}
+#sp .spp{width:min(58vw,300px);aspect-ratio:1124/972;background:#fff;-webkit-mask:var(--panda) center/contain no-repeat;mask:var(--panda) center/contain no-repeat}
+#sp .spt{margin-top:min(5.5vw,28px);font-family:"PSplash","Nunito",system-ui,sans-serif;font-weight:800;font-size:min(9.6vw,50px);letter-spacing:.015em;color:#fff;line-height:1;animation:spin .6s .15s both ease-out}
+@keyframes spin{from{opacity:0;transform:translateY(6px)}}
+</style>
 </head>
 <body>
+<div id="sp" aria-hidden="true"><div class="spc"><div class="spp"></div><div class="spt">PandaSlate</div></div></div>
 <div id="stage">
   <div id="phoneBox">
     <div class="phone"></div>
@@ -2993,6 +3003,13 @@ setInterval(persist,2000);
 // debug hook
 window.__slate={speakSlate,voiceOn,slate,renderSlate,ltcBits,ltcBuffer,csvText,edlText,voiceText,pat,events,est,units,src,settings,doMark,marks,link,oTrue,now,truth,dispPos,resetEst,ltc,startLtc,stopLtc,ble,bleAdd,bleStop,FL,flStart,flStop,flText};
 })();
+</script>
+<script>
+(function(){var sp=document.getElementById('sp');if(!sp)return;
+if(!(window.SlateNative||/[?&]splash/.test(location.search))){sp.remove();return;}
+var t0=performance.now();
+function go(){setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove();},450);},Math.max(0,1100-(performance.now()-t0)));}
+if(document.readyState==='complete')go();else addEventListener('load',go);})();
 </script>
 </body>
 </html>
