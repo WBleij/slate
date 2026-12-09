@@ -1,0 +1,35 @@
+# Link plan (phones talking to each other)
+
+Status: plan approved on direction (Bluetooth first, option A first). Nothing built yet except the "turn Bluetooth on" prompt.
+
+## Decisions
+- Transport: Bluetooth Low Energy broadcast ("adverts"), no pairing, no internet. Messages repeated about 10 times, receivers de-duplicate.
+- The message format must not depend on the transport, so Wi-Fi hotspot or LoRa can be added later without rewriting.
+- Never "mark now". Always "mark at timecode T" with about 1 s of lead, so message delay does not matter.
+- Option A (standard): every phone has its own TC device from the same jam group and uses its own timecode.
+- Option B (back-up): one phone R has a TC device and beacons its timecode every second. Slaves keep a virtual clock (offset + drift, keep the lowest-delay beacons, NTP style). Marks show the error, for example "+-12 ms". Not frame-exact, so it is flagged as derived.
+- Group: 4-digit code typed on the second phone. Only phones with the same code listen to each other.
+- Master/slave: master marks and every slave follows. "Any phone can mark" lets camera operators mark on their own phone too.
+
+## Messages (small, repeated)
+1. Hello: group code, A or B, name. Every few seconds.
+2. Time: R's timecode now. Every second. B only.
+3. Mark: number, timecode T, scene, shot, take.
+4. Heard: slave confirms mark number. Master shows "11 of 12".
+
+## Phases
+1. **Phase 1 (A):** Java send + listen with precise receive timestamps; BLE_ADVERTISE permission; group code pairing; mark at timecode T; "heard by"; Link list with signal and heard/missed.
+2. **Phase 2 (B):** timecode beacons, virtual clock, error shown on home and in marks, hold-over with "derived, X s ago", amber after 1-2 min.
+3. **Phase 3:** LE Coded PHY long range where both phones support it (show "Long range on/Standard range"); only if tests need it, a second transport (hotspot Wi-Fi or LoRa).
+
+## Reuse
+Existing: `peers`, `setPeer`, rtt/latency, `groupLead`, Link menu, BLE scan code in MainActivity, "turn Bluetooth on" prompt, `est`/units model (add a "phone" unit kind for option B).
+
+## Testing
+- Simulated 2-3 phone test with random delay and lost messages (logic only).
+- Real test needs at least 2 phones (3 for the group; one with and one without TC device for B).
+
+## Open risks
+- Samsung A52s: BLE advertising and Coded PHY support unknown until tested.
+- Many phones at once on a busy set: lost messages, slower B settling.
+- Beyond about 100 m needs another transport.
