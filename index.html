@@ -2158,7 +2158,7 @@ function openSync(){
     const tg=$('#ltcTg',shBody);if(tg)tg.onclick=async()=>{if(ltc.on)stopLtc();else{await startLtc();}draw();};
   };
   syPick=false;
-  openSheet('sync','Sync','<div id="sySeg"></div><div id="syScroll"></div><div id="syDock" class="dock"></div>',()=>draw(),()=>draw());
+  openSheet('sync','Sync','<div id="sySeg"></div><div id="syScroll"></div><div id="syDock" class="dock"></div>',()=>draw(),()=>{if(clkAsk!=='phone')draw();});
 }
 
 let calStep=0,calVal=0,calMode='pattern',calF0=0,calM=0;
