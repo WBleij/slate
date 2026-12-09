@@ -1764,8 +1764,9 @@ const stPages={
   <h3>ABOUT</h3><div class="grp">
   ${R('Privacy and terms','bleijenbergsound.com',PB('abPriv','Open'))}
   ${R('Feedback','Write us an email',PB('abFb','Write'))}</div>
-  <div id="verTap" style="text-align:center;color:var(--dim);font-size:12px;line-height:1.7;padding:22px 0 4px">PandaSlate<br>Version ${APP_VER}<br>© 2026 Bleijenberg Sound</div>`
+  <div id="verTap" style="text-align:center;color:var(--dim);font-size:12px;line-height:1.7;padding:22px 0 4px"><b style="color:var(--fg,#fff);font-weight:700">PandaSlate</b> <span style="opacity:.6">© 2026 Bleijenberg Sound</span><br><span style="opacity:.5">Version ${APP_VER}, build ${APP_BUILD}</span></div>`
 };
+const APP_BUILD='2026-12-09 b1'; // bump on every release so the tester can see which build runs
 const APP_VER='1.0'; // keep equal to versionName in app/android/app/build.gradle
 const openUrl=u=>{try{if(window.SlateNative&&SlateNative.openUrl)return SlateNative.openUrl(u);}catch(e){}window.open(u,'_blank');};
 const stCats=[['screen','scr','Display',()=>settings.night?'Night mode':settings.sun?'Daylight mode':settings.brightMode==='custom'?'Custom '+settings.bright+'%':settings.brightMode==='system'?'System brightness':'Brightness max'],
@@ -3009,7 +3010,7 @@ $$('#viewSeg button').forEach(b=>b.onclick=()=>{view=b.dataset.v;lsSet('slate.vi
 $('#fsBtn').onclick=()=>{try{const e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen).call(e);}catch(x){showToast('Fullscreen is blocked here. Open the page in its own tab.');}};
 let wl=null;document.addEventListener('pointerdown',()=>{if(view==='real'&&!wl&&navigator.wakeLock){navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>wl=null);}).catch(()=>{});}},true);
 addEventListener('resize',fit);
-if(innerWidth<900||view==='real')$('#panel').classList.add('hide'),$('#openPanel').classList.add('show');
+if(innerWidth<900||view==='real'){const pn=$('#panel');pn.style.transition='none';pn.classList.add('hide');$('#openPanel').classList.add('show');void pn.offsetWidth;requestAnimationFrame(()=>pn.style.transition='');} // no slide-out at launch
 fit();
 
 /* ---------- boot ---------- */
