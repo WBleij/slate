@@ -296,6 +296,9 @@ public class MainActivity extends BridgeActivity {
                 } catch (Exception e) { return "n/a"; }
             }
             // a WebView cannot download a blob, so the page hands us the text and we put it in Downloads
+            @JavascriptInterface public void openUrl(String u) {
+                runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception ignored) { } });
+            }
             @JavascriptInterface public void shareText(String title, String text) {
                 runOnUiThread(() -> {
                     Intent i = new Intent(Intent.ACTION_SEND);
