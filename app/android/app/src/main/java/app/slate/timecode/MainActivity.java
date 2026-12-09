@@ -352,6 +352,11 @@ public class MainActivity extends BridgeActivity {
                 AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
                 return am.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / Math.max(1, am.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
             }
+            @JavascriptInterface public void setMediaVol(int pct) {
+                AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+                int max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+                try { am.setStreamVolume(AudioManager.STREAM_MUSIC, Math.round(Math.max(0, Math.min(100, pct)) * max / 100f), 0); } catch (Exception ignored) { }
+            }
             @JavascriptInterface public void openUrl(String u) {
                 runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception ignored) { } });
             }

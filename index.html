@@ -1319,7 +1319,13 @@ function ensureAudio(){
     if(actx.state!=='running'){const r=actx.resume();if(r&&r.catch)r.catch(()=>{});}
   }catch(e){}
 }
-const effBeep=()=>(settings.night?settings.beep*0.5:settings.beep)/100;
+/* Android app: the beep level IS the phone's media volume (the slider moves it, the side buttons move the slider) */
+const volLinked=()=>{try{return !!(window.SlateNative&&SlateNative.setMediaVol);}catch(e){return false;}};
+let beepTouched=-1e9;
+const effBeep=()=>volLinked()?(settings.night?.5:1):(settings.night?settings.beep*0.5:settings.beep)/100;
+if(volLinked())try{settings.beep=SlateNative.mediaVol();}catch(e){}
+setInterval(()=>{if(!volLinked()||now()-beepTouched<1500)return;try{const v=SlateNative.mediaVol(),b=settings.beep;
+  if(Math.abs(v-b)>8||(v===0&&b>0)||(v===100&&b<100)){settings.beep=v;const r=document.querySelector('[data-sl="beep"]'),o=document.querySelector('[data-sv="beep"]');if(r)r.value=v;if(o)o.textContent=v+'%';}}catch(e){}},700);
 function tone(freq,start,dur,vol){
   const o=actx.createOscillator(),g=actx.createGain();
   o.type=settings.loud?'square':'sine';o.frequency.value=freq;if(settings.loud)vol=Math.min(1,vol*1.7);
@@ -1825,7 +1831,7 @@ function mountSettings(){
   {const ls=$('#lookSeg',shBody);if(ls){const sy=()=>$$('button',ls).forEach(b=>b.classList.toggle('on',b.dataset.look===(settings.night?'night':settings.sun?'sun':'normal')));sy();$$('button',ls).forEach(b=>b.onclick=()=>{settings.sun=b.dataset.look==='sun';settings.night=b.dataset.look==='night';sy();upd();uiTick();});}}
   $$('[data-tg]',shBody).forEach(b=>b.onclick=()=>{const k=b.dataset.tg;settings[k]=!settings[k];b.classList.toggle('on',settings[k]);if(k==='voiceSlate')voiceSync();if(k==='volKeys')syncVol();if(k==='mirror')$('#app').classList.toggle('mirror',!!settings.mirror);if(k==='flip'||k==='camBig'){camFitKey='';fit();}upd();uiTick();});
   $$('[data-sl]',shBody).forEach(r=>r.oninput=()=>{const k=r.dataset.sl;settings[k]=+r.value;const o=$(`[data-sv="${k}"]`,shBody);
-    o.textContent=k==='freezeMs'?(settings[k]/1000).toFixed(1)+' s':settings[k]+'%';upd();uiTick();warnVol();});
+    o.textContent=k==='freezeMs'?(settings[k]/1000).toFixed(1)+' s':settings[k]+'%';if(k==='beep'&&volLinked()){beepTouched=now();try{SlateNative.setMediaVol(settings.beep);}catch(e){}}upd();uiTick();warnVol();});
   $$('[data-st]',shBody).forEach(b=>{
     const k=b.dataset.st;let t1=0,t2=0;
     const apply=m=>{settings[k]+=+b.dataset.d*m;$(`[data-sv="${k}"]`,shBody).textContent=settings[k]+' ms';upd();};
@@ -1841,7 +1847,7 @@ function mountSettings(){
   upd();warnVol();
 }
 function testTones(){beep('green',0,true);setTimeout(()=>beep('amber',0,true),700);setTimeout(()=>beep('red',0,true),1500);}
-function warnVol(){const w=$('#volWarn',shBody);if(!w)return;const low=demo.sysVol<70;w.className='s'+(low?' w':'');w.textContent=low?`phone volume is ${demo.sysVol}%. Raise it with the side buttons or Control Center.`:`Phone volume is ${demo.sysVol}%`;}
+function warnVol(){const w=$('#volWarn',shBody);if(!w)return;if(volLinked()){w.className='s';w.textContent='The same as the phone’s media volume';return;}const low=demo.sysVol<70;w.className='s'+(low?' w':'');w.textContent=low?`phone volume is ${demo.sysVol}%. Raise it with the side buttons or Control Center.`:`Phone volume is ${demo.sysVol}%`;}
 
 /* ---------- cable timecode (LTC) ---------- */
 const LTC_SRC=`
