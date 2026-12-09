@@ -136,6 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tcbar .lbl{color:#9aa0aa}.tcbar .val{color:#e4e7ec}
 .markbtn{isolation:isolate}
 .markbtn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(120,120,120,.28);border-radius:26px;z-index:-1}
+.content.vin{animation:vin .22s ease-out}@keyframes vin{from{opacity:0}}
 .markbtn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .markbtn::before{background:rgba(0,0,0,.2)}
 .app.sun .markbtn::before,.app.camview .markbtn::before{background:rgba(255,255,255,.2)}
@@ -416,9 +417,9 @@ body:not(.real) #caption{color:#8b857b}
 .app:not(.land).pclk .big .v,.app:not(.land).hidc .big .v{top:calc(50% - 42px);line-height:1.05}
 .app:not(.land).pclk .markrow{max-height:140px}.app:not(.land).hidc .markrow{max-height:125px}
 .app.camview:not(.land).pclk .big{height:250px}
-.app.camview:not(.land).hidc .big{height:365px}
+.app.camview:not(.land).hidc .big{height:405px}
 .app.camview:not(.land).pclk .content.noflags .big{height:308px}
-.app.camview:not(.land).hidc .content.noflags .big{height:423px}
+.app.camview:not(.land).hidc .content.noflags .big{height:463px}
 .app.camview:not(.land) .markrow{max-height:76px}
 .app.camview:not(.land).pclk .big .v,.app.camview:not(.land).hidc .big .v{top:calc(50% - 56px)}
 .app.land .sm #vDate{font-size:15px!important}
@@ -2110,10 +2111,12 @@ function bleRemove(e){
   if(!ble.devs.length){bleStop();return;}
   const u=e.u;u.real=false;u.kind='';u.on=false;unitReset(u);resetEst();drawUnits(true);persist();
 }
+// sheets redraw every 500 ms; an unchanged page keeps its nodes, so presses, animations and scroll are not lost
+function guardH(el){if(!el||el.__g)return;el.__g=1;const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');let last=null;Object.defineProperty(el,'innerHTML',{get(){return d.get.call(this);},set(v){if(v===last&&this.firstChild)return;last=v;d.set.call(this,v);},configurable:true});}
 function openSync(){
   const draw=()=>{
     if(curSheet!=='sync')return;
-    const sg=$('#sySeg',shBody),sc=$('#syScroll',shBody),dk=$('#syDock',shBody);if(!sc)return;
+    const sg=$('#sySeg',shBody),sc=$('#syScroll',shBody),dk=$('#syDock',shBody);if(!sc)return;guardH(sg);guardH(sc);guardH(dk);
     const ph=usePhone();if(clkAsk!=='phone')sc.style.minHeight='';
     sg.innerHTML=syPick?'':`<div class="xs"><button data-m="tc" class="${ph?'':'on'}">TC device</button><button data-m="phone" class="${ph?'on':''}">Phone clock</button></div>`;
     $$('[data-m]',sg).forEach(b=>b.onclick=()=>{
@@ -2452,7 +2455,7 @@ function nameCheck(){const k=slate.prod+'|'+slate.dir;if(k!==nameKey){const firs
 function fitReset(){['#vScene','#vShot','#vTake'].forEach(x=>{const e=$(x);if(e){e.style.fontSize='';e.style.lineHeight='';}});const c=$('#vScene').closest('.cells');if(c)c.style.gridTemplateColumns='';}
 let nfKey='';function fitNormal(){const k=slate.scene+'|'+slate.shot+'|'+innerWidth+'|'+view;if(k===nfKey)return;nfKey=k;['#vScene','#vShot'].forEach(x=>{const e=$(x),bx=e&&e.closest('.big');if(!e||!bx)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);const r=document.createRange();r.selectNodeContents(e);while(f>20&&r.getBoundingClientRect().width>bx.clientWidth-14){f-=2;e.style.fontSize=f+'px';}});}
 function fitTick(){fitSmall();nameCheck();if(!camView&&!(usePhone()&&settings.hideClock&&!landOn))fitNormal();const want=camView||(usePhone()&&settings.hideClock&&!landOn);if(want){fitCam();fitOn=true;}else if(fitOn){fitOn=false;camFitKey='';nfKey='';fitReset();}}
-function setCam(on){camView=on;setTimeout(marquee,500);camFitKey='';smKey='';if(!on)fitReset();$('#app').classList.toggle('camview',on);closeSheet(true);if(on)camHintT=now()+4500;uiTick();}
+function setCam(on){camView=on;setTimeout(marquee,500);camFitKey='';smKey='';if(!on)fitReset();$('#app').classList.toggle('camview',on);{const c=$('.content');if(c){c.classList.remove('vin');void c.offsetWidth;c.classList.add('vin');setTimeout(()=>c.classList.remove('vin'),260);}}closeSheet(true);if(on)camHintT=now()+4500;uiTick();}
 $('#bView').onclick=()=>setCam(true);
 {const st=$('.strip');let ht=0;{const xp=$('#exitPill');xp.addEventListener('pointerdown',()=>xp.classList.add('holding'));['pointerup','pointerleave','pointercancel'].forEach(n=>xp.addEventListener(n,()=>xp.classList.remove('holding')));}
 let pt=0;st.addEventListener('pointerdown',()=>{if(!camView)return;pt=now();st.classList.add('holding');ht=setTimeout(()=>{st.classList.remove('holding');setCam(false);},300);});
@@ -2789,7 +2792,7 @@ function openLink(){
   const draw=()=>{
     if(curSheet!=='link')return;
     if(document.activeElement&&document.activeElement.id==='lkCode')return;
-    const sc=$('#syScroll',shBody),dk=$('#syDock',shBody);if(!sc)return;
+    const sc=$('#syScroll',shBody),dk=$('#syDock',shBody);if(!sc)return;guardH(sc);guardH(dk);
     $('#shTitle').textContent=lkPick?'Add a phone':'Link phones';
     if(lkPick){
       const free=peers.filter(p=>!p.on&&sameCode(p)&&(!p.real||now()-p.seen<6000));
