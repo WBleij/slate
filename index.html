@@ -136,6 +136,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tcbar .lbl{color:#9aa0aa}.tcbar .val{color:#e4e7ec}
 .markbtn{isolation:isolate}
 .markbtn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(120,120,120,.28);border-radius:26px;z-index:-1}
+.markbtn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.markbtn::before{background:rgba(0,0,0,.2)}
+.app.sun .markbtn::before,.app.camview .markbtn::before{background:rgba(255,255,255,.2)}
 .markbtn.holding::before{width:100%;transition:width .3s linear}
 #flk{position:absolute;inset:0;z-index:48;background:#808080;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 30px;text-align:center;color:#000;font-size:15px;line-height:1.45;font-weight:600}
 #flk.on{display:flex}
@@ -204,7 +207,7 @@ body.real #minis,body.real #explain{display:none!important}
 .pill.lk{cursor:pointer;padding:0 7px;gap:4px}
 .pills .sep{width:1px;height:16px;background:var(--line);margin:0 3px;align-self:center}
 .lkc{font-weight:800;white-space:nowrap}.lkc.g{color:var(--grn)}.lkc.w{color:var(--amb)}.lkc.r{color:var(--red)}
-/* v8 camera view */
+/* v8 Slate view */
 .camdot,#camHint{display:none}
 .app.camview .strip{justify-content:flex-start;gap:10px;padding-left:6px}
 .app.camview .strip>.leftgrp,.app.camview .strip>.pills{display:none}
@@ -228,7 +231,7 @@ body.real #minis,body.real #explain{display:none!important}
 .mp.off .mpb{display:none}.mp.off .mpc{display:block}
 .mp.dis .mpc{opacity:.45}
 #minis{transform-origin:left center}
-/* v11 camera view layout */
+/* v11 Slate view layout */
 .app.camview .big{height:208px}
 .app.camview .big .v{top:54px;font-size:96px;line-height:104px}
 .app.camview .cells.c3:has(.big){grid-template-columns:1.45fr 1fr 1fr}
@@ -288,9 +291,11 @@ body.real #minis,body.real #explain{display:none!important}
 .app.sun.camview .fb.on{background:#cfd2d8;color:#000;border-color:#8a909a}
 .app.sun.camview .fb:not(.on){color:#b0b5bd;border-color:#dcdfe4}
 /* v17 */
-.markrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.markrow>.markbtn{grid-column:span 3}
-.viewbtn{flex:none;grid-column:span 1;width:auto;border-radius:18px}
+.markrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.markrow>.markbtn{grid-column:span 2;letter-spacing:.1em;padding-left:.1em}
+.viewbtn{flex:none;grid-column:span 3;width:auto;border-radius:18px;flex-direction:row;gap:10px;font-size:15px;background:#1a1c22}
+.viewbtn svg{width:28px;height:28px}
+.app.sun .viewbtn{background:#e6e8ec}
 /* v17 table */
 body:not(.real){background:
  radial-gradient(900px 600px at 38% 30%,rgba(255,226,170,.14),rgba(255,226,170,0) 70%),
@@ -809,7 +814,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
             <div class="cell tx"><span class="lb">PRODUCTION</span><div class="v" data-edit="prod" id="vProd">NIGHT SHIFT</div></div>
             <div class="cell tx"><span class="lb">DIRECTOR</span><div class="v" data-edit="dir" id="vDir">M. VISSER</div></div>
           </div>
-          <div class="markrow"><button class="markbtn" id="markBtn">MARK<span class="hint" id="markHint"></span></button><button id="bView" class="viewbtn" aria-label="Big view for the camera"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg><span>BIG VIEW</span></button></div>
+          <div class="markrow"><button class="markbtn" id="markBtn">MARK<span class="hint" id="markHint"></span></button><button id="bView" class="viewbtn" aria-label="Slate view"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg><span>SLATE VIEW</span></button></div>
           <div class="bot">
             <button id="bReport"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Marks<b id="mkCount" style="display:none">0</b></button>
             <button id="bSync"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/></svg>Sync</button>
@@ -880,7 +885,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
     <canvas id="graph" width="720" height="264"></canvas>
     <div class="legend"><span><i style="background:#7aa2ff"></i>raw packet</span><span><i style="background:#ffd60a"></i>fused clock (error vs truth)</span><span style="color:#5f6672">band = ±¼ frame</span></div>
 
-    <h4>Camera view (the truth behind the scenes)</h4>
+    <h4>Slate view (the truth behind the scenes)</h4>
     <div class="cam" id="camBox">
       <div class="cr"><span>CAMERA TC</span><b id="camTc">--:--:--:--</b></div>
       <div class="cr"><span>SLATE SEEN</span><b id="seenTc">--:--:--:--</b></div>
@@ -947,7 +952,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
       <li>The mark is <b>scheduled</b> a short moment after your press (about 50–150 ms, shown as “mark lead”). That moment is the one all three outputs agree on: the flash is drawn early by the screen delay, the beep starts early by the speaker delay, and the logged timecode is the one frozen on screen. So they line up for the camera and the recorder even though neither is instant.</li>
       <li>Everything except the timecode bar flashes <b>white</b> with a hard on and a hard off, always the same so it is easy to find in footage. The first sound is always the same 1 kHz sync beep. If the mark is not fully reliable, two soft blips follow 0.4 s later (one low tone if there is no lock). The freeze line and the last-mark dot also show the quality. Status tones can be turned off.</li>
       <li>The timecode freezes for 1 s on the marked frame. A line under it counts down.</li>
-      <li>Tap the last mark to add a note or delete it. In the Marks list, press and hold a mark to select it for sharing or deleting. <b>VIEW</b> switches to Camera view (see below).</li>
+      <li>Tap the last mark to add a note or delete it. In the Marks list, press and hold a mark to select it for sharing or deleting. <b>Slate view</b> (the button next to MARK) switches to Slate view (see below).</li>
       <li>Hold-to-mark (Settings → Marking) is optional and stays in sync, because everything follows the delayed mark moment.</li>
       <li>If the device’s frame rate changes mid-session, a warning appears and the report flags it.</li>
     </ul>
@@ -973,9 +978,9 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
 <h5>12. Export</h5>
 <p>The report copies as CSV or as an EDL of markers for DaVinci Resolve (Timeline → Import → Timeline Markers from EDL). On a real phone this goes to Files or the share sheet.</p>
 <h5>Slate flags</h5>
-<p>Scene and shot can both have letters (12B, 3A). <b>PU</b> marks a pick-up and <b>MOS</b> marks a take filmed without sound. A row of boxes holds INT / EXT / INT/EXT, DAY / NIGHT, PU and MOS (tap to cycle or switch on). The <b>+</b> box opens more tags (TAIL, WT, INS, PLATE, 2U) and lets you choose which four live in the row. <b>WT</b> = wild track, sound only: the beep stays and the flash is skipped. <b>TAIL</b> means you slate at the end of the take: the mark is flagged TAIL in the report, CSV and EDL, and the voice slate says “tail slate”. It is the same row in Camera view, like the boxes on a paper slate. The date is the phone’s date, but a new day only starts at 06:00 so night shoots keep one date (changeable in Settings). When on, they show big in Camera view and are written next to every mark in the log, CSV and EDL.</p>
-<h5>Camera view</h5>
-<p>When you hold the slate up to a camera, the editor should only see slate info and timecode. <b>VIEW</b> hides everything else: the reliability chip, the units, the last-mark strip, the buttons. What stays is a big slate, the timecode and a quiet dark MARK button (volume buttons also mark). Everything except MARK ignores touches, and MARK needs a 0.3 s press, so a bump does nothing. A tiny dot in the top-left corner stays: dim green when all is well, amber or red if something needs attention (sync, calibration, a linked phone). After a mark it switches back to the normal view by itself (after 4 s by default, adjustable or off), so you can set the next take. You can also hold that corner to go back, or tap it to see in faint text why the dot is amber or red. After every mark the dot pulses green (all marked on time), amber (something late or off) or red (a mark failed).</p>
+<p>Scene and shot can both have letters (12B, 3A). <b>PU</b> marks a pick-up and <b>MOS</b> marks a take filmed without sound. A row of boxes holds INT / EXT / INT/EXT, DAY / NIGHT, PU and MOS (tap to cycle or switch on). The <b>+</b> box opens more tags (TAIL, WT, INS, PLATE, 2U) and lets you choose which four live in the row. <b>WT</b> = wild track, sound only: the beep stays and the flash is skipped. <b>TAIL</b> means you slate at the end of the take: the mark is flagged TAIL in the report, CSV and EDL, and the voice slate says “tail slate”. It is the same row in Slate view, like the boxes on a paper slate. The date is the phone’s date, but a new day only starts at 06:00 so night shoots keep one date (changeable in Settings). When on, they show big in Slate view and are written next to every mark in the log, CSV and EDL.</p>
+<h5>Slate view</h5>
+<p>When you hold the slate up to a camera, the editor should only see slate info and timecode. <b>Slate view</b> (the button next to MARK) hides everything else: the reliability chip, the units, the last-mark strip, the buttons. What stays is a big slate, the timecode and a quiet dark MARK button (volume buttons also mark). Everything except MARK ignores touches, and MARK needs a 0.3 s press, so a bump does nothing. A tiny dot in the top-left corner stays: dim green when all is well, amber or red if something needs attention (sync, calibration, a linked phone). After a mark it switches back to the normal view by itself (after 4 s by default, adjustable or off), so you can set the next take. You can also hold that corner to go back, or tap it to see in faint text why the dot is amber or red. After every mark the dot pulses green (all marked on time), amber (something late or off) or red (a mark failed).</p>
 <h5>13. Linking several phones</h5>
 <p>Every camera has its own phone and its own TC devices, all jammed to the same timecode. So the phones already share a clock and never need to sync with each other. When you mark, your phone picks a moment a little in the future, such as 02:30:02:10, and sends <b>“flash at 02:30:02:10”</b> to the others. Each phone flashes when <b>its own</b> timecode reaches that number. A slow message only matters if it arrives after that moment, so your mark fires a bit later (about 60–200 ms) to give it time. Messages are sent three times so a lost packet does not matter.</p>
 <p>Each phone logs the timecode of <b>its own</b> flash, so even a late phone writes an honest mark. The checks: a phone whose timecode differs is not triggered (re-jam it), a phone that is not calibrated is flagged (its flash is late by its screen delay), and the report has a “linked phones” column. Any phone can mark the group.</p>
@@ -1674,7 +1679,7 @@ function openMore(){
   const bool=['pu','mos','tail','wt','ins','plate','u2'];
   const html=`<h3>SWITCH ON</h3><div class="tgrid">${bool.map(k=>`<button class="tbtn ${slate[k]?'on':''}" data-t="${k}" data-st="${k}"><b>${TAGS[k]}</b><small>${TAGHELP[k]}</small></button>`).join('')}</div>
   <h3 style="margin-top:18px">SHOW IN THE ROW (up to 4)</h3><div class="tgrid g3">${Object.keys(TAGS).map(k=>`<button class="tbtn rt ${settings.rowTags.includes(k)?'on':''}" data-rt="${k}"><b>${TAGS[k]}</b></button>`).join('')}</div>
-  <div class="s" id="rtNote" style="font-size:12px;color:#8a8f99;margin:10px 4px 14px">Tags that are on but not in the row still show at the top and in Camera view.</div>`;
+  <div class="s" id="rtNote" style="font-size:12px;color:#8a8f99;margin:10px 4px 14px">Tags that are on but not in the row still show at the top and in Slate view.</div>`;
   openSheet('more','Slate tags',html,()=>{
     $$('[data-st]',shBody).forEach(b=>b.onclick=()=>{const k=b.dataset.st;slate[k]=!slate[k];b.classList.toggle('on',slate[k]);renderSlate();persist();uiTick();});
     $$('[data-rt]',shBody).forEach(b=>b.onclick=()=>{const k=b.dataset.rt,L=settings.rowTags;if(L.includes(k))settings.rowTags=L.filter(x=>x!==k);else if(L.length<4)settings.rowTags=[...L,k];else{$('#rtNote',shBody).textContent='The row holds 4 tags. Turn one off first.';return;}
@@ -1707,8 +1712,8 @@ const stPages={
   ${R('High-contrast text','Brighter labels and lines',tg('hc'))}</div>
   <h3>ORIENTATION</h3><div class="grp">
   ${R('Flip screen 180°','Phone upside down',tg('flip'))}
-  ${R('Camera view: big numbers','Hides roll, camera, date and production',tg('camBig'))}
-  ${R('Camera view: mirror','For filming the phone in a mirror',tg('mirror'))}</div>`,
+  ${R('Slate view: big numbers','Hides roll, camera, date and production',tg('camBig'))}
+  ${R('Slate view: mirror','For filming the phone in a mirror',tg('mirror'))}</div>`,
  marking:()=>`<div class="grp">${BLK('sound','snd','Sound',`
   ${R('Beep level','<span id="volWarn"></span>',SLD('beep',0,100,1,settings.beep+'%'))}
   <div class="row"><div><div class="n">Mark sound</div></div>${SEG('markSound',[['dbl','Double'],['hi','High'],['tone','Plain'],['pop','Pop']])}</div>
@@ -1723,7 +1728,7 @@ const stPages={
   ${R('Next take after each mark','Otherwise you step the take',tg('autoTake'))}
   ${R('Take resets on new scene or shot','Not for a letter, like 12A to 12B',tg('takeReset'))}
   ${R('Freeze time','',SLD('freezeMs',500,2000,100,(settings.freezeMs/1000).toFixed(1)+' s'))}
-  ${R('Back to normal view after a mark','From Camera view',SEG('camRetS',[['0','Off'],['2','2s'],['4','4s'],['8','8s']]))}`)}
+  ${R('Back to normal view after a mark','From Slate view',SEG('camRetS',[['0','Off'],['2','2s'],['4','4s'],['8','8s']]))}`)}
   ${BLK('voice','mic','Voice',`
   ${R('Voice slate','Says scene, shot and take, then marks. Linked phones follow.',tg('voiceSlate'))}
   <div id="voiceKids">${R('Wording','Short: “12 B, 3, 7”',SEG('voiceWords',[['short','Short'],['full','Full']]))}
@@ -2372,7 +2377,7 @@ function openEdit(k){
     $('#edOk',shBody).onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok();e.stopPropagation();};
     if(k==='prod'){
       const box=document.createElement('div');box.className='profl';shBody.appendChild(box);
-      const draw=()=>{const L=settings.prodProfiles;box.innerHTML=`<h4>SAVED PRODUCTIONS</h4>`+(L.length?L.map((x,ix)=>`<div class="prow"><button class="pl" data-pl="${ix}">${x.n.replace(/</g,'&lt;')}<small>${(x.dir||'').replace(/</g,'&lt;')}, ${x.rowTags.map(t=>TAGS[t]).join(' ')}${x.camBig?', big camera view':''}</small></button><button class="px" data-px="${ix}" aria-label="Delete">×</button></div>`).join(''):'<div class="s" style="color:#8a8f99;font-size:13px;margin-bottom:8px">None yet. Fill in the name, then save it here.</div>')+'<div class="btns"><button class="btn g" id="prSave">Save this production</button></div>';
+      const draw=()=>{const L=settings.prodProfiles;box.innerHTML=`<h4>SAVED PRODUCTIONS</h4>`+(L.length?L.map((x,ix)=>`<div class="prow"><button class="pl" data-pl="${ix}">${x.n.replace(/</g,'&lt;')}<small>${(x.dir||'').replace(/</g,'&lt;')}, ${x.rowTags.map(t=>TAGS[t]).join(' ')}${x.camBig?', big Slate view':''}</small></button><button class="px" data-px="${ix}" aria-label="Delete">×</button></div>`).join(''):'<div class="s" style="color:#8a8f99;font-size:13px;margin-bottom:8px">None yet. Fill in the name, then save it here.</div>')+'<div class="btns"><button class="btn g" id="prSave">Save this production</button></div>';
         $$('[data-pl]',box).forEach(b=>b.onclick=()=>{const x=settings.prodProfiles[+b.dataset.pl];slate.prod=x.n;slate.dir=x.dir;settings.rowTags=[...x.rowTags];settings.camBig=!!x.camBig;camFitKey='';fbKey='';renderSlate();persist();closeSheet();showToast('Production “'+x.n+'” loaded.');});
         $$('[data-px]',box).forEach(b=>b.onclick=()=>{settings.prodProfiles.splice(+b.dataset.px,1);persist();draw();});
         $('#prSave',box).onclick=()=>{const n=i.value.trim()||slate.prod;if(!n)return;const x={n,dir:slate.dir,rowTags:[...settings.rowTags],camBig:!!settings.camBig};const L=settings.prodProfiles,ix=L.findIndex(y=>y.n===n);if(ix>=0)L[ix]=x;else L.push(x);persist();draw();};};
@@ -2457,7 +2462,7 @@ $$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
 const volHold={};
 /* Android app: the app sends 'slatevol' for the volume buttons, and asks here whether they should mark */
 const syncVol=()=>{try{window.SlateNative&&SlateNative.setVol(!!settings.volKeys);}catch(e){}};syncVol();
-let nvT=0;window.addEventListener('slatevol',()=>{if(!settings.volKeys)return;if(holdOn()&&!markLocked){clearTimeout(nvT);nvT=setTimeout(()=>doMark({timeStamp:now()},'volume'),300);}else doMark({timeStamp:now()},'volume');});window.addEventListener('slatevolup',()=>clearTimeout(nvT));
+let nvT=0;window.addEventListener('slatevol',()=>{if(!settings.volKeys)return;if(holdOn()&&!markLocked){clearTimeout(nvT);mb.classList.remove('holding');void mb.offsetWidth;mb.classList.add('holding');nvT=setTimeout(()=>{mb.classList.remove('holding');doMark({timeStamp:now()},'volume');},300);}else doMark({timeStamp:now()},'volume');});window.addEventListener('slatevolup',()=>{clearTimeout(nvT);mb.classList.remove('holding');});
 function volPress(el,e){
   if(!settings.volKeys)return;
   el.classList.add('press');
@@ -2568,7 +2573,7 @@ function setPanel(show){$('#panel').classList.toggle('hide',!show);$('#openPanel
 $('#hidePanel').onclick=()=>setPanel(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='real'&&!document.fullscreenElement){view='sim';lsSet('slate.view','sim');fit();}});$('#openPanel').onclick=()=>setPanel(true);
 
-/* camera view */
+/* Slate view */
 const camBuf=[];let camFrozen=null;
 $('#camFreeze').onclick=()=>{camFrozen=camFrozen?null:{};$('#camFreeze').textContent=camFrozen?'Resume':'Freeze frame';};
 function camTick(){
@@ -2866,7 +2871,7 @@ const TIPS=[
  ['#lastMark','Last mark','The timecode of the last flash and how accurate it was. Tap to flag it good or NG and add a note.'],
  ['[data-edit="scene"],#vScene','Scene','Tap the number to type it. − and + change the number. A steps the letter (hold = remove).'],
  ['[data-edit="shot"],#vShot','Shot','Tap to type. − and + change the number, A steps the letter (3A, 3B…), hold removes it.'],
- ['.fb','Slate boxes','INT/EXT and DAY/NIGHT cycle when you tap (INT, EXT, INT/EXT and DAY, NIGHT). PU = pick-up, MOS = filmed without sound, TAIL = slated at the end of the take. Set boxes turn white. The same row shows in Camera view, like the boxes on a paper slate.'],
+ ['.fb','Slate boxes','INT/EXT and DAY/NIGHT cycle when you tap (INT, EXT, INT/EXT and DAY, NIGHT). PU = pick-up, MOS = filmed without sound, TAIL = slated at the end of the take. Set boxes turn white. The same row shows in Slate view, like the boxes on a paper slate.'],
  ['[data-edit="take"],#vTake','Take','Tap to type. The light + is the next take. Marks are logged as T07 etc.'],
  ['[data-edit="roll"],#vRoll','Roll','The card or roll name. Tap it to type a new one.'],
  ['[data-edit="cam"],#vCam','Camera','The camera letter. Each camera keeps its own calibration.'],
@@ -2878,8 +2883,8 @@ const TIPS=[
  ['#bSync','Sync','The measuring graph, the units, and calibration status.'],
  ['#bLink','Link','Connect other phones. One mark then flashes all of them.'],
  ['#bSet','Settings','Display, marking (sound, flash, voice, triggers), the delays and more.'],
- ['#bView','Cam view','Switches to Camera view: only the slate and timecode, so the editor sees nothing else. MARK stays. Hold the top-left corner to come back.'],
- ['.app.camview .strip','Leave Camera view','Hold the small EXIT pill (or this bar) to leave. Tap here to see why the dot is amber or red. The dot pulses after every mark: green = all good, amber = something late or off, red = a mark failed.'],
+ ['#bView','Slate view','Switches to Slate view: only the slate and timecode, so the editor sees nothing else. MARK stays. Hold the top-left corner to come back.'],
+ ['.app.camview .strip','Leave Slate view','Hold the small EXIT pill (or this bar) to leave. Tap here to see why the dot is amber or red. The dot pulses after every mark: green = all good, amber = something late or off, red = a mark failed.'],
  ['.statusbar,.island,.punch','Phone status bar','This is the phone itself, not the app.'],
  ['#volUp,#volDn','Volume buttons','These mark when turned on. A website cannot read them on a real phone, the app can.'],
  ['#actBtn','Action button','Can start a mark through a Shortcut (phone).'],
