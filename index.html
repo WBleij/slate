@@ -292,8 +292,7 @@ body.real #minis,body.real #explain{display:none!important}
 .app.sun.camview .fb:not(.on){color:#b0b5bd;border-color:#dcdfe4}
 /* v17 */
 .markrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.markrow>.markbtn{grid-column:span 2;font-size:22px;letter-spacing:.1em;padding:0 0 28px .1em}
-.app.camview .markrow>.markbtn{padding-bottom:0}
+.markrow>.markbtn{grid-column:span 2;font-size:22px;letter-spacing:.1em;padding:0 0 0 .1em}
 .viewbtn{flex:none;grid-column:span 3;width:auto;border-radius:18px;flex-direction:row;gap:10px;font-size:15px;background:#1a1c22}
 .viewbtn svg{width:28px;height:28px}
 .app.sun .viewbtn{background:#e6e8ec}
@@ -1442,6 +1441,10 @@ function doMark(ev,source){
   ensureAudio();closeSheet(true);
   if(voiceOn()){voiceBusy=true;uiTick();speakSlate(voiceText(),go);}else go();
 }
+// the beep plays on the media volume; the app asks Android for it (0 to 100)
+const soundOff=()=>{try{if(window.SlateNative&&SlateNative.mediaVol)return SlateNative.mediaVol()<=0;}catch(e){}return view!=='real'&&(!demo.sound||demo.sysVol<=0);};
+let lastSndWarn=-1e9,tapN=0,tapT=-1e9;
+function shortTap(){const t=now();tapN=t-tapT<3000?tapN+1:1;tapT=t;if(tapN>=2){tapN=0;showToast('Hold MARK a little longer. A tap is not enough.');}}
 function doMarkNow(ev,source,opt){
   if(markLocked||pat.on||pendingMark)return;
   let tp=now();
@@ -1455,6 +1458,7 @@ function doMarkNow(ev,source,opt){
   pendingMark={Tm,tFlash:Tm-Math.max(0,settings.advMs),tAud:Tm-aud,q:est.q,source,lead};
   sendMark(pendingMark,tp);
   beep(pendingMark.q,pendingMark.tAud);
+  if(soundOff()&&now()-lastSndWarn>15000){lastSndWarn=now();showToast('⚠ Phone volume is off. The beep won’t sound.');}
 }
 function fireMark(t){
   const pm=pendingMark;pendingMark=null;
@@ -1598,12 +1602,10 @@ function uiTick(){
    $('#camDot').className='camdot'+(red?' r':warn?' w':'')+pulse;$('#camHint').textContent=now()<camReasonT?camReason:now()<camHintT?'HOLD EXIT TO LEAVE':'';}
   {const n=peers.filter(p=>p.on).length,bad=peers.some(p=>p.on&&(p.state!=='ok'||!p.cal));const lb=$('#bLink');lb.innerHTML=ICLINK+'Link'+(n?`<b style="color:${bad?'var(--amb)':'var(--grn)'}">${n}</b>`:'');}
   // hint
-  const hint=$('#markHint');const lowVol=demo.sysVol<70||!demo.sound;
+  const hint=$('#markHint');
   $('#markBtn').classList.toggle('locked',markLocked);$('#markBtn').firstChild.nodeValue=markLocked?'LOCKED':voiceBusy?'SLATING…':'MARK';
   if(markLocked){hint.className='hint';hint.textContent='HOLD LOCK TO ARM';}
-  else if(lowVol&&view!=='real'){hint.className='hint warn';hint.textContent=demo.sound?`⚠ ${device==='galaxy'?'PHONE':'iPHONE'} VOLUME ${demo.sysVol}% — RAISE IT`:'⚠ SOUND OFF';}
-  else if(peers.some(p=>p.on&&(p.state!=='ok'||!p.cal))){const q=peers.find(p=>p.on&&(p.state!=='ok'||!p.cal));hint.className='hint warn';hint.textContent=`⚠ ${q.name.toUpperCase()} ${q.state==='lost'?'NO LINK':q.state==='tc'?'TIMECODE OFF':'NOT CALIBRATED'}`;}
-  else{hint.className='hint';const np=peers.filter(p=>p.on).length;hint.textContent=`${voiceOn()?'VOICE, ':''}${settings.ltcBurst?'LTC, ':''}${holdOn()?'HOLD, ':''}BEEP ${Math.round(effBeep()*100)}%${np?`, +${np} PHONE${np>1?'S':''}`:view==='real'?'':', VOL ▲▼ ALSO MARK'}`;}
+  else{hint.className='hint';hint.textContent='';}
   // clock
   const d=new Date();$('#clock').textContent=`${d.getHours()}:${pad(d.getMinutes())}`;
   // brightness
@@ -2392,7 +2394,7 @@ const mb=$('#markBtn');
 mb.addEventListener('pointerdown',e=>{e.preventDefault();
   if(holdOn()&&!markLocked){mb.classList.add('holding');clearTimeout(holdT);holdT=setTimeout(()=>{mb.classList.remove('holding');doMark({timeStamp:now()},'hold');},300);}
   else doMark(e,'button');});
-['pointerup','pointerleave','pointercancel'].forEach(n=>mb.addEventListener(n,()=>{clearTimeout(holdT);mb.classList.remove('holding');}));
+['pointerup','pointerleave','pointercancel'].forEach(n=>mb.addEventListener(n,()=>{if(n==='pointerup'&&mb.classList.contains('holding'))shortTap();clearTimeout(holdT);mb.classList.remove('holding');}));
 $('#actBtn').addEventListener('pointerdown',e=>{$('#actBtn').classList.add('press');setTimeout(()=>$('#actBtn').classList.remove('press'),140);doMark(e,'action');});
 ['pointerdown','keydown'].forEach(n=>document.addEventListener(n,()=>{lastAct=now();},true));
 function camWhy(){
@@ -2464,7 +2466,7 @@ $$('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
 const volHold={};
 /* Android app: the app sends 'slatevol' for the volume buttons, and asks here whether they should mark */
 const syncVol=()=>{try{window.SlateNative&&SlateNative.setVol(!!settings.volKeys);}catch(e){}};syncVol();
-let nvT=0;window.addEventListener('slatevol',()=>{if(!settings.volKeys)return;if(holdOn()&&!markLocked){clearTimeout(nvT);mb.classList.remove('holding');void mb.offsetWidth;mb.classList.add('holding');nvT=setTimeout(()=>{mb.classList.remove('holding');doMark({timeStamp:now()},'volume');},300);}else doMark({timeStamp:now()},'volume');});window.addEventListener('slatevolup',()=>{clearTimeout(nvT);mb.classList.remove('holding');});
+let nvT=0;window.addEventListener('slatevol',()=>{if(!settings.volKeys)return;if(holdOn()&&!markLocked){clearTimeout(nvT);mb.classList.remove('holding');void mb.offsetWidth;mb.classList.add('holding');nvT=setTimeout(()=>{mb.classList.remove('holding');doMark({timeStamp:now()},'volume');},300);}else doMark({timeStamp:now()},'volume');});window.addEventListener('slatevolup',()=>{if(mb.classList.contains('holding'))shortTap();clearTimeout(nvT);mb.classList.remove('holding');});
 function volPress(el,e){
   if(!settings.volKeys)return;
   el.classList.add('press');

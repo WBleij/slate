@@ -296,6 +296,10 @@ public class MainActivity extends BridgeActivity {
                 } catch (Exception e) { return "n/a"; }
             }
             // a WebView cannot download a blob, so the page hands us the text and we put it in Downloads
+            @JavascriptInterface public int mediaVol() {
+                AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+                return am.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / Math.max(1, am.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
+            }
             @JavascriptInterface public void openUrl(String u) {
                 runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception ignored) { } });
             }
