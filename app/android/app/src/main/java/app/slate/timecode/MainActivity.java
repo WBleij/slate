@@ -150,18 +150,22 @@ public class MainActivity extends BridgeActivity {
     private AdvertiseCallback linkAdv;
 
     // ---- Link over Wi-Fi: UDP broadcast on port 47474, the same bytes as the Bluetooth adverts ----
-    private java.net.DatagramSocket udp;
+    private volatile java.net.DatagramSocket udp;
     private android.net.wifi.WifiManager.MulticastLock udpLock;
 
+    private volatile boolean udpStarting;
+
     private void udpBegin() {
-        if (udp != null) return;
-        try {
-            android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
-            if (wm != null) { udpLock = wm.createMulticastLock("slate"); udpLock.setReferenceCounted(false); udpLock.acquire(); }
-            final java.net.DatagramSocket s = new java.net.DatagramSocket(null);
-            s.setReuseAddress(true); s.setBroadcast(true); s.bind(new java.net.InetSocketAddress(47474));
-            udp = s;
-            new Thread(() -> {
+        if (udp != null || udpStarting) return;
+        udpStarting = true;
+        // everything on a worker thread: socket calls on the UI thread can throw NetworkOnMainThreadException
+        new Thread(() -> {
+            try {
+                android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
+                if (wm != null) { udpLock = wm.createMulticastLock("slate"); udpLock.setReferenceCounted(false); udpLock.acquire(); }
+                final java.net.DatagramSocket s = new java.net.DatagramSocket(null);
+                s.setReuseAddress(true); s.setBroadcast(true); s.bind(new java.net.InetSocketAddress(47474));
+                udp = s;
                 byte[] buf = new byte[64];
                 while (!s.isClosed()) {
                     try {
@@ -172,8 +176,9 @@ public class MainActivity extends BridgeActivity {
                         js("window.__linkRx&&window.__linkRx('" + h + "',0,0,1)");
                     } catch (Exception e) { if (s.isClosed()) break; }
                 }
-            }, "slate-udp").start();
-        } catch (Exception e) { udp = null; }
+            } catch (Exception e) { udp = null; }
+            udpStarting = false;
+        }, "slate-udp").start();
     }
 
     private void udpSend(String hex) {
