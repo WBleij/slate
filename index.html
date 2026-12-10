@@ -393,6 +393,8 @@ body.phoneclk #units{opacity:.3}
 /* time bar hidden (landscape): the slate cards use the whole width and height, the small controls become one row at the bottom */
 /* time bar hidden (upright): the slate cards take all the free height */
 .app:not(.land).hidc .content>.cells:has(.big){flex:1 1 0;min-height:0}
+.app:not(.land).hidc .content>.cells:has(.big){grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr}
+.app:not(.land).hidc .content>.cells:has(.big)>.big:first-child{grid-column:1/-1} /* scene on its own row, shot and take below: bigger numbers */
 .app:not(.land).hidc .big,.app.camview:not(.land).hidc .big,.app.camview:not(.land).hidc .content.noflags .big{height:auto!important}
 .app.land.hidc .landTop{flex-direction:column}
 .app.land.hidc .colR{order:1;flex:1 1 0;min-height:0}
@@ -1799,7 +1801,7 @@ const stPages={
   ${R('Feedback','Write us an email',PB('abFb','Write'))}</div>
   <div id="verTap" style="text-align:center;color:var(--dim);font-size:12px;line-height:1.7;padding:22px 0 4px"><b style="color:var(--fg,#fff);font-weight:700">PandaSlate</b> <span style="opacity:.6">© 2026 Bleijenberg Sound</span><br><span style="opacity:.5">Version ${APP_VER}, build ${APP_BUILD}</span></div>`
 };
-const APP_BUILD='2026-12-10 08:25 UTC'; // bump on every release so the tester can see which build runs
+const APP_BUILD='2026-12-10 08:28 UTC'; // bump on every release so the tester can see which build runs
 const APP_VER='1.0'; // keep equal to versionName in app/android/app/build.gradle
 const openUrl=u=>{try{if(window.SlateNative&&SlateNative.openUrl)return SlateNative.openUrl(u);}catch(e){}window.open(u,'_blank');};
 const stCats=[['screen','scr','Display',()=>settings.night?'Night mode':settings.sun?'Daylight mode':settings.brightMode==='custom'?'Custom '+settings.bright+'%':settings.brightMode==='system'?'System brightness':'Brightness max'],
@@ -2463,7 +2465,7 @@ function setLand(on){
   $('#app').classList.toggle('land',on);camFitKey='';placeMk();
 }
 let fitOn=false;
-const fitList=()=>camView?[['#vScene',settings.camBig?170:96],['#vShot',settings.camBig?170:96],['#vTake',settings.camBig?170:96]]:[['#vScene',settings.hideClock?88:62],['#vShot',settings.hideClock?88:62],['#vTake',settings.hideClock?88:62]];
+const fitList=()=>{const hc=usePhone()&&settings.hideClock&&!landOn,c=settings.camBig?170:hc?135:96,n=settings.hideClock?(hc?92:88):62;return camView?[['#vScene',c],['#vShot',c],['#vTake',c]]:[['#vScene',n],['#vShot',n],['#vTake',n]];}; // upright with the time bar hidden: scene on its own row, so bigger numbers fit
 function fitCols(){const cont=$('#vScene').closest('.cells');if(!cont)return;
   if(!camView){cont.style.gridTemplateColumns='';return;}
   const L=[slate.scene,slate.shot,String(slate.take)].map(x=>Math.max(1,String(x).length)+1.3);
