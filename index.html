@@ -504,7 +504,7 @@ body.real .app.land .content{padding-bottom:max(12px,env(safe-area-inset-bottom)
 .app.camview .mostag{font-size:13px;padding:5px 10px}
 .body-mos .screen::after,body.mos .screen::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 5px #ff2d3a;pointer-events:none;z-index:300}
 body.real.mos .screen::after{display:none}
-body.real.mos #app::after{content:'';position:absolute;inset:max(3px,env(safe-area-inset-top,0px)) max(3px,env(safe-area-inset-right,0px)) max(3px,env(safe-area-inset-bottom,0px)) max(3px,env(safe-area-inset-left,0px));border-radius:22px;box-shadow:inset 0 0 0 4px #ff2d3a;pointer-events:none;z-index:300} /* kept off the very edge: rounded phone corners and pixel rounding cut a border drawn at inset 0 */
+body.real.mos #app::after{content:'';position:absolute;inset:3px;border-radius:22px;box-shadow:inset 0 0 0 4px #ff2d3a;pointer-events:none;z-index:300} /* kept off the very edge: rounded phone corners and pixel rounding cut a border drawn at inset 0 */
 .app.mos .fb[data-fb="mos"].on,.app.camview.mos .fb[data-fb="mos"].on{background:#ff2d3a!important;color:#fff!important;border-color:#ff2d3a!important}
 .app.camview .fb[data-fb="mos"].on{font-size:0!important}
 .app.camview .fb[data-fb="mos"].on::after{content:'MOS, NO SOUND';font-size:19px;font-weight:900;letter-spacing:.06em}
@@ -590,7 +590,7 @@ body.real.mos #app::after{content:'';position:absolute;inset:max(3px,env(safe-ar
 .sheet .hd{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
 .sheet .hd h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .sheet .hd button{background:var(--s3);border:0;border-radius:50%;width:32px;height:32px;font-size:16px;font-weight:700}
-.sheet .bd{flex:1;overflow:auto;padding:0 16px 46px}
+.sheet .bd{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 16px 46px}
 .bd h3{font-size:11px;letter-spacing:.14em;color:var(--dim);font-weight:800;margin:18px 4px 8px}
 .grp{background:var(--s2);border-radius:16px;overflow:hidden}
 .row{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #23252c;min-height:48px}
@@ -849,7 +849,7 @@ body.hc{--dim:#d3d7de;--line:#4b4e57}
         <div id="toast"></div>
         <div class="scrim" id="scrim"></div>
         <div class="sheet" id="sheet"><div class="hd"><h2 id="shTitle"></h2><button id="shClose">✕</button></div><div class="bd" id="shBody"></div></div>
-        <div id="flk"><div class="pt">FLICKER TEST</div><div>Film this grey screen at your usual shutter speed and frame rate. Dark bands or pulsing mean the screen flickers on camera at this brightness. Raise the brightness and try again.</div><button class="btn" id="flkDone" style="margin-top:8px;background:#000;color:#fff">Done</button></div>
+        <div id="flk"><div class="pt">FLICKER TEST</div><div>Phone screens can flicker on camera, most of all when dimmed. This test shows if yours does.</div><div>Film this grey screen at your usual shutter speed and frame rate. Dark bands or pulsing mean it flickers at this brightness. Raise the brightness and try again.</div><button class="btn" id="flkDone" style="margin-top:8px;background:#000;color:#fff">Done</button></div>
         <div id="pat"><div class="pt">FLASHING</div><div class="pn" id="patN">–</div><div class="pd" id="patDots"></div><div class="ps">Keep filming until all 8 dots have lit.</div><button class="dbtn dsh" id="patDone" style="flex:none;width:200px;margin-top:8px">Done</button><div id="patFlash"></div></div>
       </div>
       <div id="dim"></div>
@@ -1807,7 +1807,7 @@ const stPages={
   ${R('Feedback','Write us an email',PB('abFb','Write'))}</div>
   <div id="verTap" style="text-align:center;color:var(--dim);font-size:12px;line-height:1.7;padding:22px 0 4px"><b style="color:var(--fg,#fff);font-weight:700">PandaSlate</b> <span style="opacity:.6">© 2026 Bleijenberg Sound</span><br><span style="opacity:.5">Version ${APP_VER}, build ${APP_BUILD}</span></div>`
 };
-const APP_BUILD='2026-12-11 14:09 UTC'; // bump on every release so the tester can see which build runs
+const APP_BUILD='2026-12-11 16:38 UTC'; // bump on every release so the tester can see which build runs
 const APP_VER='1.0'; // keep equal to versionName in app/android/app/build.gradle
 const openUrl=u=>{try{if(window.SlateNative&&SlateNative.openUrl)return SlateNative.openUrl(u);}catch(e){}window.open(u,'_blank');};
 const stCats=[['screen','scr','Display',()=>settings.night?'Night mode':settings.sun?'Daylight mode':settings.brightMode==='custom'?'Custom '+settings.bright+'%':settings.brightMode==='system'?'System brightness':'Brightness max'],
